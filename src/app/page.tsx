@@ -2926,20 +2926,16 @@ export default function FreshDateApp() {
                   className="fixed inset-0 max-w-[480px] mx-auto z-40 bg-white flex flex-col"
                 >
                   {importScreen === "hub" && (
-                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] space-y-4 no-scrollbar flex flex-col">
+                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 no-scrollbar flex flex-col">
                       <div className="flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("closed")}
                           className={BTN_ICON_CIRCLE}
+                          aria-label="Back"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
-                        <button
-                          onClick={() => setImportScreen("manual")}
-                          className={BTN_ICON_CIRCLE}
-                        >
-                          <Plus className="w-4 h-4" />
-                        </button>
+                        <div className="w-9" />
                       </div>
 
                       <div>
@@ -2949,47 +2945,77 @@ export default function FreshDateApp() {
                         </p>
                       </div>
 
-                      <div className={FRIDGE_FRAME_CLS}>
-                        <button
-                          onClick={() => {
-                            setCameraMode("scan");
-                            setImportScreen("scan");
-                          }}
-                          className={`w-full ${CARD_CLS} flex items-center justify-between text-left hover:bg-[#EFF1EC] transition cursor-pointer`}
-                        >
-                          <div>
-                            <div className={T_CARD_TITLE}>
-                              Take Photo / Scan / Gallery
-                            </div>
-                            <p className={`${T_META} mt-0.5`}>
-                              Auto-identify groceries and expiration dates
-                            </p>
+                      <div className="space-y-5 flex-1 flex flex-col">
+                        {/* Unified Grouped Entry Methods Card */}
+                        <div className="space-y-2">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Add Method
                           </div>
-                          <ChevronRight className="w-4 h-4 text-[#8D928B] shrink-0" />
-                        </button>
+                          <div className="bg-[#F6F7F5] rounded-[22px] divide-y divide-[#E9EBE6] overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCameraMode("scan");
+                                setImportScreen("scan");
+                              }}
+                              className="w-full px-4 py-3.5 hover:bg-[#EFF1EC] flex items-center justify-between gap-3 text-left transition cursor-pointer"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                  <Camera className="w-4 h-4" strokeWidth={1.9} />
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="text-[14px] font-medium text-[#141715] leading-snug">
+                                    Scan or Take Photo
+                                  </div>
+                                  <p className="text-[12px] text-[#8D928B] truncate mt-0.5">
+                                    Auto-identify groceries &amp; expiry dates
+                                  </p>
+                                </div>
+                              </div>
+                              <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
+                            </button>
 
-                        <button
-                          onClick={() => setImportScreen("manual")}
-                          className={`w-full ${CARD_CLS} flex items-center justify-between text-left hover:bg-[#EFF1EC] transition cursor-pointer`}
-                        >
-                          <span className={T_CARD_TITLE}>Manual Entry</span>
-                          <ChevronRight className="w-4 h-4 text-[#8D928B] shrink-0" />
-                        </button>
+                            <button
+                              type="button"
+                              onClick={() => setImportScreen("manual")}
+                              className="w-full px-4 py-3.5 hover:bg-[#EFF1EC] flex items-center justify-between gap-3 text-left transition cursor-pointer"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                  <Search className="w-4 h-4" strokeWidth={1.9} />
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="text-[14px] font-medium text-[#141715] leading-snug">
+                                    Manual Entry
+                                  </div>
+                                  <p className="text-[12px] text-[#8D928B] truncate mt-0.5">
+                                    Search catalog &amp; pick storage zone
+                                  </p>
+                                </div>
+                              </div>
+                              <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
+                            </button>
+                          </div>
+                        </div>
 
-                        {/* Pure 2-Level Recent Entries Directly on White Canvas */}
-                        <div className="space-y-3 pt-2">
-                          <div className={T_CARD_TITLE}>Recent Entries</div>
-                          <div className="grid grid-cols-3 gap-2.5">
+                        {/* Calm Subordinate Recent Entries Food Pills (Unified with My Week) */}
+                        <div className="space-y-2.5">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Recent Entries
+                          </div>
+                          <div className="flex flex-wrap gap-2">
                             {RECENT_ENTRIES.map((item) => (
                               <button
                                 key={item.id}
+                                type="button"
                                 onClick={() => openFoodInfoSheet(item)}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center transition cursor-pointer"
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
                               >
-                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
                                   {item.emoji}
-                                </div>
-                                <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
+                                </span>
+                                <span className="text-[12.5px] font-medium text-[#4A4F49]">
                                   {item.name}
                                 </span>
                               </button>
@@ -3201,15 +3227,24 @@ export default function FreshDateApp() {
 
                       <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
                         <div className="space-y-4">
-                          <div className="relative">
+                          <div className="bg-[#F6F7F5] rounded-full px-4 py-2.5 flex items-center gap-2.5">
+                            <Search className="w-4 h-4 text-[#8D928B] shrink-0" />
                             <input
                               type="text"
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                               placeholder="Search for food"
-                              className="w-full pl-4 pr-10 py-3 bg-[#F6F7F5] rounded-full text-[13px] font-medium text-[#141715] placeholder:text-[#8D928B] outline-none"
+                              className="flex-1 bg-transparent text-[14px] text-[#141715] placeholder:text-[#9BA099] outline-none"
                             />
-                            <Search className="w-4 h-4 text-[#8D928B] absolute right-4 top-1/2 -translate-y-1/2" />
+                            {searchQuery && (
+                              <button
+                                type="button"
+                                onClick={() => setSearchQuery("")}
+                                className="text-[#8D928B] hover:text-[#141715] cursor-pointer"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            )}
                           </div>
 
                           <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-4 gap-1">
@@ -3230,24 +3265,32 @@ export default function FreshDateApp() {
                             ))}
                           </div>
 
-                          {/* Pure 2-Level Food Grid Directly on White Canvas */}
-                          <div className="grid grid-cols-3 gap-2.5">
-                            {filteredCatalog.map((item) => (
-                              <button
-                                key={item.id}
-                                onClick={() =>
-                                  openFoodInfoSheet(item, defaultZoneFilter)
-                                }
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center transition cursor-pointer"
-                              >
-                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
-                                  {item.emoji}
-                                </div>
-                                <span className="text-[12px] font-semibold text-[#141715]">
-                                  {item.name}
-                                </span>
-                              </button>
-                            ))}
+                          {/* Calm Unified Subordinate Food Pills */}
+                          <div className="space-y-2.5 pt-1">
+                            <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                              {manualCategory === "All"
+                                ? "All Groceries"
+                                : manualCategory}
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              {filteredCatalog.map((item) => (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onClick={() =>
+                                    openFoodInfoSheet(item, defaultZoneFilter)
+                                  }
+                                  className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
+                                >
+                                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
+                                    {item.emoji}
+                                  </span>
+                                  <span className="text-[12.5px] font-medium text-[#4A4F49]">
+                                    {item.name}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
                           </div>
                         </div>
 
@@ -3532,14 +3575,14 @@ export default function FreshDateApp() {
                       })}
                     </div>
 
-                    {/* 3-Column Visual Food Grid (Matching Add to Fridge Recent Entries) */}
+                    {/* Calm Unified Subordinate Food Pills (Matching Add to Fridge & My Week) */}
                     <div className="space-y-2.5">
-                      <div className={T_CARD_TITLE}>
+                      <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                         {addToListCategory === "All"
                           ? "All Groceries"
                           : addToListCategory}
                       </div>
-                      <div className="grid grid-cols-3 gap-2.5">
+                      <div className="flex flex-wrap gap-2">
                         {filteredAddToListCatalog.map((option) => {
                           const isSelected = Boolean(
                             suggestedCheckedMap[option.id]
@@ -3549,26 +3592,30 @@ export default function FreshDateApp() {
                               key={option.id}
                               type="button"
                               onClick={() => handleToggleAddToListItem(option)}
-                              className={`relative rounded-[20px] p-3 flex flex-col items-center text-center active:scale-95 transition cursor-pointer ${
+                              className={`rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 active:scale-[0.98] transition cursor-pointer ${
                                 isSelected
                                   ? "bg-[#EFF4EA]"
                                   : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
                               }`}
                             >
-                              {isSelected && (
-                                <span className="absolute top-2.5 right-2.5 text-[#5E8D3B]">
-                                  <Check
-                                    className="w-3.5 h-3.5"
-                                    strokeWidth={2.5}
-                                  />
-                                </span>
-                              )}
-                              <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
                                 {option.emoji}
-                              </div>
-                              <span className="text-[12px] font-semibold text-[#141715] line-clamp-1 w-full">
+                              </span>
+                              <span
+                                className={`text-[12.5px] font-medium ${
+                                  isSelected
+                                    ? "text-[#141715]"
+                                    : "text-[#4A4F49]"
+                                }`}
+                              >
                                 {option.name}
                               </span>
+                              {isSelected && (
+                                <Check
+                                  className="w-3.5 h-3.5 text-[#5E8D3B]"
+                                  strokeWidth={2.5}
+                                />
+                              )}
                             </button>
                           );
                         })}
