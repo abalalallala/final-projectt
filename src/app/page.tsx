@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Toaster, toast } from "sonner";
 import {
@@ -18,8 +18,8 @@ import {
   Upload,
   Trash2,
   RotateCcw,
-  Snowflake,
-  Thermometer,
+  Camera,
+  RefreshCw,
 } from "lucide-react";
 import {
   INITIAL_FRIDGE_ITEMS,
@@ -72,7 +72,7 @@ const BTN_PILL_ACTIVE =
 const BTN_PILL_DARK =
   "bg-[#181B19] hover:bg-[#2A2F2C] active:scale-95 text-white font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5";
 const BTN_STEPPER =
-  "w-6 h-6 rounded-full bg-[#F3F4F1] hover:bg-[#E7E9E4] active:scale-90 text-[#141715] font-semibold text-[13px] flex items-center justify-center transition cursor-pointer";
+  "w-6 h-6 rounded-full hover:bg-[#F3F4F1] active:scale-90 text-[#141715] font-semibold text-[13px] flex items-center justify-center transition cursor-pointer";
 const BTN_ICON_CIRCLE =
   "w-9 h-9 rounded-full bg-[#F4F5F3] hover:bg-[#EAECE7] active:scale-90 text-[#141715] flex items-center justify-center transition cursor-pointer";
 
@@ -148,7 +148,100 @@ export default function FreshDateApp() {
   const [draftShelfLife, setDraftShelfLife] = useState(5);
 
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
+  const [capturedPhotos, setCapturedPhotos] = useState<string[]>([]);
+  const [cameraFacing, setCameraFacing] = useState<"environment" | "user">(
+    "environment"
+  );
+  const [cameraStatus, setCameraStatus] = useState<
+    "idle" | "starting" | "live" | "unavailable"
+  >("idle");
+  const [cameraErrorMsg, setCameraErrorMsg] = useState<string | null>(null);
+  const [shutterFlash, setShutterFlash] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const nativeCameraInputRef = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  // Real Mobile Camera Stream Lifecycle (WebRTC rear/front camera)
+  useEffect(() => {
+    const stopStream = () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+      if (videoRef.current) {
+        videoRef.current.srcObject = null;
+      }
+    };
+
+    if (importScreen !== "scan") {
+      stopStream();
+      setCameraStatus("idle");
+      setCameraErrorMsg(null);
+      return;
+    }
+
+    let cancelled = false;
+
+    const startCamera = async () => {
+      setCameraStatus("starting");
+      setCameraErrorMsg(null);
+
+      if (
+        typeof navigator === "undefined" ||
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+      ) {
+        if (!cancelled) {
+          setCameraStatus("unavailable");
+          setCameraErrorMsg(
+            "Live preview requires HTTPS. Tap the shutter below to open your phone's real camera."
+          );
+        }
+        return;
+      }
+
+      try {
+        stopStream();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: cameraFacing },
+            width: { ideal: 1280 },
+            height: { ideal: 1280 },
+          },
+          audio: false,
+        });
+
+        if (cancelled) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+
+        streamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play().catch(() => {});
+        }
+        setCameraStatus("live");
+      } catch {
+        if (!cancelled) {
+          setCameraStatus("unavailable");
+          setCameraErrorMsg(
+            "Tap the shutter button below to capture with your phone's native camera."
+          );
+        }
+      }
+    };
+
+    startCamera();
+
+    return () => {
+      cancelled = true;
+      stopStream();
+    };
+  }, [importScreen, cameraFacing]);
 
   // =========================================================================
   // 3. MY WEEK & RECIPES STATE
@@ -503,8 +596,42 @@ export default function FreshDateApp() {
     if (!file) return;
     const url = URL.createObjectURL(file);
     setUploadedPhotoUrl(url);
-    notify("Auto-recognized: Corn");
-    openFoodInfoSheet(CATALOG_ITEMS[1]);
+    setCapturedPhotos((prev) => [url, ...prev].slice(0, 8));
+    const recognizedItem =
+      cameraMode === "scan" ? RECENT_ENTRIES[0] : CATALOG_ITEMS[1];
+    notify(`Photo captured · Detected ${recognizedItem.name}`);
+    openFoodInfoSheet(recognizedItem);
+    e.target.value = "";
+  };
+
+  const handleCaptureRealPhoto = () => {
+    if (
+      cameraStatus === "live" &&
+      videoRef.current &&
+      canvasRef.current &&
+      videoRef.current.videoWidth > 0
+    ) {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        setShutterFlash(true);
+        setTimeout(() => setShutterFlash(false), 180);
+        setUploadedPhotoUrl(dataUrl);
+        setCapturedPhotos((prev) => [dataUrl, ...prev].slice(0, 8));
+        const recognizedItem =
+          cameraMode === "scan" ? RECENT_ENTRIES[0] : CATALOG_ITEMS[1];
+        notify(`Captured · Detected ${recognizedItem.name}`);
+        openFoodInfoSheet(recognizedItem);
+        return;
+      }
+    }
+    // Fallback to native iOS / Android camera capture when WebRTC live stream is unavailable
+    nativeCameraInputRef.current?.click();
   };
 
   const toggleMealAbsence = (
@@ -1206,84 +1333,63 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 1.5: MINIMAL WELCOME (Reference-Inspired Showcase Layout)
+            SCREEN 1.5: EDITORIAL TYPOGRAPHY-HERO WELCOME PAGE
            =================================================================== */}
         {appStage === "intro" && (
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white"
+            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white relative overflow-hidden"
           >
-            <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={() => setAppStage("login")}
-                  className={BTN_ICON_CIRCLE}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-[12px] font-semibold tracking-[0.12em] uppercase text-[#8D928B]">
-                  FRESHDATE
-                </span>
-                <div className="w-9" />
+            {/* Subtle Minimalist Ambient Decoration */}
+            <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#F2F6EC] blur-3xl opacity-90" />
+            <div className="pointer-events-none absolute bottom-24 -left-16 w-52 h-52 rounded-full bg-[#F6F7F5] blur-2xl opacity-90" />
+
+            <div className="relative z-10 flex items-center justify-between">
+              <button
+                onClick={() => setAppStage("login")}
+                className={BTN_ICON_CIRCLE}
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8D928B]">
+                FRESHDATE
+              </span>
+              <div className="w-9" />
+            </div>
+
+            {/* Hero Typography Centerpiece */}
+            <div className="relative z-10 my-auto py-8 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F7F5] text-[11px] font-semibold tracking-[0.06em] uppercase text-[#5C615B]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
+                <span>Welcome</span>
               </div>
 
-              <div className="space-y-2">
-                <h1 className="text-[28px] font-bold text-[#141715] tracking-[-0.025em] leading-[1.15]">
-                  Welcome
-                </h1>
-                <p className={T_PAGE_SUB}>
-                  FRESHDATE links your fridge inventory with your weekly dining plans so you only buy what you will actually eat.
-                </p>
-              </div>
+              <h1 className="text-[38px] font-bold text-[#141715] tracking-[-0.035em] leading-[1.08]">
+                Buy only what
+                <br />
+                you&apos;ll actually
+                <br />
+                <span className="text-[#8D928B]">eat.</span>
+              </h1>
 
-              {/* Clean Minimalist Preview Card inspired by Reference Left Screen */}
-              <div className="bg-[#F6F7F5] rounded-[28px] p-4 space-y-2.5">
-                {[
-                  { emoji: "🥛", name: "Milk", cat: "Dairy", time: "1d", urgent: true },
-                  { emoji: "🥦", name: "Broccoli", cat: "Produce", time: "2d", urgent: true },
-                  { emoji: "🥔", name: "Potatoes", cat: "Staples", time: "4d", urgent: false },
-                ].map((sample) => (
-                  <div
-                    key={sample.name}
-                    className="bg-white rounded-[18px] px-3.5 py-2.5 flex items-center justify-between"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[#F6F7F5] flex items-center justify-center text-xl">
-                        {sample.emoji}
-                      </div>
-                      <div>
-                        <div className="text-[13px] font-semibold text-[#141715]">
-                          {sample.name}
-                        </div>
-                        <div className="text-[11px] text-[#8D928B]">
-                          {sample.cat}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      {sample.urgent && (
-                        <span className="text-[13px] font-bold text-[#141715]">
-                          !
-                        </span>
-                      )}
-                      <div className="w-9 h-9 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[12px] font-semibold text-[#141715]">
-                        {sample.time}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+              <div className="w-10 h-[2px] bg-[#141715] rounded-full" />
 
-                <div className="flex items-center justify-center gap-1.5 pt-2">
-                  <span className="w-4 h-1 rounded-full bg-[#181B19]" />
-                  <span className="w-1 h-1 rounded-full bg-[#C7CBC4]" />
-                  <span className="w-1 h-1 rounded-full bg-[#C7CBC4]" />
-                </div>
+              <p className="text-[16px] text-[#6E736D] leading-[1.6] max-w-[310px] font-normal">
+                FRESHDATE links your fridge inventory with your weekly dining plans—so nothing goes to waste.
+              </p>
+
+              <div className="flex items-center gap-2 pt-2 text-[11px] font-medium tracking-[0.04em] text-[#9BA099]">
+                <span>Track</span>
+                <span>·</span>
+                <span>Plan</span>
+                <span>·</span>
+                <span>Shop Smart</span>
               </div>
             </div>
 
-            <div className="pt-6">
+            <div className="relative z-10 pt-4">
               <button
                 onClick={() => setAppStage("onboarding")}
                 className={`w-full ${BTN_PRIMARY}`}
@@ -1404,7 +1510,8 @@ export default function FreshDateApp() {
                           </span>
                         </div>
 
-                        <div className="space-y-2.5">
+                        {/* Pure 2-Level Meal Sections Directly on White Canvas (Matching Reference 4) */}
+                        <div className="divide-y divide-[#EFEFE9]">
                           {(["Breakfast", "Lunch", "Dinner"] as const).map(
                             (mealType) => {
                               const slot = currentDaySchedule.meals[mealType];
@@ -1412,7 +1519,7 @@ export default function FreshDateApp() {
                               const isOut = slot.status === "dining_out";
 
                               return (
-                                <div key={mealType} className={CARD_CLS}>
+                                <div key={mealType} className="py-3 first:pt-1">
                                   <div
                                     onClick={() =>
                                       setExpandedMeal((prev) =>
@@ -1441,7 +1548,9 @@ export default function FreshDateApp() {
                                         )
                                       }
                                       className={
-                                        isOut ? BTN_PILL_DARK : BTN_PILL_ACTIVE
+                                        isOut
+                                          ? BTN_PILL_DARK
+                                          : "bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                                       }
                                     >
                                       <span
@@ -1467,9 +1576,9 @@ export default function FreshDateApp() {
                                         }}
                                         className="overflow-hidden"
                                       >
-                                        <div className="pt-3.5 mt-3.5 border-t border-[#E8EAE5]">
+                                        <div className="pt-3">
                                           {isOut ? (
-                                            <div className="py-3 px-4 text-center text-[12px] text-[#7E837D] bg-white rounded-[16px]">
+                                            <div className="py-3.5 px-4 text-center text-[12px] text-[#7E837D] bg-[#F6F7F5] rounded-[18px]">
                                               Marked as Dining Out — Excluded from grocery quota
                                             </div>
                                           ) : (
@@ -1484,9 +1593,9 @@ export default function FreshDateApp() {
                                                       );
                                                       setWeekSubScreen("recipes");
                                                     }}
-                                                    className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center cursor-pointer transition`}
+                                                    className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center cursor-pointer transition"
                                                   >
-                                                    <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
+                                                    <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
                                                       {item.emoji}
                                                     </div>
                                                     <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
@@ -1557,7 +1666,8 @@ export default function FreshDateApp() {
                       <div className={FRIDGE_FRAME_CLS}>
                         {renderCalendarCard()}
 
-                        <div className={`${CARD_CLS} space-y-3.5 relative`}>
+                        {/* Pure 2-Level Recipes Section Directly on White Canvas */}
+                        <div className="space-y-3.5 relative pt-1">
                           <div className="flex items-center justify-between">
                             <div className="relative">
                               <button
@@ -1565,7 +1675,7 @@ export default function FreshDateApp() {
                                 onClick={() =>
                                   setShowRecipeMealMenu(!showRecipeMealMenu)
                                 }
-                                className={BTN_PILL_ACTIVE}
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                               >
                                 <span>{recipeMealFilter}</span>
                                 <ChevronDown
@@ -1631,9 +1741,9 @@ export default function FreshDateApp() {
                                   setActiveRecipe(r);
                                   setWeekSubScreen("details");
                                 }}
-                                className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center cursor-pointer transition`}
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center cursor-pointer transition"
                               >
-                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
+                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
                                   {r.emoji}
                                 </div>
                                 <span className="text-[12px] font-semibold text-[#141715] line-clamp-2 leading-tight">
@@ -1659,8 +1769,8 @@ export default function FreshDateApp() {
                           </button>
                         </div>
 
-                        {/* Used Ingredients Card */}
-                        <div className={`${CARD_CLS} space-y-3`}>
+                        {/* Pure 2-Level Used Ingredients Section Directly on White Canvas */}
+                        <div className="space-y-3 pt-2 border-t border-[#EFEFE9]">
                           <div className="flex items-center justify-between">
                             <div>
                               <span className={T_CARD_TITLE}>
@@ -1677,7 +1787,7 @@ export default function FreshDateApp() {
                                   setAddedOtherIngredients([]);
                                   notify("Reset ingredients");
                                 }}
-                                className={BTN_PILL_ACTIVE}
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                               >
                                 <RotateCcw className="w-3 h-3" />
                                 <span>Reset</span>
@@ -1711,13 +1821,13 @@ export default function FreshDateApp() {
                                   onTouchEnd={(e) =>
                                     handleTouchEndIngredient(e, ing.id)
                                   }
-                                  className={`${TILE_CLS} p-2.5 flex flex-col items-center text-center cursor-grab active:cursor-grabbing transition ${
+                                  className={`bg-[#F6F7F5] rounded-[18px] p-2.5 flex flex-col items-center text-center cursor-grab active:cursor-grabbing transition ${
                                     isDragging
                                       ? "opacity-40 scale-95 ring-2 ring-[#D6453A]"
-                                      : "hover:bg-[#FAFBF9]"
+                                      : "hover:bg-[#EFF1EC]"
                                   }`}
                                 >
-                                  <div className="w-10 h-10 rounded-full bg-[#F6F7F5] flex items-center justify-center text-xl mb-1.5">
+                                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-xl mb-1.5">
                                     {ing.emoji}
                                   </div>
                                   <span className="text-[11px] font-semibold text-[#141715] leading-tight">
@@ -1730,9 +1840,9 @@ export default function FreshDateApp() {
                             <button
                               type="button"
                               onClick={() => setShowOtherIngredientModal(true)}
-                              className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-2.5 flex flex-col items-center justify-center text-center transition cursor-pointer`}
+                              className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-2.5 flex flex-col items-center justify-center text-center transition cursor-pointer"
                             >
-                              <div className="w-10 h-10 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[#141715] mb-1.5">
+                              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#141715] mb-1.5">
                                 <Plus className="w-4 h-4" />
                               </div>
                               <span className="text-[11px] font-semibold text-[#141715] leading-tight">
@@ -1991,7 +2101,8 @@ export default function FreshDateApp() {
                     </button>
                   </div>
 
-                  <div className={FRIDGE_FRAME_CLS}>
+                  {/* Pure 2-Level Category Sections Directly on White Canvas (Matching Reference 4) */}
+                  <div className="flex-1 flex flex-col divide-y divide-[#EFEFE9]">
                     {(
                       [
                         "Staples",
@@ -2010,7 +2121,7 @@ export default function FreshDateApp() {
                           : quotaInfo.netToBuy === 0 || items.length === 0;
 
                       return (
-                        <div key={catKey} className={CARD_CLS}>
+                        <div key={catKey} className="py-3.5 first:pt-1">
                           <div
                             onClick={() =>
                               setManualCategoryCollapse((prev) => ({
@@ -2035,11 +2146,11 @@ export default function FreshDateApp() {
                             </div>
                             <div className="flex items-center gap-2">
                               {quotaInfo.quotaText ? (
-                                <span className="text-[11px] font-semibold text-[#141715] bg-white px-2.5 py-1 rounded-full">
+                                <span className="text-[11px] font-semibold text-[#141715] bg-[#F6F7F5] px-2.5 py-1 rounded-full">
                                   {quotaInfo.quotaText}
                                 </span>
                               ) : (
-                                <span className="text-[11px] font-semibold text-[#5E8D3B] bg-white px-2.5 py-1 rounded-full">
+                                <span className="text-[11px] font-semibold text-[#5E8D3B] bg-[#F6F7F5] px-2.5 py-1 rounded-full">
                                   Stocked ✓
                                 </span>
                               )}
@@ -2060,7 +2171,7 @@ export default function FreshDateApp() {
                                 transition={{ duration: 0.24, ease: IOS_EASE }}
                                 className="overflow-hidden"
                               >
-                                <div className="pt-3.5 mt-3.5 border-t border-[#E8EAE5] flex overflow-x-auto gap-2.5 px-0.5 py-0.5 no-scrollbar snap-x snap-mandatory">
+                                <div className="pt-3 flex overflow-x-auto gap-2.5 px-0.5 py-0.5 no-scrollbar snap-x snap-mandatory">
                                   {items.map((item) => (
                                     <div
                                       key={item.id}
@@ -2070,10 +2181,10 @@ export default function FreshDateApp() {
                                           item.checked
                                         )
                                       }
-                                      className={`w-[114px] shrink-0 snap-start rounded-[18px] p-2.5 flex flex-col justify-between transition-all duration-150 cursor-pointer ${
+                                      className={`w-[116px] shrink-0 snap-start rounded-[20px] p-3 flex flex-col justify-between transition-all duration-150 cursor-pointer ${
                                         item.checked
-                                          ? "bg-white ring-1.5 ring-[#181B19]"
-                                          : "bg-white/65 opacity-75 hover:opacity-100"
+                                          ? "bg-[#F6F7F5] ring-1.5 ring-[#181B19]"
+                                          : "bg-[#F6F7F5] opacity-70 hover:opacity-100"
                                       }`}
                                     >
                                       <div className="w-full flex items-center justify-between">
@@ -2094,7 +2205,7 @@ export default function FreshDateApp() {
                                           className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold cursor-pointer transition ${
                                             item.checked
                                               ? "bg-[#181B19] text-white"
-                                              : "bg-[#F3F4F1] text-transparent"
+                                              : "bg-white text-transparent"
                                           }`}
                                         >
                                           ✓
@@ -2102,7 +2213,7 @@ export default function FreshDateApp() {
                                       </div>
 
                                       <div className="my-2.5 flex flex-col items-center text-center">
-                                        <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
+                                        <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
                                           {item.emoji}
                                         </div>
                                         <span className="text-[13px] font-semibold text-[#141715] line-clamp-1 w-full">
@@ -2112,14 +2223,14 @@ export default function FreshDateApp() {
 
                                       <div
                                         onClick={(e) => e.stopPropagation()}
-                                        className="h-7 rounded-full bg-[#F6F7F5] w-full flex items-center justify-between px-1"
+                                        className="h-7 rounded-full bg-white w-full flex items-center justify-between px-1"
                                       >
                                         <button
                                           type="button"
                                           onClick={() =>
                                             adjustSuggestedServings(item.id, -1)
                                           }
-                                          className="w-5 h-5 rounded-full bg-white text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer"
+                                          className="w-5 h-5 rounded-full hover:bg-[#F3F4F1] text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer transition"
                                         >
                                           -
                                         </button>
@@ -2131,7 +2242,7 @@ export default function FreshDateApp() {
                                           onClick={() =>
                                             adjustSuggestedServings(item.id, 1)
                                           }
-                                          className="w-5 h-5 rounded-full bg-white text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer"
+                                          className="w-5 h-5 rounded-full hover:bg-[#F3F4F1] text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer transition"
                                         >
                                           +
                                         </button>
@@ -2146,7 +2257,7 @@ export default function FreshDateApp() {
                       );
                     })}
 
-                    <div className="mt-auto pt-3">
+                    <div className="mt-auto pt-4 !border-t-0">
                       <button
                         onClick={importCheckedToFridge}
                         className={`w-full ${BTN_PRIMARY}`}
@@ -2666,16 +2777,17 @@ export default function FreshDateApp() {
                           <ChevronRight className="w-4 h-4 text-[#8D928B] shrink-0" />
                         </button>
 
-                        <div className={`${CARD_CLS} space-y-3`}>
+                        {/* Pure 2-Level Recent Entries Directly on White Canvas */}
+                        <div className="space-y-3 pt-2">
                           <div className={T_CARD_TITLE}>Recent Entries</div>
                           <div className="grid grid-cols-3 gap-2.5">
                             {RECENT_ENTRIES.map((item) => (
                               <button
                                 key={item.id}
                                 onClick={() => openFoodInfoSheet(item)}
-                                className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center transition cursor-pointer`}
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center transition cursor-pointer"
                               >
-                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
+                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
                                   {item.emoji}
                                 </div>
                                 <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
@@ -2689,8 +2801,10 @@ export default function FreshDateApp() {
                     </div>
                   )}
 
+                  {/* REAL MOBILE CAMERA SCREEN (WebRTC Live Feed + Native Capture Fallback) */}
                   {importScreen === "scan" && (
-                    <div className="flex-1 bg-[#081210] text-white flex flex-col justify-between relative overflow-hidden">
+                    <div className="flex-1 bg-[#0B0D0C] text-white flex flex-col justify-between relative overflow-hidden">
+                      {/* Hidden Gallery Picker */}
                       <input
                         ref={fileInputRef}
                         type="file"
@@ -2698,104 +2812,171 @@ export default function FreshDateApp() {
                         onChange={handlePhotoUpload}
                         className="hidden"
                       />
+                      {/* Hidden Native System Camera Capture Fallback (works even on HTTP/iOS/Android) */}
+                      <input
+                        ref={nativeCameraInputRef}
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        onChange={handlePhotoUpload}
+                        className="hidden"
+                      />
+                      {/* Hidden Canvas for Real Frame Capture */}
+                      <canvas ref={canvasRef} className="hidden" />
 
-                      <div className="pt-4 px-5 flex items-center justify-between z-20">
+                      {/* Live Full-Bleed Camera Video Stream */}
+                      <video
+                        ref={videoRef}
+                        autoPlay
+                        playsInline
+                        muted
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                          cameraStatus === "live" ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+
+                      {/* Shutter Flash Feedback */}
+                      {shutterFlash && (
+                        <div className="absolute inset-0 bg-white/80 z-30 pointer-events-none" />
+                      )}
+
+                      {/* Top Camera Controls */}
+                      <div className="relative z-20 pt-[max(16px,env(safe-area-inset-top))] px-5 flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("hub")}
-                          className={BTN_ICON_CIRCLE}
+                          className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md text-white flex items-center justify-center active:scale-90 transition cursor-pointer"
+                          aria-label="Close camera"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <button
-                          onClick={() => fileInputRef.current?.click()}
-                          className={BTN_PILL_ACTIVE}
-                        >
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>Upload</span>
-                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() =>
+                              setCameraFacing((prev) =>
+                                prev === "environment" ? "user" : "environment"
+                              )
+                            }
+                            className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md text-white flex items-center justify-center active:scale-90 transition cursor-pointer"
+                            aria-label="Flip camera"
+                          >
+                            <RefreshCw className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={() => fileInputRef.current?.click()}
+                            className="h-10 px-4 rounded-full bg-black/45 backdrop-blur-md text-white text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer"
+                          >
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Gallery</span>
+                          </button>
+                        </div>
                       </div>
 
-                      <div className="flex-1 flex flex-col items-center justify-center px-6">
-                        {cameraMode === "scan" ? (
-                          <div className="w-full h-52 relative flex items-center justify-center border-y border-dashed border-[#94C060]/40">
-                            <div className="w-full h-0.5 bg-[#94C060] shadow-[0_0_12px_#94C060] absolute animate-scan" />
-                            <span className="text-6xl">🥛</span>
+                      {/* Center Real Viewfinder Frame */}
+                      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
+                        {cameraStatus === "unavailable" ? (
+                          <div className="bg-white/10 backdrop-blur-xl rounded-[24px] p-6 max-w-[280px] text-center space-y-3 border border-white/15">
+                            <div className="w-12 h-12 rounded-full bg-white/15 mx-auto flex items-center justify-center">
+                              <Camera className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="text-[14px] font-semibold text-white">
+                              Ready to Capture
+                            </div>
+                            <p className="text-[12px] text-white/75 leading-relaxed">
+                              {cameraErrorMsg ||
+                                "Tap the shutter button to open your phone camera and take a photo."}
+                            </p>
+                          </div>
+                        ) : cameraMode === "scan" ? (
+                          <div className="w-full max-w-[290px] h-52 relative flex items-center justify-center rounded-[20px] border border-white/35 overflow-hidden">
+                            <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white rounded-tl-[12px]" />
+                            <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white rounded-tr-[12px]" />
+                            <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white rounded-bl-[12px]" />
+                            <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white rounded-br-[12px]" />
+                            <div className="w-full h-[2px] bg-white/85 shadow-[0_0_12px_rgba(255,255,255,0.85)] absolute animate-scan" />
+                            {cameraStatus === "starting" && (
+                              <span className="text-[12px] text-white/75 font-medium">
+                                Starting camera...
+                              </span>
+                            )}
                           </div>
                         ) : (
-                          <div className="w-56 h-56 relative flex items-center justify-center">
-                            <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white/80" />
-                            <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white/80" />
-                            <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white/80" />
-                            <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white/80" />
-                            {uploadedPhotoUrl ? (
-                              <img
-                                src={uploadedPhotoUrl}
-                                alt="Uploaded"
-                                className="w-full h-full object-cover rounded-[16px]"
-                              />
-                            ) : (
-                              <span className="text-6xl">🌽</span>
+                          <div className="w-64 h-64 relative flex items-center justify-center">
+                            <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white rounded-tl-[10px]" />
+                            <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white rounded-tr-[10px]" />
+                            <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white rounded-bl-[10px]" />
+                            <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white rounded-br-[10px]" />
+                            {cameraStatus === "starting" && (
+                              <span className="text-[12px] text-white/75 font-medium">
+                                Starting camera...
+                              </span>
                             )}
                           </div>
                         )}
 
-                        <div className="mt-5 px-4 py-1.5 rounded-full bg-white/15 text-white text-[12px] font-medium">
-                          Align the product — auto recognition
-                        </div>
-
-                        <button
-                          onClick={() =>
-                            openFoodInfoSheet(
-                              cameraMode === "scan"
-                                ? RECENT_ENTRIES[0]
-                                : CATALOG_ITEMS[1]
-                            )
-                          }
-                          className="mt-4 w-14 h-14 rounded-full bg-[#FFC45A] border-4 border-white/80 shadow-lg active:scale-95 transition cursor-pointer"
-                        />
-
-                        <div className="bg-white/10 p-1 rounded-full flex items-center gap-1 mt-4">
-                          {(["scan", "photo"] as const).map((m) => (
-                            <button
-                              key={m}
-                              onClick={() => setCameraMode(m)}
-                              className={
-                                cameraMode === m
-                                  ? `${BTN_PILL_ACTIVE} capitalize`
-                                  : "text-white/70 text-[12px] font-bold px-3.5 py-1.5 capitalize cursor-pointer"
-                              }
-                            >
-                              {m}
-                            </button>
-                          ))}
+                        <div className="mt-5 px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-md text-white/90 text-[12px] font-medium">
+                          {cameraMode === "scan"
+                            ? "Point at barcode or food item"
+                            : "Frame your food item and capture"}
                         </div>
                       </div>
 
-                      <div className="bg-[#04453F] p-4 rounded-t-[20px] space-y-2">
-                        <div className="flex items-center justify-between text-[12px] text-white/80 px-1">
-                          <span>Photos</span>
-                          <span className="font-bold text-white">
-                            My Photos
-                          </span>
-                          <span>⌃</span>
+                      {/* Bottom Shutter & Real Captured Photos Strip */}
+                      <div className="relative z-20 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-6 pb-[max(20px,env(safe-area-inset-bottom))] px-5 space-y-5">
+                        <div className="flex flex-col items-center gap-4">
+                          {/* Mode Switcher */}
+                          <div className="bg-white/15 backdrop-blur-md p-1 rounded-full flex items-center gap-1">
+                            {(["scan", "photo"] as const).map((m) => (
+                              <button
+                                key={m}
+                                onClick={() => setCameraMode(m)}
+                                className={
+                                  cameraMode === m
+                                    ? "bg-white text-[#141715] text-[12px] font-semibold px-4 py-1 rounded-full capitalize cursor-pointer transition"
+                                    : "text-white/75 text-[12px] font-medium px-4 py-1 rounded-full capitalize cursor-pointer transition"
+                                }
+                              >
+                                {m}
+                              </button>
+                            ))}
+                          </div>
+
+                          {/* Real Camera Shutter Button */}
+                          <button
+                            onClick={handleCaptureRealPhoto}
+                            aria-label="Take photo"
+                            className="w-[70px] h-[70px] rounded-full border-[4px] border-white p-1 flex items-center justify-center active:scale-92 transition cursor-pointer"
+                          >
+                            <span className="w-full h-full rounded-full bg-white block" />
+                          </button>
                         </div>
-                        <div className="grid grid-cols-5 gap-2">
-                          {[
-                            RECENT_ENTRIES[6],
-                            RECENT_ENTRIES[7],
-                            RECENT_ENTRIES[2],
-                            RECENT_ENTRIES[0],
-                            RECENT_ENTRIES[1],
-                          ].map((it) => (
-                            <button
-                              key={it.id}
-                              onClick={() => openFoodInfoSheet(it)}
-                              className="aspect-square rounded-[12px] bg-white/10 hover:bg-white/20 flex items-center justify-center text-2xl cursor-pointer"
-                            >
-                              {it.emoji}
-                            </button>
-                          ))}
-                        </div>
+
+                        {/* Captured Photos Strip */}
+                        {capturedPhotos.length > 0 && (
+                          <div className="space-y-2">
+                            <div className="text-[11px] font-medium text-white/65">
+                              Recent Captures
+                            </div>
+                            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                              {capturedPhotos.map((photoUrl, idx) => (
+                                <button
+                                  key={idx}
+                                  onClick={() => {
+                                    setUploadedPhotoUrl(photoUrl);
+                                    openFoodInfoSheet(CATALOG_ITEMS[1]);
+                                  }}
+                                  className="w-12 h-12 rounded-[12px] overflow-hidden shrink-0 ring-1 ring-white/25 cursor-pointer"
+                                >
+                                  <img
+                                    src={photoUrl}
+                                    alt={`Capture ${idx + 1}`}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}
@@ -2820,7 +3001,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
-                        <div className="space-y-3.5">
+                        <div className="space-y-4">
                           <div className="relative">
                             <input
                               type="text"
@@ -2832,48 +3013,42 @@ export default function FreshDateApp() {
                             <Search className="w-4 h-4 text-[#8D928B] absolute right-4 top-1/2 -translate-y-1/2" />
                           </div>
 
-                          <div className={`${CARD_CLS} space-y-3.5`}>
-                            <div className="bg-white p-1 rounded-full grid grid-cols-4 gap-1">
-                              {(
-                                [
-                                  "All",
-                                  "Staples",
-                                  "Produce",
-                                  "Protein",
-                                ] as const
-                              ).map((cat) => (
-                                <button
-                                  key={cat}
-                                  onClick={() => setManualCategory(cat)}
-                                  className={
-                                    manualCategory === cat
-                                      ? "py-1.5 rounded-full bg-[#181B19] text-white text-[12px] font-semibold cursor-pointer transition"
-                                      : "py-1.5 rounded-full text-[12px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
-                                  }
-                                >
-                                  {cat}
-                                </button>
-                              ))}
-                            </div>
+                          <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-4 gap-1">
+                            {(
+                              ["All", "Staples", "Produce", "Protein"] as const
+                            ).map((cat) => (
+                              <button
+                                key={cat}
+                                onClick={() => setManualCategory(cat)}
+                                className={
+                                  manualCategory === cat
+                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[12px] font-semibold cursor-pointer transition"
+                                    : "py-1.5 rounded-full text-[12px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
+                                }
+                              >
+                                {cat}
+                              </button>
+                            ))}
+                          </div>
 
-                            <div className="grid grid-cols-3 gap-2.5">
-                              {filteredCatalog.map((item) => (
-                                <button
-                                  key={item.id}
-                                  onClick={() =>
-                                    openFoodInfoSheet(item, defaultZoneFilter)
-                                  }
-                                  className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center transition cursor-pointer`}
-                                >
-                                  <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
-                                    {item.emoji}
-                                  </div>
-                                  <span className="text-[12px] font-semibold text-[#141715]">
-                                    {item.name}
-                                  </span>
-                                </button>
-                              ))}
-                            </div>
+                          {/* Pure 2-Level Food Grid Directly on White Canvas */}
+                          <div className="grid grid-cols-3 gap-2.5">
+                            {filteredCatalog.map((item) => (
+                              <button
+                                key={item.id}
+                                onClick={() =>
+                                  openFoodInfoSheet(item, defaultZoneFilter)
+                                }
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center transition cursor-pointer"
+                              >
+                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                                  {item.emoji}
+                                </div>
+                                <span className="text-[12px] font-semibold text-[#141715]">
+                                  {item.name}
+                                </span>
+                              </button>
+                            ))}
                           </div>
                         </div>
 
@@ -2930,12 +3105,27 @@ export default function FreshDateApp() {
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                              <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl">
-                                {selectedCatalogItem.emoji}
+                              {uploadedPhotoUrl ? (
+                                <img
+                                  src={uploadedPhotoUrl}
+                                  alt={selectedCatalogItem.name}
+                                  className="w-12 h-12 rounded-full object-cover bg-[#F6F7F5]"
+                                />
+                              ) : (
+                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl">
+                                  {selectedCatalogItem.emoji}
+                                </div>
+                              )}
+                              <div>
+                                <h3 className="text-[18px] font-bold text-[#141715]">
+                                  {selectedCatalogItem.name}
+                                </h3>
+                                {uploadedPhotoUrl && (
+                                  <span className="text-[11px] text-[#7E837D]">
+                                    Captured from camera
+                                  </span>
+                                )}
                               </div>
-                              <h3 className="text-[18px] font-bold text-[#141715]">
-                                {selectedCatalogItem.name}
-                              </h3>
                             </div>
                             <button
                               onClick={() => setSelectedCatalogItem(null)}
