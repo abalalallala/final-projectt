@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Toaster, toast } from "sonner";
 import {
   Calendar,
   Refrigerator,
@@ -305,18 +304,8 @@ export default function FreshDateApp() {
   // Me State
   const [meSubScreen, setMeSubScreen] = useState<MeSubScreen>("menu");
 
-  const notify = (msg: string) => {
-    toast.success(msg, {
-      style: {
-        background: "#181B19",
-        color: "#FFFFFF",
-        border: "none",
-        borderRadius: "999px",
-        fontSize: "12px",
-        fontWeight: 600,
-        padding: "10px 16px",
-      },
-    });
+  const notify = (_msg: string) => {
+    // Silent: direct inline UI state changes replace blocking top toast banners
   };
 
   // =========================================================================
@@ -1202,7 +1191,7 @@ export default function FreshDateApp() {
         className="flex items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-3 cursor-pointer transition-colors duration-150 bg-[#F6F7F5] hover:bg-[#EFF1EC]"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
+          <div className="w-11 h-11 rounded-full bg-white shadow-[0_1px_3px_rgba(20,23,21,0.05)] flex items-center justify-center text-2xl shrink-0">
             <span>{item.emoji}</span>
           </div>
           <div className="min-w-0 flex-1">
@@ -1237,7 +1226,13 @@ export default function FreshDateApp() {
           </span>
 
           <div
-            className={`w-10 h-10 rounded-full bg-white text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
+            className={`w-10 h-10 rounded-full bg-white shadow-[0_1px_3px_rgba(20,23,21,0.05)] ring-1 ${
+              vis.isCritical
+                ? "ring-[#F3CECB]"
+                : item.daysLeft > 7
+                ? "ring-[#E2ECD8]"
+                : "ring-[#ECEEE9]"
+            } text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
           >
             {vis.label}
           </div>
@@ -1248,8 +1243,6 @@ export default function FreshDateApp() {
 
   return (
     <div className="min-h-[100dvh] w-full app-gradient-bg select-none font-sans">
-      <Toaster position="top-center" />
-
       {/* =====================================================================
           FULL-BLEED MOBILE WEB APP CONTAINER (NO OUTER FRAME, FULL SCREEN FILL)
          ===================================================================== */}
@@ -1262,13 +1255,36 @@ export default function FreshDateApp() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white"
+            className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#8D928B]">
-                  FRESHDATE
-                </span>
+                <div className="inline-flex items-center gap-1.5">
+                  <svg
+                    viewBox="0 0 32 20"
+                    fill="none"
+                    aria-hidden="true"
+                    className="w-5 h-3.5"
+                  >
+                    <path
+                      d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                      stroke="#6B9E43"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                      stroke="#1D201E"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#5C615B]">
+                    FRESHDATE
+                  </span>
+                </div>
                 <button
                   onClick={() => setAppStage("intro")}
                   className={BTN_ICON_CIRCLE}
@@ -1349,7 +1365,7 @@ export default function FreshDateApp() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white relative overflow-hidden"
+            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
             <div className="relative z-10 flex items-center justify-between">
               <button
@@ -1426,7 +1442,7 @@ export default function FreshDateApp() {
                   const Icon = feat.icon;
                   return (
                     <div key={feat.title} className="flex items-start gap-3.5">
-                      <div className="w-9 h-9 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[#141715] shrink-0 mt-0.5">
+                      <div className="w-9 h-9 rounded-full bg-[#F1F6EB] flex items-center justify-center text-[#558434] shrink-0 mt-0.5">
                         <Icon className="w-4 h-4" strokeWidth={1.9} />
                       </div>
                       <div className="text-left">
@@ -1462,7 +1478,7 @@ export default function FreshDateApp() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-5 pt-[max(20px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white"
+            className="flex-1 px-5 pt-[max(20px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-5">
               <div className="flex items-center justify-between">
@@ -1519,7 +1535,7 @@ export default function FreshDateApp() {
            =================================================================== */}
         {appStage === "main" && (
           <>
-            <main className="flex-1 flex flex-col pt-[max(14px,env(safe-area-inset-top))] pb-28 bg-white">
+            <main className="flex-1 flex flex-col pt-[max(14px,env(safe-area-inset-top))] pb-28 bg-transparent">
               {/* -------------------------------------------------------------
                   TAB 1: MY WEEK (Screens #8, #9, #10)
                  ------------------------------------------------------------- */}
@@ -1536,8 +1552,9 @@ export default function FreshDateApp() {
                       <div className="flex items-start justify-between">
                         <div>
                           <h1 className={T_PAGE_TITLE}>My Week</h1>
-                          <p className={`${T_PAGE_SUB} mt-0.5`}>
-                            Plan dining out to avoid overbuying
+                          <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
+                            <span>Plan dining out to avoid overbuying</span>
                           </p>
                         </div>
                         <button
@@ -1976,8 +1993,15 @@ export default function FreshDateApp() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h1 className={T_PAGE_TITLE}>My Fridge</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Expiry countdown · {urgentCount} expiring soon
+                      <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            urgentCount > 0 ? "bg-[#D6453A]" : "bg-[#7FB053]"
+                          }`}
+                        />
+                        <span>
+                          Expiry countdown · {urgentCount} expiring soon
+                        </span>
                       </p>
                     </div>
                     <button
@@ -2091,8 +2115,11 @@ export default function FreshDateApp() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h1 className={T_PAGE_TITLE}>Suggested List</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Adjusted for {fridgeItems.reduce((s, i) => s + i.servings, 0)} in fridge · {weeklyAbsencesCount} meals out
+                      <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
+                        <span>
+                          Adjusted for {fridgeItems.reduce((s, i) => s + i.servings, 0)} in fridge · {weeklyAbsencesCount} meals out
+                        </span>
                       </p>
                     </div>
                     <button
@@ -3246,7 +3273,7 @@ export default function FreshDateApp() {
             {/* ===============================================================
                 ULTRA-CLEAN MINIMALIST FLOATING BOTTOM NAVIGATION DOCK
                =============================================================== */}
-            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
+            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-5 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none">
               <nav className="pointer-events-auto bg-white/92 backdrop-blur-xl rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-black/[0.04] grid grid-cols-4 gap-1">
                 {[
                   { id: "week", label: "Week", icon: Calendar },

@@ -40,6 +40,13 @@ body {
 
 .app-gradient-bg {
   background-color: #FFFFFF;
+  background-image: radial-gradient(
+    ellipse 115% 260px at 50% -70px,
+    rgba(162, 204, 128, 0.16) 0%,
+    rgba(244, 248, 240, 0.08) 45%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  background-repeat: no-repeat;
 }
 
 /* Hide scrollbars inside iOS scroll containers for native feel */
