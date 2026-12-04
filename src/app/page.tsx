@@ -678,7 +678,9 @@ export default function FreshDateApp() {
     setSelectedCatalogItem(null);
     setUploadedPhotoUrl(null);
     setImportScreen("closed");
-    setActiveTab("fridge");
+    if (activeTab !== "list") {
+      setActiveTab("fridge");
+    }
     notify(`Added ${draftServings}x ${selectedCatalogItem.name}`);
   };
 
@@ -2207,7 +2209,7 @@ export default function FreshDateApp() {
               )}
 
               {/* -------------------------------------------------------------
-                  TAB 3: WEEKLY BUYING GUIDE (Portion-First Recommendation UI)
+                  TAB 3: WEEKLY BUYING GUIDE (Pure Portion Gap Overview)
                  ------------------------------------------------------------- */}
               {activeTab === "list" && (
                 <motion.div
@@ -2215,30 +2217,28 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="flex-1 flex flex-col px-5 pt-1 space-y-4"
+                  className="flex-1 flex flex-col px-5 pt-1 space-y-5"
                 >
                   <div className="flex items-start justify-between">
                     <div>
                       <h1 className={T_PAGE_TITLE}>What to Buy</h1>
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Recommended portions for {Math.max(0, 21 - weeklyAbsencesCount)} home meals
+                        For {Math.max(0, 21 - weeklyAbsencesCount)} home meals ·{" "}
+                        {fridgeItems.reduce((s, i) => s + i.servings, 0)} in
+                        fridge
                       </p>
                     </div>
                     <button
-                      onClick={() => {
-                        setAddToListCategory("All");
-                        setAddToListSearch("");
-                        setAddToListOpen(true);
-                      }}
+                      onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
-                      aria-label="Browse more foods"
+                      aria-label="Import groceries"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {/* Portion-First Category Budget Recommendations */}
-                  <div className="flex-1 flex flex-col divide-y divide-[#EFEFE9]">
+                  {/* Pure Category Portion Gaps (Auto-updates as groceries are imported) */}
+                  <div className="flex-1 flex flex-col space-y-3">
                     {(
                       [
                         "Staples",
@@ -2247,260 +2247,73 @@ export default function FreshDateApp() {
                         "Drinks & Condiments",
                       ] as const
                     ).map((catKey) => {
-                      const items = dynamicSuggestedList.filter(
-                        (i) => i.category === catKey
-                      );
                       const quotaInfo = getCategoryDynamicQuota(catKey);
-                      const pickedServings = items
-                        .filter((i) => i.checked)
-                        .reduce((sum, i) => sum + i.servings, 0);
-                      const targetDenom = Math.max(
-                        1,
-                        quotaInfo.categoryTarget,
-                        quotaInfo.totalInFridge + pickedServings
-                      );
-                      const fridgePct = Math.min(
-                        100,
-                        (quotaInfo.totalInFridge / targetDenom) * 100
-                      );
-                      const pickedPct = Math.min(
-                        100 - fridgePct,
-                        (pickedServings / targetDenom) * 100
-                      );
-                      const maxRecommended =
-                        catKey === "Drinks & Condiments"
-                          ? quotaInfo.netToBuy
-                          : quotaInfo.netToBuy + 1;
-                      const isOverTarget =
-                        pickedServings > 0 &&
-                        (quotaInfo.netToBuy === 0 ||
-                          pickedServings > maxRecommended);
-                      const isOnTarget =
-                        quotaInfo.netToBuy > 0 &&
-                        pickedServings >= quotaInfo.netToBuy &&
-                        pickedServings <= maxRecommended;
-
-                      const isCollapsed =
-                        manualCategoryCollapse[catKey] !== undefined
-                          ? manualCategoryCollapse[catKey]
-                          : quotaInfo.netToBuy === 0;
+                      const isStocked = quotaInfo.netToBuy === 0;
+                      const fillPct = isStocked
+                        ? 100
+                        : Math.min(
+                            100,
+                            (quotaInfo.totalInFridge /
+                              Math.max(1, quotaInfo.categoryTarget)) *
+                              100
+                          );
 
                       return (
-                        <div key={catKey} className="py-4 first:pt-1">
-                          {/* Level 1: Hero Portion Recommendation + Visual Fridge/Target Bar */}
-                          <div
-                            onClick={() =>
-                              setManualCategoryCollapse((prev) => ({
-                                ...prev,
-                                [catKey]: !isCollapsed,
-                              }))
-                            }
-                            className="cursor-pointer space-y-2.5"
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div>
-                                <div className={T_CARD_TITLE}>{catKey}</div>
-                                <div className="text-[12px] text-[#8D928B] mt-0.5">
-                                  {quotaInfo.totalInFridge} in fridge ·{" "}
-                                  {quotaInfo.netToBuy === 0
-                                    ? "All set this week"
-                                    : `${quotaInfo.categoryTarget} needed this week`}
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2 shrink-0">
-                                <div className="text-right">
-                                  {quotaInfo.netToBuy === 0 &&
-                                  pickedServings === 0 ? (
-                                    <div className="text-[13px] font-semibold text-[#5E8D3B]">
-                                      Stocked ✓
-                                    </div>
-                                  ) : isOverTarget ? (
-                                    <>
-                                      <div className="text-[15px] font-bold text-[#D6453A] leading-tight">
-                                        {pickedServings} srv
-                                      </div>
-                                      <div className="text-[10px] font-medium text-[#D6453A]">
-                                        over target
-                                      </div>
-                                    </>
-                                  ) : isOnTarget ? (
-                                    <>
-                                      <div className="text-[15px] font-bold text-[#5E8D3B] leading-tight">
-                                        {pickedServings} srv ✓
-                                      </div>
-                                      <div className="text-[10px] font-medium text-[#5E8D3B]">
-                                        on target
-                                      </div>
-                                    </>
-                                  ) : pickedServings > 0 ? (
-                                    <>
-                                      <div className="text-[15px] font-bold text-[#141715] leading-tight">
-                                        {pickedServings} / {quotaInfo.quotaText}
-                                      </div>
-                                      <div className="text-[10px] font-medium text-[#8D928B]">
-                                        picked
-                                      </div>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <div className="text-[16px] font-bold text-[#141715] tracking-tight leading-tight">
-                                        {quotaInfo.quotaText}
-                                      </div>
-                                      <div className="text-[10px] font-medium text-[#8D928B]">
-                                        recommended
-                                      </div>
-                                    </>
-                                  )}
-                                </div>
-                                <ChevronDown
-                                  className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
-                                    !isCollapsed ? "rotate-180" : ""
-                                  }`}
-                                />
+                        <div
+                          key={catKey}
+                          className="bg-[#F6F7F5] rounded-[22px] p-4 space-y-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <div className={T_CARD_TITLE}>{catKey}</div>
+                              <div className="text-[12px] text-[#8D928B] mt-0.5">
+                                {quotaInfo.totalInFridge} in fridge ·{" "}
+                                {isStocked
+                                  ? "All set this week"
+                                  : `${quotaInfo.categoryTarget} needed this week`}
                               </div>
                             </div>
 
-                            {/* Quiet Portion Coverage Meter (In Fridge + Picked vs Weekly Need) */}
-                            <div className="h-1.5 w-full rounded-full bg-[#EFEFE9] overflow-hidden flex">
-                              {fridgePct > 0 && (
-                                <div
-                                  style={{ width: `${fridgePct}%` }}
-                                  className="h-full bg-[#C9D0C3] transition-all duration-300"
-                                />
-                              )}
-                              {pickedPct > 0 && (
-                                <div
-                                  style={{ width: `${pickedPct}%` }}
-                                  className={`h-full transition-all duration-300 ${
-                                    isOverTarget
-                                      ? "bg-[#D6453A]"
-                                      : "bg-[#6B9E43]"
-                                  }`}
-                                />
+                            <div className="text-right shrink-0">
+                              {isStocked ? (
+                                <span className="text-[13px] font-semibold text-[#5E8D3B]">
+                                  Stocked ✓
+                                </span>
+                              ) : (
+                                <>
+                                  <div className="text-[17px] font-bold text-[#141715] tracking-tight leading-tight">
+                                    {quotaInfo.quotaText}
+                                  </div>
+                                  <div className="text-[10.5px] font-medium text-[#8D928B] mt-0.5">
+                                    missing
+                                  </div>
+                                </>
                               )}
                             </div>
                           </div>
 
-                          {/* Level 2: Subordinate Compact Food Idea Pills */}
-                          <AnimatePresence initial={false}>
-                            {!isCollapsed && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.24, ease: IOS_EASE }}
-                                className="overflow-hidden"
-                              >
-                                <div className="pt-3 flex overflow-x-auto gap-2 py-0.5 no-scrollbar">
-                                  {items.map((item) => (
-                                    <div
-                                      key={item.id}
-                                      onClick={() =>
-                                        toggleSuggestedCheck(
-                                          item.id,
-                                          item.checked
-                                        )
-                                      }
-                                      className={`rounded-full pl-1.5 py-1.5 inline-flex items-center gap-2 shrink-0 cursor-pointer transition-colors duration-150 ${
-                                        item.checked
-                                          ? "bg-[#EFF4EA] pr-2"
-                                          : "bg-[#F6F7F5] hover:bg-[#EFF1EC] pr-3.5"
-                                      }`}
-                                    >
-                                      <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
-                                        {item.emoji}
-                                      </span>
-                                      <span
-                                        className={`text-[12.5px] font-medium whitespace-nowrap ${
-                                          item.checked
-                                            ? "text-[#141715]"
-                                            : "text-[#4A4F49]"
-                                        }`}
-                                      >
-                                        {item.name}
-                                      </span>
-
-                                      {item.checked && (
-                                        <div
-                                          onClick={(e) => e.stopPropagation()}
-                                          className="inline-flex items-center gap-0.5 ml-0.5 pl-1 border-l border-[#D8E3CE]"
-                                        >
-                                          <button
-                                            type="button"
-                                            onClick={() =>
-                                              adjustSuggestedServings(
-                                                item.id,
-                                                -1
-                                              )
-                                            }
-                                            className="w-5 h-5 rounded-full hover:bg-black/5 text-[#4A4F49] text-[13px] font-medium flex items-center justify-center cursor-pointer"
-                                          >
-                                            -
-                                          </button>
-                                          <span className="min-w-[14px] text-center text-[11.5px] font-semibold text-[#141715]">
-                                            {item.servings}
-                                          </span>
-                                          <button
-                                            type="button"
-                                            onClick={() =>
-                                              adjustSuggestedServings(
-                                                item.id,
-                                                1
-                                              )
-                                            }
-                                            className="w-5 h-5 rounded-full hover:bg-black/5 text-[#4A4F49] text-[13px] font-medium flex items-center justify-center cursor-pointer"
-                                          >
-                                            +
-                                          </button>
-                                        </div>
-                                      )}
-                                    </div>
-                                  ))}
-
-                                  {/* Rightmost "+" Pill linking to Browse Foods */}
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setAddToListCategory(catKey);
-                                      setAddToListSearch("");
-                                      setAddToListOpen(true);
-                                    }}
-                                    className="rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-1.5 shrink-0 bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] transition cursor-pointer"
-                                  >
-                                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
-                                      <Plus className="w-3.5 h-3.5" />
-                                    </span>
-                                    <span className="text-[12.5px] font-medium text-[#5C615B]">
-                                      More
-                                    </span>
-                                  </button>
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
+                          {/* Clean Portion Coverage Bar */}
+                          <div className="h-1.5 w-full rounded-full bg-white overflow-hidden">
+                            <div
+                              style={{ width: `${fillPct}%` }}
+                              className={`h-full rounded-full transition-all duration-500 ${
+                                isStocked ? "bg-[#6B9E43]" : "bg-[#9DC37C]"
+                              }`}
+                            />
+                          </div>
                         </div>
                       );
                     })}
 
-                    <div className="mt-auto pt-4 !border-t-0">
-                      {(() => {
-                        const pickedCount = dynamicSuggestedList.filter(
-                          (i) => i.checked
-                        ).length;
-                        return (
-                          <button
-                            onClick={importCheckedToFridge}
-                            className={`w-full ${BTN_PRIMARY}`}
-                          >
-                            {pickedCount > 0
-                              ? `Add ${pickedCount} Picked ${
-                                  pickedCount === 1 ? "Item" : "Items"
-                                } to My Fridge`
-                              : "Add Picked Items to My Fridge"}
-                          </button>
-                        );
-                      })()}
+                    <div className="mt-auto pt-3">
+                      <button
+                        type="button"
+                        onClick={() => setImportScreen("hub")}
+                        className={`w-full ${BTN_PRIMARY}`}
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>Import Purchased Groceries</span>
+                      </button>
                     </div>
                   </div>
                 </motion.div>
