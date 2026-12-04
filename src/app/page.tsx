@@ -432,6 +432,7 @@ export default function FreshDateApp() {
 
     if (netToBuy === 0) {
       return {
+        categoryTarget,
         netToBuy: 0,
         quotaText: "",
         totalInFridge,
@@ -440,6 +441,7 @@ export default function FreshDateApp() {
 
     if (category === "Drinks & Condiments") {
       return {
+        categoryTarget,
         netToBuy,
         quotaText: `${netToBuy} bottle${netToBuy === 1 ? "" : "s"}`,
         totalInFridge,
@@ -447,6 +449,7 @@ export default function FreshDateApp() {
     }
 
     return {
+      categoryTarget,
       netToBuy,
       quotaText: `${netToBuy}–${netToBuy + 1} srv`,
       totalInFridge,
@@ -1538,8 +1541,8 @@ export default function FreshDateApp() {
                   },
                   {
                     icon: ClipboardList,
-                    title: "Smart shopping list",
-                    desc: "Auto-adjusted grocery quantities so nothing goes to waste.",
+                    title: "Weekly buying guide",
+                    desc: "Recommended portions per food group so you never overbuy.",
                   },
                 ].map((feat) => {
                   const Icon = feat.icon;
@@ -2204,7 +2207,7 @@ export default function FreshDateApp() {
               )}
 
               {/* -------------------------------------------------------------
-                  TAB 3: SUGGESTED LIST (Clean Minimalist Hierarchy)
+                  TAB 3: WEEKLY BUYING GUIDE (Portion-First Recommendation UI)
                  ------------------------------------------------------------- */}
               {activeTab === "list" && (
                 <motion.div
@@ -2216,9 +2219,9 @@ export default function FreshDateApp() {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h1 className={T_PAGE_TITLE}>Suggested List</h1>
+                      <h1 className={T_PAGE_TITLE}>What to Buy</h1>
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Adjusted for {fridgeItems.reduce((s, i) => s + i.servings, 0)} in fridge · {weeklyAbsencesCount} meals out
+                        Recommended portions for {Math.max(0, 21 - weeklyAbsencesCount)} home meals
                       </p>
                     </div>
                     <button
@@ -2228,13 +2231,13 @@ export default function FreshDateApp() {
                         setAddToListOpen(true);
                       }}
                       className={BTN_ICON_CIRCLE}
-                      aria-label="Add item to list"
+                      aria-label="Browse more foods"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {/* Pure 2-Level Category Sections Directly on White Canvas (Matching Reference 4) */}
+                  {/* Portion-First Category Budget Recommendations */}
                   <div className="flex-1 flex flex-col divide-y divide-[#EFEFE9]">
                     {(
                       [
@@ -2248,13 +2251,43 @@ export default function FreshDateApp() {
                         (i) => i.category === catKey
                       );
                       const quotaInfo = getCategoryDynamicQuota(catKey);
+                      const pickedServings = items
+                        .filter((i) => i.checked)
+                        .reduce((sum, i) => sum + i.servings, 0);
+                      const targetDenom = Math.max(
+                        1,
+                        quotaInfo.categoryTarget,
+                        quotaInfo.totalInFridge + pickedServings
+                      );
+                      const fridgePct = Math.min(
+                        100,
+                        (quotaInfo.totalInFridge / targetDenom) * 100
+                      );
+                      const pickedPct = Math.min(
+                        100 - fridgePct,
+                        (pickedServings / targetDenom) * 100
+                      );
+                      const maxRecommended =
+                        catKey === "Drinks & Condiments"
+                          ? quotaInfo.netToBuy
+                          : quotaInfo.netToBuy + 1;
+                      const isOverTarget =
+                        pickedServings > 0 &&
+                        (quotaInfo.netToBuy === 0 ||
+                          pickedServings > maxRecommended);
+                      const isOnTarget =
+                        quotaInfo.netToBuy > 0 &&
+                        pickedServings >= quotaInfo.netToBuy &&
+                        pickedServings <= maxRecommended;
+
                       const isCollapsed =
                         manualCategoryCollapse[catKey] !== undefined
                           ? manualCategoryCollapse[catKey]
-                          : quotaInfo.netToBuy === 0 || items.length === 0;
+                          : quotaInfo.netToBuy === 0;
 
                       return (
-                        <div key={catKey} className="py-3.5 first:pt-1">
+                        <div key={catKey} className="py-4 first:pt-1">
+                          {/* Level 1: Hero Portion Recommendation + Visual Fridge/Target Bar */}
                           <div
                             onClick={() =>
                               setManualCategoryCollapse((prev) => ({
@@ -2262,39 +2295,94 @@ export default function FreshDateApp() {
                                 [catKey]: !isCollapsed,
                               }))
                             }
-                            className="flex items-center justify-between cursor-pointer"
+                            className="cursor-pointer space-y-2.5"
                           >
-                            <div className="flex items-center gap-2">
-                              <span className={T_CARD_TITLE}>{catKey}</span>
-                              <span
-                                className="inline-flex items-center gap-1 text-[12px] font-medium text-[#8D928B]"
-                                title={`${quotaInfo.totalInFridge} currently in fridge`}
-                              >
-                                <Refrigerator
-                                  className="w-3.5 h-3.5 text-[#A3A8A1]"
-                                  strokeWidth={1.8}
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <div className={T_CARD_TITLE}>{catKey}</div>
+                                <div className="text-[12px] text-[#8D928B] mt-0.5">
+                                  {quotaInfo.totalInFridge} in fridge ·{" "}
+                                  {quotaInfo.netToBuy === 0
+                                    ? "All set this week"
+                                    : `${quotaInfo.categoryTarget} needed this week`}
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-2 shrink-0">
+                                <div className="text-right">
+                                  {quotaInfo.netToBuy === 0 &&
+                                  pickedServings === 0 ? (
+                                    <div className="text-[13px] font-semibold text-[#5E8D3B]">
+                                      Stocked ✓
+                                    </div>
+                                  ) : isOverTarget ? (
+                                    <>
+                                      <div className="text-[15px] font-bold text-[#D6453A] leading-tight">
+                                        {pickedServings} srv
+                                      </div>
+                                      <div className="text-[10px] font-medium text-[#D6453A]">
+                                        over target
+                                      </div>
+                                    </>
+                                  ) : isOnTarget ? (
+                                    <>
+                                      <div className="text-[15px] font-bold text-[#5E8D3B] leading-tight">
+                                        {pickedServings} srv ✓
+                                      </div>
+                                      <div className="text-[10px] font-medium text-[#5E8D3B]">
+                                        on target
+                                      </div>
+                                    </>
+                                  ) : pickedServings > 0 ? (
+                                    <>
+                                      <div className="text-[15px] font-bold text-[#141715] leading-tight">
+                                        {pickedServings} / {quotaInfo.quotaText}
+                                      </div>
+                                      <div className="text-[10px] font-medium text-[#8D928B]">
+                                        picked
+                                      </div>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <div className="text-[16px] font-bold text-[#141715] tracking-tight leading-tight">
+                                        {quotaInfo.quotaText}
+                                      </div>
+                                      <div className="text-[10px] font-medium text-[#8D928B]">
+                                        recommended
+                                      </div>
+                                    </>
+                                  )}
+                                </div>
+                                <ChevronDown
+                                  className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
+                                    !isCollapsed ? "rotate-180" : ""
+                                  }`}
                                 />
-                                <span>{quotaInfo.totalInFridge}</span>
-                              </span>
+                              </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                              {quotaInfo.quotaText ? (
-                                <span className="text-[11px] font-semibold text-[#141715] bg-[#F6F7F5] px-2.5 py-1 rounded-full">
-                                  {quotaInfo.quotaText}
-                                </span>
-                              ) : (
-                                <span className="text-[11px] font-semibold text-[#5E8D3B] bg-[#F6F7F5] px-2.5 py-1 rounded-full">
-                                  Stocked ✓
-                                </span>
+
+                            {/* Quiet Portion Coverage Meter (In Fridge + Picked vs Weekly Need) */}
+                            <div className="h-1.5 w-full rounded-full bg-[#EFEFE9] overflow-hidden flex">
+                              {fridgePct > 0 && (
+                                <div
+                                  style={{ width: `${fridgePct}%` }}
+                                  className="h-full bg-[#C9D0C3] transition-all duration-300"
+                                />
                               )}
-                              <ChevronDown
-                                className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
-                                  !isCollapsed ? "rotate-180" : ""
-                                }`}
-                              />
+                              {pickedPct > 0 && (
+                                <div
+                                  style={{ width: `${pickedPct}%` }}
+                                  className={`h-full transition-all duration-300 ${
+                                    isOverTarget
+                                      ? "bg-[#D6453A]"
+                                      : "bg-[#6B9E43]"
+                                  }`}
+                                />
+                              )}
                             </div>
                           </div>
 
+                          {/* Level 2: Subordinate Compact Food Idea Pills */}
                           <AnimatePresence initial={false}>
                             {!isCollapsed && (
                               <motion.div
@@ -2304,7 +2392,7 @@ export default function FreshDateApp() {
                                 transition={{ duration: 0.24, ease: IOS_EASE }}
                                 className="overflow-hidden"
                               >
-                                <div className="pt-3 flex overflow-x-auto gap-2.5 px-0.5 py-0.5 no-scrollbar snap-x snap-mandatory">
+                                <div className="pt-3 flex overflow-x-auto gap-2 py-0.5 no-scrollbar">
                                   {items.map((item) => (
                                     <div
                                       key={item.id}
@@ -2314,52 +2402,29 @@ export default function FreshDateApp() {
                                           item.checked
                                         )
                                       }
-                                      className={`w-[112px] shrink-0 snap-start rounded-[20px] px-3 py-3.5 flex flex-col items-center justify-between relative transition-colors duration-150 cursor-pointer ${
+                                      className={`rounded-full pl-1.5 py-1.5 inline-flex items-center gap-2 shrink-0 cursor-pointer transition-colors duration-150 ${
                                         item.checked
-                                          ? "bg-[#EFF4EA]"
-                                          : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
+                                          ? "bg-[#EFF4EA] pr-2"
+                                          : "bg-[#F6F7F5] hover:bg-[#EFF1EC] pr-3.5"
                                       }`}
                                     >
-                                      {/* Quiet top-left fridge indicator (only if already in fridge) */}
-                                      {item.inFridgeServings > 0 && (
-                                        <span className="absolute top-2.5 left-3 text-[10px] font-medium text-[#8D928B]">
-                                          Have {item.inFridgeServings}
-                                        </span>
-                                      )}
+                                      <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
+                                        {item.emoji}
+                                      </span>
+                                      <span
+                                        className={`text-[12.5px] font-medium whitespace-nowrap ${
+                                          item.checked
+                                            ? "text-[#141715]"
+                                            : "text-[#4A4F49]"
+                                        }`}
+                                      >
+                                        {item.name}
+                                      </span>
 
-                                      {/* Quiet borderless green checkmark only on selected cards */}
                                       {item.checked && (
-                                        <span
-                                          aria-label="Selected"
-                                          className="absolute top-2.5 right-3 text-[#5E8D3B]"
-                                        >
-                                          <Check
-                                            className="w-3.5 h-3.5"
-                                            strokeWidth={2.5}
-                                          />
-                                        </span>
-                                      )}
-
-                                      <div className="mt-3 mb-2 flex flex-col items-center text-center w-full">
-                                        <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-2">
-                                          {item.emoji}
-                                        </div>
-                                        <span
-                                          className={`text-[13px] font-semibold line-clamp-1 w-full ${
-                                            item.checked
-                                              ? "text-[#141715]"
-                                              : "text-[#5C615B]"
-                                          }`}
-                                        >
-                                          {item.name}
-                                        </span>
-                                      </div>
-
-                                      {/* Only show minimal borderless inline stepper when selected; quiet text otherwise */}
-                                      {item.checked ? (
                                         <div
                                           onClick={(e) => e.stopPropagation()}
-                                          className="h-6 w-full flex items-center justify-between px-0.5"
+                                          className="inline-flex items-center gap-0.5 ml-0.5 pl-1 border-l border-[#D8E3CE]"
                                         >
                                           <button
                                             type="button"
@@ -2369,11 +2434,11 @@ export default function FreshDateApp() {
                                                 -1
                                               )
                                             }
-                                            className="w-6 h-6 rounded-full hover:bg-black/5 text-[#5C615B] text-[14px] font-medium flex items-center justify-center cursor-pointer transition"
+                                            className="w-5 h-5 rounded-full hover:bg-black/5 text-[#4A4F49] text-[13px] font-medium flex items-center justify-center cursor-pointer"
                                           >
                                             -
                                           </button>
-                                          <span className="text-[12px] font-semibold text-[#141715]">
+                                          <span className="min-w-[14px] text-center text-[11.5px] font-semibold text-[#141715]">
                                             {item.servings}
                                           </span>
                                           <button
@@ -2384,20 +2449,16 @@ export default function FreshDateApp() {
                                                 1
                                               )
                                             }
-                                            className="w-6 h-6 rounded-full hover:bg-black/5 text-[#5C615B] text-[14px] font-medium flex items-center justify-center cursor-pointer transition"
+                                            className="w-5 h-5 rounded-full hover:bg-black/5 text-[#4A4F49] text-[13px] font-medium flex items-center justify-center cursor-pointer"
                                           >
                                             +
                                           </button>
-                                        </div>
-                                      ) : (
-                                        <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
-                                          {item.servings} srv
                                         </div>
                                       )}
                                     </div>
                                   ))}
 
-                                  {/* Rightmost "+" Card linking to Add to List catalog */}
+                                  {/* Rightmost "+" Pill linking to Browse Foods */}
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -2405,22 +2466,14 @@ export default function FreshDateApp() {
                                       setAddToListSearch("");
                                       setAddToListOpen(true);
                                     }}
-                                    className="w-[112px] shrink-0 snap-start rounded-[20px] px-3 py-3.5 flex flex-col items-center justify-between bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] transition cursor-pointer"
+                                    className="rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-1.5 shrink-0 bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] transition cursor-pointer"
                                   >
-                                    <div className="mt-3 mb-2 flex flex-col items-center text-center w-full">
-                                      <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#141715] mb-2">
-                                        <Plus
-                                          className="w-5 h-5"
-                                          strokeWidth={2}
-                                        />
-                                      </div>
-                                      <span className="text-[13px] font-semibold text-[#5C615B]">
-                                        Add
-                                      </span>
-                                    </div>
-                                    <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
+                                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                      <Plus className="w-3.5 h-3.5" />
+                                    </span>
+                                    <span className="text-[12.5px] font-medium text-[#5C615B]">
                                       More
-                                    </div>
+                                    </span>
                                   </button>
                                 </div>
                               </motion.div>
@@ -2431,12 +2484,23 @@ export default function FreshDateApp() {
                     })}
 
                     <div className="mt-auto pt-4 !border-t-0">
-                      <button
-                        onClick={importCheckedToFridge}
-                        className={`w-full ${BTN_PRIMARY}`}
-                      >
-                        Import Selected Items to My Fridge
-                      </button>
+                      {(() => {
+                        const pickedCount = dynamicSuggestedList.filter(
+                          (i) => i.checked
+                        ).length;
+                        return (
+                          <button
+                            onClick={importCheckedToFridge}
+                            className={`w-full ${BTN_PRIMARY}`}
+                          >
+                            {pickedCount > 0
+                              ? `Add ${pickedCount} Picked ${
+                                  pickedCount === 1 ? "Item" : "Items"
+                                } to My Fridge`
+                              : "Add Picked Items to My Fridge"}
+                          </button>
+                        );
+                      })()}
                     </div>
                   </div>
                 </motion.div>
@@ -3491,9 +3555,9 @@ export default function FreshDateApp() {
 
                   <div className="flex-1 overflow-y-auto px-5 pt-4 pb-6 space-y-5 no-scrollbar">
                     <div>
-                      <h1 className={T_PAGE_TITLE}>Add to List</h1>
+                      <h1 className={T_PAGE_TITLE}>Browse Foods</h1>
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Pick groceries or type any item you want to buy
+                        Pick options to fill your weekly portions
                       </p>
                     </div>
 
@@ -3649,7 +3713,7 @@ export default function FreshDateApp() {
                     icon: Refrigerator,
                     badge: urgentCount,
                   },
-                  { id: "list", label: "List", icon: ClipboardList },
+                  { id: "list", label: "Guide", icon: ClipboardList },
                   { id: "me", label: "Me", icon: User },
                 ].map((tab) => {
                   const Icon = tab.icon;
