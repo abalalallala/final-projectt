@@ -456,7 +456,7 @@ export default function FreshDateApp() {
 
     return {
       netToBuy,
-      quotaText: `${netToBuy}–${netToBuy + 1} srv`,
+      quotaText: `${netToBuy}–${netToBuy + 1} servings`,
       totalInFridge,
     };
   };
@@ -509,7 +509,7 @@ export default function FreshDateApp() {
             if (editingFridgeItem?.id === id) setEditingFridgeItem(null);
             return null;
           }
-          notify(`${item.name}: ${nextServings} srv`);
+          notify(`${item.name}: ${nextServings} left`);
           return { ...item, servings: nextServings };
         })
         .filter(Boolean) as FridgeItem[]
@@ -1330,7 +1330,7 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 1.5: EDITORIAL TYPOGRAPHY-HERO WELCOME PAGE
+            SCREEN 1.5: MINIMALIST BRAND WELCOME PAGE
            =================================================================== */}
         {appStage === "intro" && (
           <motion.div
@@ -1339,31 +1339,56 @@ export default function FreshDateApp() {
             transition={{ duration: 0.25, ease: IOS_EASE }}
             className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white relative overflow-hidden"
           >
-            {/* Subtle Minimalist Ambient Decoration */}
-            <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#F2F6EC] blur-3xl opacity-90" />
-            <div className="pointer-events-none absolute bottom-24 -left-16 w-52 h-52 rounded-full bg-[#F6F7F5] blur-2xl opacity-90" />
-
             <div className="relative z-10 flex items-center justify-between">
               <button
                 onClick={() => setAppStage("login")}
                 className={BTN_ICON_CIRCLE}
+                aria-label="Back"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8D928B]">
-                FRESHDATE
-              </span>
               <div className="w-9" />
             </div>
 
-            {/* Minimal 2-Level Hero Typography */}
-            <div className="relative z-10 my-auto py-8 space-y-5">
-              <h1 className="text-[48px] font-bold text-[#141715] tracking-[-0.04em] leading-[1.02]">
-                Welcome
+            {/* Centered Iconic Brand Lockup */}
+            <div className="relative z-10 my-auto flex flex-col items-center text-center pb-8">
+              <h1 className="text-[44px] font-bold text-[#1D201E] tracking-[-0.035em] leading-[1.06]">
+                <span className="block">
+                  W
+                  <span className="relative inline-block">
+                    e
+                    <svg
+                      viewBox="0 0 32 20"
+                      fill="none"
+                      aria-hidden="true"
+                      className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-[30px] h-[18px] pointer-events-none"
+                    >
+                      <path
+                        d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                        stroke="#6B9E43"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                        stroke="#1D201E"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  lcome to
+                </span>
+                <span className="block">FreshDate</span>
               </h1>
 
-              <p className="text-[17px] text-[#6E736D] leading-[1.58] max-w-[300px] font-normal">
-                FRESHDATE links your fridge with your weekly plans—so you only buy what you&apos;ll actually eat.
+              <p className="mt-4 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
+                Buy only{" "}
+                <span className="text-[#6B9E43] font-semibold">
+                  what you&apos;ll eat
+                </span>
               </p>
             </div>
 
@@ -2245,7 +2270,15 @@ export default function FreshDateApp() {
                                         </div>
                                       ) : (
                                         <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
-                                          {item.servings} srv
+                                          {item.servings}{" "}
+                                          {item.category ===
+                                          "Drinks & Condiments"
+                                            ? item.servings === 1
+                                              ? "bottle"
+                                              : "bottles"
+                                            : item.servings === 1
+                                            ? "serving"
+                                            : "servings"}
                                         </div>
                                       )}
                                     </div>
