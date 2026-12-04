@@ -20,6 +20,7 @@ import {
   RotateCcw,
   Camera,
   RefreshCw,
+  Check,
 } from "lucide-react";
 import {
   INITIAL_FRIDGE_ITEMS,
@@ -1179,18 +1180,14 @@ export default function FreshDateApp() {
     </div>
   );
 
-  // Reference-Inspired Ultra-Clean Fridge Item Row (Airy Tonal Pill + Circular White Icon + Urgent ! + Circular Countdown)
-  const renderEnhancedFridgeRow = (item: FridgeItem, isFrozen?: boolean) => {
+  // Reference-Inspired Ultra-Clean Fridge Item Row (Unified Tonal Pill + Circular White Icon + Urgent ! + Circular Countdown)
+  const renderEnhancedFridgeRow = (item: FridgeItem) => {
     const vis = getFreshnessVisuals(item);
     return (
       <div
         key={item.id}
         onClick={() => setEditingFridgeItem(item)}
-        className={`flex items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-3 cursor-pointer transition-colors duration-150 ${
-          isFrozen
-            ? "bg-[#F3F7FA] hover:bg-[#EAF2F7]"
-            : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
-        }`}
+        className="flex items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-3 cursor-pointer transition-colors duration-150 bg-[#F6F7F5] hover:bg-[#EFF1EC]"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
@@ -1359,34 +1356,15 @@ export default function FreshDateApp() {
               <div className="w-9" />
             </div>
 
-            {/* Hero Typography Centerpiece */}
-            <div className="relative z-10 my-auto py-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F7F5] text-[11px] font-semibold tracking-[0.06em] uppercase text-[#5C615B]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
-                <span>Welcome</span>
-              </div>
-
-              <h1 className="text-[38px] font-bold text-[#141715] tracking-[-0.035em] leading-[1.08]">
-                Buy only what
-                <br />
-                you&apos;ll actually
-                <br />
-                <span className="text-[#8D928B]">eat.</span>
+            {/* Minimal 2-Level Hero Typography */}
+            <div className="relative z-10 my-auto py-8 space-y-5">
+              <h1 className="text-[48px] font-bold text-[#141715] tracking-[-0.04em] leading-[1.02]">
+                Welcome
               </h1>
 
-              <div className="w-10 h-[2px] bg-[#141715] rounded-full" />
-
-              <p className="text-[16px] text-[#6E736D] leading-[1.6] max-w-[310px] font-normal">
-                FRESHDATE links your fridge inventory with your weekly dining plans—so nothing goes to waste.
+              <p className="text-[17px] text-[#6E736D] leading-[1.58] max-w-[300px] font-normal">
+                FRESHDATE links your fridge with your weekly plans—so you only buy what you&apos;ll actually eat.
               </p>
-
-              <div className="flex items-center gap-2 pt-2 text-[11px] font-medium tracking-[0.04em] text-[#9BA099]">
-                <span>Track</span>
-                <span>·</span>
-                <span>Plan</span>
-                <span>·</span>
-                <span>Shop Smart</span>
-              </div>
             </div>
 
             <div className="relative z-10 pt-4">
@@ -2021,7 +1999,7 @@ export default function FreshDateApp() {
                         >
                           <div className="space-y-2.5">
                             {refrigeratedItems.map((item) =>
-                              renderEnhancedFridgeRow(item, false)
+                              renderEnhancedFridgeRow(item)
                             )}
                           </div>
                         </motion.div>
@@ -2030,7 +2008,7 @@ export default function FreshDateApp() {
                   </div>
 
                   {/* SECTION 2: COLLAPSIBLE FROZEN */}
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 pt-3 border-t border-[#EFEFE9]">
                     <div
                       onClick={() =>
                         setCollapsedFridgeZones((prev) => ({
@@ -2064,7 +2042,7 @@ export default function FreshDateApp() {
                         >
                           <div className="space-y-2.5">
                             {frozenItems.map((item) =>
-                              renderEnhancedFridgeRow(item, true)
+                              renderEnhancedFridgeRow(item)
                             )}
                           </div>
                         </motion.div>
@@ -2181,72 +2159,86 @@ export default function FreshDateApp() {
                                           item.checked
                                         )
                                       }
-                                      className={`w-[116px] shrink-0 snap-start rounded-[20px] p-3 flex flex-col justify-between transition-all duration-150 cursor-pointer ${
+                                      className={`w-[112px] shrink-0 snap-start rounded-[20px] px-3 py-3.5 flex flex-col items-center justify-between relative transition-colors duration-150 cursor-pointer ${
                                         item.checked
-                                          ? "bg-[#F6F7F5] ring-1.5 ring-[#181B19]"
-                                          : "bg-[#F6F7F5] opacity-70 hover:opacity-100"
+                                          ? "bg-[#EFF4EA]"
+                                          : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
                                       }`}
                                     >
-                                      <div className="w-full flex items-center justify-between">
-                                        <span className="text-[10px] font-medium text-[#8D928B]">
-                                          {item.inFridgeServings > 0
-                                            ? `Have ${item.inFridgeServings}`
-                                            : "Suggested"}
+                                      {/* Quiet top-left fridge indicator (only if already in fridge) */}
+                                      {item.inFridgeServings > 0 && (
+                                        <span className="absolute top-2.5 left-3 text-[10px] font-medium text-[#8D928B]">
+                                          Have {item.inFridgeServings}
                                         </span>
-                                        <button
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            toggleSuggestedCheck(
-                                              item.id,
-                                              item.checked
-                                            );
-                                          }}
-                                          className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold cursor-pointer transition ${
-                                            item.checked
-                                              ? "bg-[#181B19] text-white"
-                                              : "bg-white text-transparent"
-                                          }`}
-                                        >
-                                          ✓
-                                        </button>
-                                      </div>
+                                      )}
 
-                                      <div className="my-2.5 flex flex-col items-center text-center">
-                                        <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                                      {/* Quiet borderless green checkmark only on selected cards */}
+                                      {item.checked && (
+                                        <span
+                                          aria-label="Selected"
+                                          className="absolute top-2.5 right-3 text-[#5E8D3B]"
+                                        >
+                                          <Check
+                                            className="w-3.5 h-3.5"
+                                            strokeWidth={2.5}
+                                          />
+                                        </span>
+                                      )}
+
+                                      <div className="mt-3 mb-2 flex flex-col items-center text-center w-full">
+                                        <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-2">
                                           {item.emoji}
                                         </div>
-                                        <span className="text-[13px] font-semibold text-[#141715] line-clamp-1 w-full">
+                                        <span
+                                          className={`text-[13px] font-semibold line-clamp-1 w-full ${
+                                            item.checked
+                                              ? "text-[#141715]"
+                                              : "text-[#5C615B]"
+                                          }`}
+                                        >
                                           {item.name}
                                         </span>
                                       </div>
 
-                                      <div
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="h-7 rounded-full bg-white w-full flex items-center justify-between px-1"
-                                      >
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            adjustSuggestedServings(item.id, -1)
-                                          }
-                                          className="w-5 h-5 rounded-full hover:bg-[#F3F4F1] text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer transition"
+                                      {/* Only show minimal borderless inline stepper when selected; quiet text otherwise */}
+                                      {item.checked ? (
+                                        <div
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="h-6 w-full flex items-center justify-between px-0.5"
                                         >
-                                          -
-                                        </button>
-                                        <span className="text-[11px] font-semibold text-[#141715]">
-                                          {item.servings}
-                                        </span>
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            adjustSuggestedServings(item.id, 1)
-                                          }
-                                          className="w-5 h-5 rounded-full hover:bg-[#F3F4F1] text-[#141715] text-[12px] font-semibold flex items-center justify-center cursor-pointer transition"
-                                        >
-                                          +
-                                        </button>
-                                      </div>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              adjustSuggestedServings(
+                                                item.id,
+                                                -1
+                                              )
+                                            }
+                                            className="w-6 h-6 rounded-full hover:bg-black/5 text-[#5C615B] text-[14px] font-medium flex items-center justify-center cursor-pointer transition"
+                                          >
+                                            -
+                                          </button>
+                                          <span className="text-[12px] font-semibold text-[#141715]">
+                                            {item.servings}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              adjustSuggestedServings(
+                                                item.id,
+                                                1
+                                              )
+                                            }
+                                            className="w-6 h-6 rounded-full hover:bg-black/5 text-[#5C615B] text-[14px] font-medium flex items-center justify-center cursor-pointer transition"
+                                          >
+                                            +
+                                          </button>
+                                        </div>
+                                      ) : (
+                                        <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
+                                          {item.servings} srv
+                                        </div>
+                                      )}
                                     </div>
                                   ))}
                                 </div>
