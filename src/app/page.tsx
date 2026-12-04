@@ -3014,7 +3014,10 @@ export default function FreshDateApp() {
                 MODERN FLOATING CAPSULE BOTTOM NAVIGATION BAR (NO FAKE HOME BAR)
                =============================================================== */}
             <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
-              <nav className="pointer-events-auto bg-white/95 backdrop-blur-xl border border-[#04453F]/10 rounded-full p-1.5 shadow-[0_12px_32px_rgba(4,69,63,0.12)] grid grid-cols-4 gap-1">
+              <nav
+                aria-label="Main navigation"
+                className="pointer-events-auto bg-white/95 backdrop-blur-xl border-[1.2px] border-[#04453F] rounded-full p-1.5 shadow-[0_10px_28px_rgba(4,69,63,0.14)] grid grid-cols-4 gap-1"
+              >
                 {[
                   { id: "week", label: "Week", icon: Calendar },
                   {
@@ -3028,9 +3031,19 @@ export default function FreshDateApp() {
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
+                  const isAtSectionRoot =
+                    isActive &&
+                    ((tab.id === "week" && weekSubScreen === "overview") ||
+                      (tab.id === "me" && meSubScreen === "menu") ||
+                      tab.id === "fridge" ||
+                      tab.id === "list");
+
                   return (
                     <button
                       key={tab.id}
+                      type="button"
+                      disabled={isAtSectionRoot}
+                      aria-current={isActive ? "page" : undefined}
                       onClick={() => {
                         setImportScreen("closed");
                         setSelectedCatalogItem(null);
@@ -3042,26 +3055,42 @@ export default function FreshDateApp() {
                         setMeSubScreen("menu");
                         setActiveTab(tab.id as ActiveTab);
                       }}
-                      className="relative py-2 rounded-full flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-transform cursor-pointer"
+                      className={`relative py-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition-all duration-200 ${
+                        isAtSectionRoot
+                          ? "cursor-default"
+                          : "hover:bg-[#F4F5F0] active:scale-95 cursor-pointer"
+                      }`}
                     >
                       {isActive && (
                         <motion.div
                           layoutId="modern-nav-active-pill"
                           transition={{ duration: 0.25, ease: IOS_EASE }}
-                          className="absolute inset-0 bg-[#FFC45A] rounded-full shadow-2xs"
+                          className="absolute inset-0 bg-[#E2E5DD] border border-[#04453F]/20 rounded-full shadow-inner"
+                        />
+                      )}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-1 left-1/2 -translate-x-1/2 z-10 w-4 h-[2px] rounded-full bg-[#6B7671]"
                         />
                       )}
                       <div className="relative z-10 flex items-center justify-center">
                         <Icon
-                          strokeWidth={isActive ? 2.4 : 1.9}
+                          strokeWidth={isActive ? 2.2 : 2}
                           className={`w-[19px] h-[19px] transition-colors duration-200 ${
                             isActive
-                              ? "text-[#04453F]"
-                              : "text-slate-400 hover:text-[#04453F]"
+                              ? "text-[#6B7671]"
+                              : "text-[#04453F]"
                           }`}
                         />
                         {tab.badge ? (
-                          <span className=" -top-1.5 -right-2.5 absolute min-w-[15px] h-[15px] px-1 rounded-full bg-red-500 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">
+                          <span
+                            className={`-top-1.5 -right-2.5 absolute min-w-[15px] h-[15px] px-1 rounded-full text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ${
+                              isActive
+                                ? "bg-slate-400 ring-[#E2E5DD]"
+                                : "bg-red-500 ring-white"
+                            }`}
+                          >
                             {tab.badge}
                           </span>
                         ) : null}
@@ -3069,8 +3098,8 @@ export default function FreshDateApp() {
                       <span
                         className={`relative z-10 text-[10px] tracking-tight transition-colors duration-200 ${
                           isActive
-                            ? "font-extrabold text-[#04453F]"
-                            : "font-semibold text-slate-400"
+                            ? "font-extrabold text-[#6B7671]"
+                            : "font-bold text-[#04453F]"
                         }`}
                       >
                         {tab.label}
