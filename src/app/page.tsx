@@ -62,11 +62,11 @@ const T_CARD_TITLE =
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
 const T_META = "text-[12px] font-normal text-[#8D928B]";
 
-// 3. Minimalist Unified Button System
+// 3. Minimalist Unified Button System (Unpressed buttons are never black; pressed/selected states turn charcoal)
 const BTN_PRIMARY =
-  "bg-[#181B19] hover:bg-[#2A2F2C] active:scale-[0.98] text-white font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
+  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#181B19] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
 const BTN_SECONDARY =
-  "bg-[#F3F4F1] hover:bg-[#E9EBE6] active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
+  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#181B19] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
 const BTN_PILL_ACTIVE =
   "bg-white hover:bg-[#FAFBF9] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition cursor-pointer inline-flex items-center justify-center gap-1.5";
 const BTN_PILL_DARK =
@@ -348,7 +348,7 @@ export default function FreshDateApp() {
       return {
         netToBuy: 0,
         quotaText: "",
-        inFridgeText: `In fridge: ${totalInFridge}`,
+        totalInFridge,
       };
     }
 
@@ -356,14 +356,14 @@ export default function FreshDateApp() {
       return {
         netToBuy,
         quotaText: `${netToBuy} bottle${netToBuy === 1 ? "" : "s"}`,
-        inFridgeText: `In fridge: ${totalInFridge}`,
+        totalInFridge,
       };
     }
 
     return {
       netToBuy,
       quotaText: `${netToBuy}–${netToBuy + 1} srv`,
-      inFridgeText: `In fridge: ${totalInFridge}`,
+      totalInFridge,
     };
   };
 
@@ -1086,15 +1086,19 @@ export default function FreshDateApp() {
             (e) => adjustFridgeServings(item.id, 1, e)
           )}
 
-          {vis.isUrgent && (
-            <span
-              className={`text-[14px] font-bold w-2 text-center ${
-                vis.isCritical ? "text-[#D6453A]" : "text-[#141715]"
-              }`}
-            >
-              !
-            </span>
-          )}
+          {/* Fixed-width urgent slot keeps every stepper aligned on the exact same vertical axis */}
+          <span
+            aria-hidden={!vis.isUrgent}
+            className={`text-[14px] font-bold w-3 text-center shrink-0 ${
+              vis.isCritical
+                ? "text-[#D6453A]"
+                : vis.isUrgent
+                ? "text-[#141715]"
+                : "opacity-0"
+            }`}
+          >
+            !
+          </span>
 
           <div
             className={`w-10 h-10 rounded-full bg-white text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
@@ -2018,8 +2022,15 @@ export default function FreshDateApp() {
                           >
                             <div className="flex items-center gap-2">
                               <span className={T_CARD_TITLE}>{catKey}</span>
-                              <span className={T_META}>
-                                · {quotaInfo.inFridgeText}
+                              <span
+                                className="inline-flex items-center gap-1 text-[12px] font-medium text-[#8D928B]"
+                                title={`${quotaInfo.totalInFridge} currently in fridge`}
+                              >
+                                <Refrigerator
+                                  className="w-3.5 h-3.5 text-[#A3A8A1]"
+                                  strokeWidth={1.8}
+                                />
+                                <span>{quotaInfo.totalInFridge}</span>
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
