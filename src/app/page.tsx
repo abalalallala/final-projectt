@@ -922,7 +922,9 @@ export default function FreshDateApp() {
                     key={idx}
                     className={`w-1.5 h-1.5 rounded-full ${
                       s.status === "dining_out"
-                        ? "bg-[#F5B841]"
+                        ? isSelected
+                          ? "bg-white/35"
+                          : "bg-[#C8CCC5]"
                         : isSelected
                         ? "bg-[#8EC35E]"
                         : "bg-[#7BA852]"
@@ -1440,7 +1442,7 @@ export default function FreshDateApp() {
                                     >
                                       <span
                                         className={`w-2 h-2 rounded-full ${
-                                          isOut ? "bg-[#F5B841]" : "bg-[#7FB053]"
+                                          isOut ? "bg-[#A1A69F]" : "bg-[#7FB053]"
                                         }`}
                                       />
                                       <span>
@@ -1480,9 +1482,9 @@ export default function FreshDateApp() {
                                                     }}
                                                     className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center cursor-pointer transition`}
                                                   >
-                                                    <span className="text-3xl mb-1.5">
+                                                    <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
                                                       {item.emoji}
-                                                    </span>
+                                                    </div>
                                                     <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
                                                       {item.name}
                                                     </span>
@@ -1508,7 +1510,7 @@ export default function FreshDateApp() {
                                 setRecipeMealFilter(expandedMeal);
                               setWeekSubScreen("recipes");
                             }}
-                            className={`${BTN_PRIMARY} w-full px-3`}
+                            className={`${BTN_SECONDARY} w-full px-3`}
                           >
                             Recipe Matches
                           </button>
@@ -1627,7 +1629,9 @@ export default function FreshDateApp() {
                                 }}
                                 className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center cursor-pointer transition`}
                               >
-                                <span className="text-3xl mb-1.5">{r.emoji}</span>
+                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
+                                  {r.emoji}
+                                </div>
                                 <span className="text-[12px] font-semibold text-[#141715] line-clamp-2 leading-tight">
                                   {r.title}
                                 </span>
@@ -1709,9 +1713,9 @@ export default function FreshDateApp() {
                                       : "hover:bg-[#FAFBF9]"
                                   }`}
                                 >
-                                  <span className="text-2xl mb-1">
+                                  <div className="w-10 h-10 rounded-full bg-[#F6F7F5] flex items-center justify-center text-xl mb-1.5">
                                     {ing.emoji}
-                                  </span>
+                                  </div>
                                   <span className="text-[11px] font-semibold text-[#141715] leading-tight">
                                     {ing.name}
                                   </span>
@@ -1724,10 +1728,10 @@ export default function FreshDateApp() {
                               onClick={() => setShowOtherIngredientModal(true)}
                               className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-2.5 flex flex-col items-center justify-center text-center transition cursor-pointer`}
                             >
-                              <div className={BTN_STEPPER}>
-                                <Plus className="w-3.5 h-3.5" />
+                              <div className="w-10 h-10 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[#141715] mb-1.5">
+                                <Plus className="w-4 h-4" />
                               </div>
-                              <span className="text-[11px] font-semibold text-[#141715] leading-tight mt-1">
+                              <span className="text-[11px] font-semibold text-[#141715] leading-tight">
                                 Other
                               </span>
                             </button>
@@ -2021,7 +2025,7 @@ export default function FreshDateApp() {
                             <div className="flex items-center gap-2">
                               {quotaInfo.quotaText ? (
                                 <span className="text-[11px] font-semibold text-[#141715] bg-white px-2.5 py-1 rounded-full">
-                                  Buy {quotaInfo.quotaText}
+                                  {quotaInfo.quotaText}
                                 </span>
                               ) : (
                                 <span className="text-[11px] font-semibold text-[#5E8D3B] bg-white px-2.5 py-1 rounded-full">
@@ -2045,7 +2049,7 @@ export default function FreshDateApp() {
                                 transition={{ duration: 0.24, ease: IOS_EASE }}
                                 className="overflow-hidden"
                               >
-                                <div className="pt-3.5 mt-3.5 border-t border-[#E8EAE5] -mx-4 px-4 flex overflow-x-auto gap-2.5 pb-0.5 no-scrollbar snap-x snap-mandatory">
+                                <div className="pt-3.5 mt-3.5 border-t border-[#E8EAE5] flex overflow-x-auto gap-2.5 px-0.5 py-0.5 no-scrollbar snap-x snap-mandatory">
                                   {items.map((item) => (
                                     <div
                                       key={item.id}
@@ -2477,7 +2481,9 @@ export default function FreshDateApp() {
                           onClick={() => handleSelectOtherIngredient(alt)}
                           className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[16px] p-2.5 flex flex-col items-center text-center transition cursor-pointer"
                         >
-                          <span className="text-2xl mb-1">{alt.emoji}</span>
+                          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-xl mb-1.5">
+                            {alt.emoji}
+                          </div>
                           <span className="text-[11px] font-semibold text-[#141715]">
                             {alt.name}
                           </span>
@@ -2658,9 +2664,9 @@ export default function FreshDateApp() {
                                 onClick={() => openFoodInfoSheet(item)}
                                 className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center transition cursor-pointer`}
                               >
-                                <span className="text-3xl mb-1.5">
+                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
                                   {item.emoji}
-                                </span>
+                                </div>
                                 <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
                                   {item.name}
                                 </span>
@@ -2848,9 +2854,9 @@ export default function FreshDateApp() {
                                   }
                                   className={`${TILE_CLS} hover:bg-[#FAFBF9] active:scale-95 p-3 flex flex-col items-center text-center transition cursor-pointer`}
                                 >
-                                  <span className="text-3xl mb-1.5">
+                                  <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl mb-1.5">
                                     {item.emoji}
-                                  </span>
+                                  </div>
                                   <span className="text-[12px] font-semibold text-[#141715]">
                                     {item.name}
                                   </span>
