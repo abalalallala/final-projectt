@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --brand-forest: #04453F;
-  --brand-sage: #94C060;
-  --brand-butter: #F0E98F;
-  --brand-amber: #FFC45A;
-  --surface-bg: #F4F6EE;
-  --surface-card: #FFFFFF;
+  --brand-forest: #0E2F2A;
+  --brand-sage: #7FB053;
+  --brand-amber: #F5B841;
+  --surface-bg: #FFFFFF;
+  --surface-subtle: #F6F7F5;
+  --surface-muted: #EFEFE9;
+  --text-primary: #141715;
+  --text-secondary: #7C827B;
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -22,7 +24,7 @@ select,
 option,
 button,
 textarea {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
 }
 
 html,
@@ -30,18 +32,14 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background-color: #ECF3E1;
-  background-image: linear-gradient(180deg, #ECF3E1 0%, #BED869 28%, #E4E27E 68%, #EFE98D 100%);
-  background-attachment: fixed;
-  color: #0F2926;
+  background-color: #FFFFFF;
+  color: #141715;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
 }
 
 .app-gradient-bg {
-  background-color: #ECF3E1;
-  background-image: linear-gradient(180deg, #ECF3E1 0%, #BED869 28%, #E4E27E 68%, #EFE98D 100%);
-  background-attachment: fixed;
+  background-color: #FFFFFF;
 }
 
 /* Hide scrollbars inside iOS scroll containers for native feel */
@@ -53,28 +51,9 @@ body {
   scrollbar-width: none;
 }
 
-/* Soft Multi-Layer Brand Shadows */
+/* Whisper-soft Ambient Shadow for Floating Dock & Popovers */
 .pro-card-shadow {
-  box-shadow: 0 3px 10px rgba(4, 69, 63, 0.06);
-}
-
-/* Original Design: Warm Amber Button & Badge Style */
-.amber-gradient-btn {
-  background: #FFC45A;
-  border: 1.2px solid #04453F;
-}
-
-/* Original Design: Green-to-Lime Header Pill & Top Circle Button Gradient */
-.sage-gradient-pill {
-  background: linear-gradient(90deg, #82B649 0%, #9CC65A 70%, #C7DC6E 100%);
-  border: 1.5px solid #04453F;
-}
-
-.pro-glass-header {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 30px rgba(14, 47, 42, 0.06);
 }
 
 /* Custom Range Slider for Vernier Caliper Weight Scale */
@@ -86,20 +65,20 @@ input[type="range"].vernier-slider {
 }
 
 input[type="range"].vernier-slider::-webkit-slider-runnable-track {
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(148, 192, 96, 0.25), rgba(4, 69, 63, 0.2), rgba(255, 196, 90, 0.35));
+  background: #E5E7E2;
 }
 
 input[type="range"].vernier-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 999px;
-  background: #04453F;
-  border: 3px solid #FFC45A;
-  box-shadow: 0 3px 10px rgba(4, 69, 63, 0.3);
+  background: #141715;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   margin-top: -8px;
   transition: transform 0.15s ease;
 }
