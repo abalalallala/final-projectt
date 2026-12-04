@@ -62,15 +62,15 @@ const T_CARD_TITLE =
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
 const T_META = "text-[12px] font-normal text-[#8D928B]";
 
-// 3. Minimalist Unified Button System (Unpressed buttons are light gray; pressed/selected states turn brand green)
+// 3. Minimalist Unified Button System (Unpressed buttons are never black; pressed/selected states turn charcoal)
 const BTN_PRIMARY =
-  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#4E8D35] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
+  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#181B19] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
 const BTN_SECONDARY =
-  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#4E8D35] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
+  "bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#181B19] active:text-white active:scale-[0.98] text-[#141715] font-semibold text-[14px] rounded-full px-6 py-3.5 transition cursor-pointer inline-flex items-center justify-center gap-2";
 const BTN_PILL_ACTIVE =
   "bg-white hover:bg-[#FAFBF9] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.06)] transition cursor-pointer inline-flex items-center justify-center gap-1.5";
 const BTN_PILL_DARK =
-  "bg-[#4E8D35] hover:bg-[#427A2C] active:scale-95 text-white font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5";
+  "bg-[#181B19] hover:bg-[#2A2F2C] active:scale-95 text-white font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5";
 const BTN_STEPPER =
   "w-6 h-6 rounded-full hover:bg-[#F3F4F1] active:scale-90 text-[#141715] font-semibold text-[13px] flex items-center justify-center transition cursor-pointer";
 const BTN_ICON_CIRCLE =
@@ -985,7 +985,7 @@ export default function FreshDateApp() {
                 onClick={() => setCalendarRange(mode)}
                 className={`px-3 py-1 rounded-full text-[11px] font-semibold capitalize transition-all duration-200 cursor-pointer ${
                   active
-                    ? "bg-[#4E8D35] text-white"
+                    ? "bg-[#181B19] text-white"
                     : "text-[#8D928B] hover:text-[#141715]"
                 }`}
               >
@@ -1024,14 +1024,14 @@ export default function FreshDateApp() {
                 calendarRange === "month" ? "py-1.5" : "py-2.5"
               } rounded-[14px] transition-all duration-200 active:scale-95 cursor-pointer ${
                 isSelected
-                  ? "bg-[#4E8D35] text-white"
+                  ? "bg-[#181B19] text-white"
                   : "hover:bg-white/80 text-[#141715]"
               }`}
             >
               {calendarRange === "week" && (
                 <span
                   className={`text-[10px] font-medium ${
-                    isSelected ? "text-white/80" : "text-[#8D928B]"
+                    isSelected ? "text-white/70" : "text-[#8D928B]"
                   }`}
                 >
                   {d.dayName}
@@ -1048,7 +1048,7 @@ export default function FreshDateApp() {
                           ? "bg-white/35"
                           : "bg-[#C8CCC5]"
                         : isSelected
-                        ? "bg-[#E2F7C8]"
+                        ? "bg-[#8EC35E]"
                         : "bg-[#7BA852]"
                     }`}
                   />
@@ -1642,7 +1642,7 @@ export default function FreshDateApp() {
                                     >
                                       <span
                                         className={`w-2 h-2 rounded-full ${
-                                          isOut ? "bg-white/75" : "bg-[#7FB053]"
+                                          isOut ? "bg-[#A1A69F]" : "bg-[#7FB053]"
                                         }`}
                                       />
                                       <span>
@@ -1773,7 +1773,7 @@ export default function FreshDateApp() {
                                       }}
                                       className={`py-1.5 rounded-full text-[12px] font-semibold transition-all duration-200 cursor-pointer ${
                                         active
-                                          ? "bg-[#4E8D35] text-white"
+                                          ? "bg-[#181B19] text-white"
                                           : "text-[#7E837D] hover:text-[#141715]"
                                       }`}
                                     >
@@ -2550,7 +2550,7 @@ export default function FreshDateApp() {
                                 }
                                 className={`w-11 h-6 rounded-full p-0.5 transition cursor-pointer ${
                                   reminderEnabled
-                                    ? "bg-[#4E8D35]"
+                                    ? "bg-[#181B19]"
                                     : "bg-[#D9DCD6]"
                                 }`}
                               >
@@ -3086,7 +3086,7 @@ export default function FreshDateApp() {
                                 onClick={() => setManualCategory(cat)}
                                 className={
                                   manualCategory === cat
-                                    ? "py-1.5 rounded-full bg-[#4E8D35] text-white text-[12px] font-semibold cursor-pointer transition"
+                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[12px] font-semibold cursor-pointer transition"
                                     : "py-1.5 rounded-full text-[12px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
                                 }
                               >
@@ -3121,7 +3121,7 @@ export default function FreshDateApp() {
                             onClick={() => setDefaultZoneFilter("refrigerated")}
                             className={
                               defaultZoneFilter === "refrigerated"
-                                ? "py-2.5 rounded-full bg-[#4E8D35] text-white text-[13px] font-semibold cursor-pointer transition"
+                                ? "py-2.5 rounded-full bg-[#181B19] text-white text-[13px] font-semibold cursor-pointer transition"
                                 : "py-2.5 rounded-full text-[13px] font-medium text-[#7E837D] cursor-pointer transition"
                             }
                           >
@@ -3131,7 +3131,7 @@ export default function FreshDateApp() {
                             onClick={() => setDefaultZoneFilter("frozen")}
                             className={
                               defaultZoneFilter === "frozen"
-                                ? "py-2.5 rounded-full bg-[#4E8D35] text-white text-[13px] font-semibold cursor-pointer transition"
+                                ? "py-2.5 rounded-full bg-[#181B19] text-white text-[13px] font-semibold cursor-pointer transition"
                                 : "py-2.5 rounded-full text-[13px] font-medium text-[#7E837D] cursor-pointer transition"
                             }
                           >
@@ -3328,7 +3328,7 @@ export default function FreshDateApp() {
                         <motion.div
                           layoutId="modern-nav-active-pill"
                           transition={{ duration: 0.25, ease: IOS_EASE }}
-                          className="absolute inset-0 bg-[#4E8D35] rounded-full"
+                          className="absolute inset-0 bg-[#181B19] rounded-full"
                         />
                       )}
                       <div className="relative z-10 flex items-center justify-center">
@@ -3343,7 +3343,7 @@ export default function FreshDateApp() {
                         {tab.badge ? (
                           <span
                             className={`-top-1.5 -right-2.5 absolute min-w-[15px] h-[15px] px-1 rounded-full bg-[#D6453A] text-white text-[9px] font-bold flex items-center justify-center ring-2 ${
-                              isActive ? "ring-[#4E8D35]" : "ring-white"
+                              isActive ? "ring-[#181B19]" : "ring-white"
                             }`}
                           >
                             {tab.badge}

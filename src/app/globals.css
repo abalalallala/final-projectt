@@ -83,9 +83,9 @@ input[type="range"].vernier-slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: #4E8D35;
+  background: #141715;
   border: 3px solid #FFFFFF;
-  box-shadow: 0 2px 8px rgba(78, 141, 53, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   margin-top: -8px;
   transition: transform 0.15s ease;
 }
