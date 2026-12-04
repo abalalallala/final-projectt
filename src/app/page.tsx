@@ -449,14 +449,14 @@ export default function FreshDateApp() {
     if (category === "Drinks & Condiments") {
       return {
         netToBuy,
-        quotaText: `+${netToBuy}`,
+        quotaText: `${netToBuy} bottle${netToBuy === 1 ? "" : "s"}`,
         totalInFridge,
       };
     }
 
     return {
       netToBuy,
-      quotaText: `+${netToBuy}–${netToBuy + 1}`,
+      quotaText: `${netToBuy}–${netToBuy + 1} srv`,
       totalInFridge,
     };
   };
@@ -1688,86 +1688,56 @@ export default function FreshDateApp() {
                       <div className={FRIDGE_FRAME_CLS}>
                         {renderCalendarCard()}
 
-                        {/* Pure 2-Level Recipes Section Directly on White Canvas */}
+                        {/* Unified Segmented Meal Filter + Swipeable Recipes */}
                         <div className="space-y-3.5 relative pt-1">
-                          <div className="flex items-center justify-between">
-                            <div className="relative">
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 bg-[#F6F7F5] p-1 rounded-full grid grid-cols-3 gap-0.5">
+                              {(["Breakfast", "Lunch", "Dinner"] as const).map(
+                                (m) => {
+                                  const active = recipeMealFilter === m;
+                                  return (
+                                    <button
+                                      key={m}
+                                      type="button"
+                                      onClick={() => {
+                                        setRecipeMealFilter(m);
+                                        setExpandedMeal(m);
+                                        setShowRecipeMealMenu(false);
+                                        const firstMatch = RECIPES.find(
+                                          (r) =>
+                                            r.mealType === m &&
+                                            !dismissedRecipeIds.includes(r.id)
+                                        );
+                                        if (firstMatch)
+                                          setActiveRecipe(firstMatch);
+                                      }}
+                                      className={`py-1.5 rounded-full text-[12px] font-semibold transition-all duration-200 cursor-pointer ${
+                                        active
+                                          ? "bg-[#181B19] text-white"
+                                          : "text-[#7E837D] hover:text-[#141715]"
+                                      }`}
+                                    >
+                                      {m}
+                                    </button>
+                                  );
+                                }
+                              )}
+                            </div>
+
+                            {dismissedRecipeIds.length > 0 && (
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setShowRecipeMealMenu(!showRecipeMealMenu)
-                                }
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                                onClick={() => {
+                                  setDismissedRecipeIds([]);
+                                  notify("Restored all dishes");
+                                }}
+                                aria-label="Reset dishes"
+                                className="h-9 px-3 bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#5C615B] font-semibold text-[12px] rounded-full transition cursor-pointer inline-flex items-center gap-1 shrink-0"
                               >
-                                <span>{recipeMealFilter}</span>
-                                <ChevronDown
-                                  className={`w-3.5 h-3.5 text-[#8D928B] transition-transform duration-200 ${
-                                    showRecipeMealMenu ? "rotate-180" : ""
-                                  }`}
-                                />
+                                <RotateCcw className="w-3.5 h-3.5" />
+                                <span>Reset</span>
                               </button>
-
-                              <AnimatePresence>
-                                {showRecipeMealMenu && (
-                                  <motion.div
-                                    initial={{ opacity: 0, y: -4, scale: 0.97 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -4, scale: 0.97 }}
-                                    transition={{
-                                      duration: 0.16,
-                                      ease: IOS_EASE,
-                                    }}
-                                    className="absolute left-0 mt-2 w-36 bg-white rounded-[18px] shadow-[0_12px_36px_rgba(0,0,0,0.1)] py-1.5 z-30"
-                                  >
-                                    {(
-                                      ["Breakfast", "Lunch", "Dinner"] as const
-                                    ).map((m) => (
-                                      <button
-                                        key={m}
-                                        type="button"
-                                        onClick={() => {
-                                          setRecipeMealFilter(m);
-                                          setExpandedMeal(m);
-                                          setShowRecipeMealMenu(false);
-                                          const firstMatch = RECIPES.find(
-                                            (r) => r.mealType === m
-                                          );
-                                          if (firstMatch)
-                                            setActiveRecipe(firstMatch);
-                                        }}
-                                        className={`w-full px-4 py-2 text-left text-[13px] flex items-center justify-between hover:bg-[#F6F7F5] ${
-                                          recipeMealFilter === m
-                                            ? "text-[#141715] font-semibold bg-[#F6F7F5]"
-                                            : "text-[#5C615B]"
-                                        }`}
-                                      >
-                                        <span>{m}</span>
-                                        {recipeMealFilter === m && <span>✓</span>}
-                                      </button>
-                                    ))}
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-                            </div>
-
-                            <div className="flex items-center gap-2.5">
-                              {dismissedRecipeIds.length > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setDismissedRecipeIds([]);
-                                    notify("Restored all dishes");
-                                  }}
-                                  className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#5C615B] font-medium text-[11px] rounded-full px-2.5 py-1 transition cursor-pointer inline-flex items-center gap-1"
-                                >
-                                  <RotateCcw className="w-3 h-3" />
-                                  <span>Reset</span>
-                                </button>
-                              )}
-                              <span className={T_META}>
-                                {recipesForCurrentMeal.length} ideas
-                              </span>
-                            </div>
+                            )}
                           </div>
 
                           <div className="space-y-2">
@@ -2252,7 +2222,7 @@ export default function FreshDateApp() {
                                         </div>
                                       ) : (
                                         <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
-                                          ×{item.servings}
+                                          {item.servings} srv
                                         </div>
                                       )}
                                     </div>
