@@ -1362,46 +1362,85 @@ export default function FreshDateApp() {
               <div className="w-9" />
             </div>
 
-            {/* Centered Iconic Brand Lockup */}
-            <div className="relative z-10 my-auto flex flex-col items-center text-center pb-8">
-              <h1 className="text-[44px] font-bold text-[#1D201E] tracking-[-0.035em] leading-[1.06]">
-                <span className="block">
-                  W
-                  <span className="relative inline-block">
-                    e
-                    <svg
-                      viewBox="0 0 32 20"
-                      fill="none"
-                      aria-hidden="true"
-                      className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-[30px] h-[18px] pointer-events-none"
-                    >
-                      <path
-                        d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
-                        stroke="#6B9E43"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
-                        stroke="#1D201E"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+            {/* Centered Iconic Brand Lockup + Clear 3-Feature Overview */}
+            <div className="relative z-10 my-auto flex flex-col items-center py-6">
+              <div className="text-center">
+                <h1 className="text-[42px] font-bold text-[#1D201E] tracking-[-0.035em] leading-[1.06]">
+                  <span className="block">
+                    W
+                    <span className="relative inline-block">
+                      e
+                      <svg
+                        viewBox="0 0 32 20"
+                        fill="none"
+                        aria-hidden="true"
+                        className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-[30px] h-[18px] pointer-events-none"
+                      >
+                        <path
+                          d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                          stroke="#6B9E43"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                          stroke="#1D201E"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    lcome to
                   </span>
-                  lcome to
-                </span>
-                <span className="block">FreshDate</span>
-              </h1>
+                  <span className="block">FreshDate</span>
+                </h1>
 
-              <p className="mt-4 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
-                Buy only{" "}
-                <span className="text-[#6B9E43] font-semibold">
-                  what you&apos;ll eat
-                </span>
-              </p>
+                <p className="mt-3.5 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
+                  Buy only{" "}
+                  <span className="text-[#6B9E43] font-semibold">
+                    what you&apos;ll eat
+                  </span>
+                </p>
+              </div>
+
+              <div className="mt-10 w-full max-w-[316px] space-y-4">
+                {[
+                  {
+                    icon: Refrigerator,
+                    title: "Track your fridge",
+                    desc: "Scan groceries and see expiry countdowns at a glance.",
+                  },
+                  {
+                    icon: Calendar,
+                    title: "Plan your week",
+                    desc: "Log meals out and match recipes to ingredients you already have.",
+                  },
+                  {
+                    icon: ClipboardList,
+                    title: "Smart shopping list",
+                    desc: "Auto-adjusted grocery quantities so nothing goes to waste.",
+                  },
+                ].map((feat) => {
+                  const Icon = feat.icon;
+                  return (
+                    <div key={feat.title} className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[#141715] shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4" strokeWidth={1.9} />
+                      </div>
+                      <div className="text-left">
+                        <div className="text-[14px] font-semibold text-[#141715] leading-snug">
+                          {feat.title}
+                        </div>
+                        <p className="text-[12.5px] text-[#7E837D] leading-relaxed mt-0.5">
+                          {feat.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="relative z-10 pt-4">
