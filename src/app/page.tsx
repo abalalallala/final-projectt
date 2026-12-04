@@ -1560,26 +1560,27 @@ export default function FreshDateApp() {
                                               Marked as Dining Out — Excluded from grocery quota
                                             </div>
                                           ) : (
-                                            <div className="grid grid-cols-3 gap-2.5">
+                                            <div className="flex flex-wrap gap-2">
                                               {slot.itemsPreview.map(
                                                 (item, idx) => (
-                                                  <div
+                                                  <button
                                                     key={idx}
+                                                    type="button"
                                                     onClick={() => {
                                                       setRecipeMealFilter(
                                                         mealType
                                                       );
                                                       setWeekSubScreen("recipes");
                                                     }}
-                                                    className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center cursor-pointer transition"
+                                                    className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 cursor-pointer transition"
                                                   >
-                                                    <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                                                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
                                                       {item.emoji}
-                                                    </div>
-                                                    <span className="text-[12px] font-semibold text-[#141715] line-clamp-1">
+                                                    </span>
+                                                    <span className="text-[12.5px] font-medium text-[#4A4F49]">
                                                       {item.name}
                                                     </span>
-                                                  </div>
+                                                  </button>
                                                 )
                                               )}
                                             </div>
@@ -1711,7 +1712,7 @@ export default function FreshDateApp() {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-3 gap-2.5">
+                          <div className="space-y-2">
                             {recipesForCurrentMeal.map((r) => (
                               <div
                                 key={r.id}
@@ -1719,14 +1720,22 @@ export default function FreshDateApp() {
                                   setActiveRecipe(r);
                                   setWeekSubScreen("details");
                                 }}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-3 flex flex-col items-center text-center cursor-pointer transition"
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.99] rounded-[18px] px-3 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition"
                               >
-                                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
-                                  {r.emoji}
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[18px] shrink-0">
+                                    {r.emoji}
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="text-[14px] font-semibold text-[#141715] truncate">
+                                      {r.title}
+                                    </div>
+                                    <div className="text-[11px] text-[#8D928B] mt-0.5">
+                                      {r.time} · {r.difficulty}
+                                    </div>
+                                  </div>
                                 </div>
-                                <span className="text-[12px] font-semibold text-[#141715] line-clamp-2 leading-tight">
-                                  {r.title}
-                                </span>
+                                <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
                               </div>
                             ))}
                           </div>
@@ -1773,7 +1782,7 @@ export default function FreshDateApp() {
                             )}
                           </div>
 
-                          <div className="grid grid-cols-4 gap-2">
+                          <div className="flex flex-wrap gap-2">
                             {visibleIngredientsInRecipes.map((ing) => {
                               const isDragging =
                                 draggingIngredientId === ing.id;
@@ -1799,16 +1808,16 @@ export default function FreshDateApp() {
                                   onTouchEnd={(e) =>
                                     handleTouchEndIngredient(e, ing.id)
                                   }
-                                  className={`bg-[#F6F7F5] rounded-[18px] p-2.5 flex flex-col items-center text-center cursor-grab active:cursor-grabbing transition ${
+                                  className={`bg-[#F6F7F5] rounded-full pl-1.5 pr-3 py-1.5 inline-flex items-center gap-1.5 cursor-grab active:cursor-grabbing transition ${
                                     isDragging
                                       ? "opacity-40 scale-95 ring-2 ring-[#D6453A]"
                                       : "hover:bg-[#EFF1EC]"
                                   }`}
                                 >
-                                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-xl mb-1.5">
+                                  <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
                                     {ing.emoji}
-                                  </div>
-                                  <span className="text-[11px] font-semibold text-[#141715] leading-tight">
+                                  </span>
+                                  <span className="text-[12px] font-medium text-[#4A4F49] leading-none">
                                     {ing.name}
                                   </span>
                                 </div>
@@ -1818,12 +1827,12 @@ export default function FreshDateApp() {
                             <button
                               type="button"
                               onClick={() => setShowOtherIngredientModal(true)}
-                              className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 rounded-[18px] p-2.5 flex flex-col items-center justify-center text-center transition cursor-pointer"
+                              className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3 py-1.5 inline-flex items-center gap-1.5 transition cursor-pointer"
                             >
-                              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#141715] mb-1.5">
-                                <Plus className="w-4 h-4" />
-                              </div>
-                              <span className="text-[11px] font-semibold text-[#141715] leading-tight">
+                              <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[#5C615B] shrink-0">
+                                <Plus className="w-3.5 h-3.5" />
+                              </span>
+                              <span className="text-[12px] font-medium text-[#5C615B] leading-none">
                                 Other
                               </span>
                             </button>
@@ -2292,25 +2301,25 @@ export default function FreshDateApp() {
                       <div className={FRIDGE_FRAME_CLS}>
                         <div
                           onClick={() => setMeSubScreen("profile_view")}
-                          className="bg-[#181B19] text-white rounded-[24px] p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
+                          className="bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[22px] p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
                         >
                           <div className="flex items-center gap-3.5">
-                            <div className="w-14 h-14 rounded-full bg-white/12 flex items-center justify-center text-2xl shrink-0">
+                            <div className="w-13 h-13 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
                               🙂
                             </div>
                             <div className="space-y-0.5">
-                              <h2 className="text-[16px] font-semibold text-white">
+                              <h2 className="text-[16px] font-semibold text-[#141715]">
                                 Freshie
                               </h2>
-                              <p className="text-[12px] text-white/65">
+                              <p className="text-[12px] text-[#7E837D]">
                                 {weightKg} kg · {dinersCount} Diner(s) · {effectiveFlavorPref}
                               </p>
-                              <p className="text-[11px] text-[#A2D177]">
+                              <p className="text-[11px] font-medium text-[#5E8D3B]">
                                 Expiry Risk: Low · Share: 25%
                               </p>
                             </div>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-white/50" />
+                          <ChevronRight className="w-4 h-4 text-[#A3A8A1]" />
                         </div>
 
                         <div className="bg-[#F6F7F5] rounded-[22px] divide-y divide-[#E9EBE6] overflow-hidden">
