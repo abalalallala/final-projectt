@@ -1191,7 +1191,7 @@ export default function FreshDateApp() {
         className="flex items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-3 cursor-pointer transition-colors duration-150 bg-[#F6F7F5] hover:bg-[#EFF1EC]"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="w-11 h-11 rounded-full bg-white shadow-[0_1px_3px_rgba(20,23,21,0.05)] flex items-center justify-center text-2xl shrink-0">
+          <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
             <span>{item.emoji}</span>
           </div>
           <div className="min-w-0 flex-1">
@@ -1226,13 +1226,7 @@ export default function FreshDateApp() {
           </span>
 
           <div
-            className={`w-10 h-10 rounded-full bg-white shadow-[0_1px_3px_rgba(20,23,21,0.05)] ring-1 ${
-              vis.isCritical
-                ? "ring-[#F3CECB]"
-                : item.daysLeft > 7
-                ? "ring-[#E2ECD8]"
-                : "ring-[#ECEEE9]"
-            } text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
+            className={`w-10 h-10 rounded-full bg-white text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
           >
             {vis.label}
           </div>
@@ -1552,9 +1546,8 @@ export default function FreshDateApp() {
                       <div className="flex items-start justify-between">
                         <div>
                           <h1 className={T_PAGE_TITLE}>My Week</h1>
-                          <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
-                            <span>Plan dining out to avoid overbuying</span>
+                          <p className={`${T_PAGE_SUB} mt-0.5`}>
+                            Plan dining out to avoid overbuying
                           </p>
                         </div>
                         <button
@@ -1993,15 +1986,8 @@ export default function FreshDateApp() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h1 className={T_PAGE_TITLE}>My Fridge</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            urgentCount > 0 ? "bg-[#D6453A]" : "bg-[#7FB053]"
-                          }`}
-                        />
-                        <span>
-                          Expiry countdown · {urgentCount} expiring soon
-                        </span>
+                      <p className={`${T_PAGE_SUB} mt-0.5`}>
+                        Expiry countdown · {urgentCount} expiring soon
                       </p>
                     </div>
                     <button
@@ -2115,11 +2101,8 @@ export default function FreshDateApp() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h1 className={T_PAGE_TITLE}>Suggested List</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5 inline-flex items-center gap-1.5`}>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
-                        <span>
-                          Adjusted for {fridgeItems.reduce((s, i) => s + i.servings, 0)} in fridge · {weeklyAbsencesCount} meals out
-                        </span>
+                      <p className={`${T_PAGE_SUB} mt-0.5`}>
+                        Adjusted for {fridgeItems.reduce((s, i) => s + i.servings, 0)} in fridge · {weeklyAbsencesCount} meals out
                       </p>
                     </div>
                     <button
@@ -3273,7 +3256,7 @@ export default function FreshDateApp() {
             {/* ===============================================================
                 ULTRA-CLEAN MINIMALIST FLOATING BOTTOM NAVIGATION DOCK
                =============================================================== */}
-            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-5 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none">
+            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
               <nav className="pointer-events-auto bg-white/92 backdrop-blur-xl rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-black/[0.04] grid grid-cols-4 gap-1">
                 {[
                   { id: "week", label: "Week", icon: Calendar },
