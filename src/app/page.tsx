@@ -30,6 +30,8 @@ import {
   INITIAL_WEEK_SCHEDULE,
   CATEGORY_WEEKLY_TARGETS,
   SUGGESTED_BASE_CATALOG,
+  EXTRA_SUGGESTED_OPTIONS,
+  SuggestedBaseItem,
   FridgeItem,
   CatalogItem,
   Recipe,
@@ -290,6 +292,14 @@ export default function FreshDateApp() {
   const [suggestedCheckedMap, setSuggestedCheckedMap] = useState<
     Record<string, boolean>
   >({});
+  const [customSuggestedItems, setCustomSuggestedItems] = useState<
+    SuggestedBaseItem[]
+  >([]);
+  const [addToListOpen, setAddToListOpen] = useState(false);
+  const [addToListCategory, setAddToListCategory] = useState<
+    "All" | "Staples" | "Produce" | "Protein" | "Drinks & Condiments"
+  >("All");
+  const [addToListSearch, setAddToListSearch] = useState("");
   const [manualCategoryCollapse, setManualCategoryCollapse] = useState<
     Record<string, boolean>
   >({});
@@ -444,33 +454,128 @@ export default function FreshDateApp() {
   };
 
   const dynamicSuggestedList = useMemo(() => {
-    return SUGGESTED_BASE_CATALOG.map((baseItem) => {
-      const inFridgeServings = fridgeItems
-        .filter(
-          (f) =>
-            f.id.toLowerCase().includes(baseItem.fridgeMatchKey) ||
-            f.name
-              .toLowerCase()
-              .includes(baseItem.name.toLowerCase().split(" ").pop() || "")
-        )
-        .reduce((sum, f) => sum + f.servings, 0);
+    const mergedCatalog = [...SUGGESTED_BASE_CATALOG, ...customSuggestedItems];
+    return mergedCatalog
+      .map((baseItem) => {
+        const inFridgeServings = fridgeItems
+          .filter(
+            (f) =>
+              f.id.toLowerCase().includes(baseItem.fridgeMatchKey) ||
+              f.name
+                .toLowerCase()
+                .includes(baseItem.name.toLowerCase().split(" ").pop() || "")
+          )
+          .reduce((sum, f) => sum + f.servings, 0);
 
-      const baseNeed =
-        inFridgeServings >= 2 ? 0 : baseItem.defaultBuyServings;
-      const userDelta = suggestedDeltaMap[baseItem.id] || 0;
-      const finalServings = Math.max(0, baseNeed + userDelta);
+        const isCustomOrChecked =
+          customSuggestedItems.some((c) => c.id === baseItem.id) ||
+          Boolean(suggestedCheckedMap[baseItem.id]);
+        const baseNeed =
+          !isCustomOrChecked && inFridgeServings >= 2
+            ? 0
+            : baseItem.defaultBuyServings;
+        const userDelta = suggestedDeltaMap[baseItem.id] || 0;
+        const finalServings = Math.max(0, baseNeed + userDelta);
 
-      return {
-        ...baseItem,
-        inFridgeServings,
-        servings: finalServings,
-        checked:
-          suggestedCheckedMap[baseItem.id] !== undefined
-            ? suggestedCheckedMap[baseItem.id] && finalServings > 0
-            : false,
-      };
-    }).filter((item) => item.servings > 0);
-  }, [fridgeItems, suggestedDeltaMap, suggestedCheckedMap]);
+        return {
+          ...baseItem,
+          inFridgeServings,
+          servings: finalServings,
+          checked:
+            suggestedCheckedMap[baseItem.id] !== undefined
+              ? suggestedCheckedMap[baseItem.id] && finalServings > 0
+              : false,
+        };
+      })
+      .filter((item) => item.servings > 0);
+  }, [
+    fridgeItems,
+    suggestedDeltaMap,
+    suggestedCheckedMap,
+    customSuggestedItems,
+  ]);
+
+  const filteredAddToListCatalog = useMemo(() => {
+    const allOptions = [
+      ...SUGGESTED_BASE_CATALOG,
+      ...EXTRA_SUGGESTED_OPTIONS,
+      ...customSuggestedItems.filter(
+        (c) =>
+          !SUGGESTED_BASE_CATALOG.some((b) => b.id === c.id) &&
+          !EXTRA_SUGGESTED_OPTIONS.some((e) => e.id === c.id)
+      ),
+    ];
+    return allOptions.filter((item) => {
+      const matchesCat =
+        addToListCategory === "All" || item.category === addToListCategory;
+      const matchesSearch =
+        !addToListSearch.trim() ||
+        item.name.toLowerCase().includes(addToListSearch.trim().toLowerCase());
+      return matchesCat && matchesSearch;
+    });
+  }, [addToListCategory, addToListSearch, customSuggestedItems]);
+
+  const handleToggleAddToListItem = (option: SuggestedBaseItem) => {
+    const alreadyInCarousel =
+      SUGGESTED_BASE_CATALOG.some((b) => b.id === option.id) ||
+      customSuggestedItems.some((c) => c.id === option.id);
+
+    if (!alreadyInCarousel) {
+      setCustomSuggestedItems((prev) => [...prev, option]);
+      setSuggestedCheckedMap((prev) => ({ ...prev, [option.id]: true }));
+      setManualCategoryCollapse((prev) => ({
+        ...prev,
+        [option.category]: false,
+      }));
+      return;
+    }
+
+    const currentlyChecked = Boolean(suggestedCheckedMap[option.id]);
+    setSuggestedCheckedMap((prev) => ({
+      ...prev,
+      [option.id]: !currentlyChecked,
+    }));
+    if (!currentlyChecked) {
+      setManualCategoryCollapse((prev) => ({
+        ...prev,
+        [option.category]: false,
+      }));
+    }
+  };
+
+  const handleCreateCustomListItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = addToListSearch.trim();
+    if (!trimmed) return;
+    const targetCategory =
+      addToListCategory === "All" ? "Produce" : addToListCategory;
+    const defaultEmoji =
+      targetCategory === "Staples"
+        ? "🥖"
+        : targetCategory === "Produce"
+        ? "🥬"
+        : targetCategory === "Protein"
+        ? "🍗"
+        : "🧃";
+    const newItem: SuggestedBaseItem = {
+      id: `custom-sug-${Date.now()}`,
+      name: trimmed,
+      fridgeMatchKey: trimmed.toLowerCase(),
+      category: targetCategory,
+      emoji: defaultEmoji,
+      recommendedZone: "refrigerated",
+      shelfLifeDays: 7,
+      defaultBuyServings: 1,
+      unit: targetCategory === "Drinks & Condiments" ? "bottle" : "serving",
+    };
+    setCustomSuggestedItems((prev) => [...prev, newItem]);
+    setSuggestedCheckedMap((prev) => ({ ...prev, [newItem.id]: true }));
+    setManualCategoryCollapse((prev) => ({
+      ...prev,
+      [targetCategory]: false,
+    }));
+    setAddToListSearch("");
+  };
 
   // =========================================================================
   // HANDLERS
@@ -2117,9 +2222,13 @@ export default function FreshDateApp() {
                       </p>
                     </div>
                     <button
-                      onClick={() => setImportScreen("hub")}
+                      onClick={() => {
+                        setAddToListCategory("All");
+                        setAddToListSearch("");
+                        setAddToListOpen(true);
+                      }}
                       className={BTN_ICON_CIRCLE}
-                      aria-label="Add item"
+                      aria-label="Add item to list"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -2187,7 +2296,7 @@ export default function FreshDateApp() {
                           </div>
 
                           <AnimatePresence initial={false}>
-                            {!isCollapsed && items.length > 0 && (
+                            {!isCollapsed && (
                               <motion.div
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
@@ -2287,6 +2396,32 @@ export default function FreshDateApp() {
                                       )}
                                     </div>
                                   ))}
+
+                                  {/* Rightmost "+" Card linking to Add to List catalog */}
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setAddToListCategory(catKey);
+                                      setAddToListSearch("");
+                                      setAddToListOpen(true);
+                                    }}
+                                    className="w-[112px] shrink-0 snap-start rounded-[20px] px-3 py-3.5 flex flex-col items-center justify-between bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] transition cursor-pointer"
+                                  >
+                                    <div className="mt-3 mb-2 flex flex-col items-center text-center w-full">
+                                      <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#141715] mb-2">
+                                        <Plus
+                                          className="w-5 h-5"
+                                          strokeWidth={2}
+                                        />
+                                      </div>
+                                      <span className="text-[13px] font-semibold text-[#5C615B]">
+                                        Add
+                                      </span>
+                                    </div>
+                                    <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
+                                      More
+                                    </div>
+                                  </button>
                                 </div>
                               </motion.div>
                             )}
@@ -3288,6 +3423,170 @@ export default function FreshDateApp() {
                   </AnimatePresence>
                 </motion.div>
               )}
+
+              {/* =============================================================
+                  FULL-SCREEN ADD TO LIST OVERLAY (Matched to Add to Fridge UI)
+                 ============================================================= */}
+              {addToListOpen && (
+                <motion.div
+                  initial={{ y: "100%" }}
+                  animate={{ y: 0 }}
+                  exit={{ y: "100%" }}
+                  transition={{ duration: 0.28, ease: IOS_EASE }}
+                  className="fixed inset-0 z-50 max-w-[480px] mx-auto bg-white flex flex-col pt-[max(18px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] overflow-hidden"
+                >
+                  <div className="px-5 flex items-center justify-between">
+                    <button
+                      onClick={() => setAddToListOpen(false)}
+                      className={BTN_ICON_CIRCLE}
+                      aria-label="Back to Suggested List"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <div className="w-9" />
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto px-5 pt-4 pb-6 space-y-5 no-scrollbar">
+                    <div>
+                      <h1 className={T_PAGE_TITLE}>Add to List</h1>
+                      <p className={`${T_PAGE_SUB} mt-0.5`}>
+                        Pick groceries or type any item you want to buy
+                      </p>
+                    </div>
+
+                    {/* Search + Quick Custom Add */}
+                    <form
+                      onSubmit={handleCreateCustomListItem}
+                      className="space-y-2.5"
+                    >
+                      <div className="bg-[#F6F7F5] rounded-full px-4 py-2.5 flex items-center gap-2.5">
+                        <Search className="w-4 h-4 text-[#8D928B] shrink-0" />
+                        <input
+                          type="text"
+                          value={addToListSearch}
+                          onChange={(e) => setAddToListSearch(e.target.value)}
+                          placeholder="Search or enter custom food..."
+                          className="flex-1 bg-transparent text-[14px] text-[#141715] placeholder:text-[#9BA099] outline-none"
+                        />
+                        {addToListSearch && (
+                          <button
+                            type="button"
+                            onClick={() => setAddToListSearch("")}
+                            className="text-[#8D928B] hover:text-[#141715] cursor-pointer"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+
+                      {addToListSearch.trim() && (
+                        <button
+                          type="submit"
+                          className="w-full bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.99] rounded-[18px] px-4 py-3 flex items-center justify-between text-left transition cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                              <Plus className="w-4 h-4" />
+                            </span>
+                            <span className="text-[13px] font-semibold text-[#141715] truncate">
+                              Add &ldquo;{addToListSearch.trim()}&rdquo; to{" "}
+                              {addToListCategory === "All"
+                                ? "Produce"
+                                : addToListCategory}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
+                        </button>
+                      )}
+                    </form>
+
+                    {/* Unified Category Filter Pills */}
+                    <div className="flex overflow-x-auto gap-2 no-scrollbar pb-0.5">
+                      {(
+                        [
+                          { key: "All", label: "All" },
+                          { key: "Staples", label: "Staples" },
+                          { key: "Produce", label: "Produce" },
+                          { key: "Protein", label: "Protein" },
+                          {
+                            key: "Drinks & Condiments",
+                            label: "Drinks & More",
+                          },
+                        ] as const
+                      ).map((tab) => {
+                        const active = addToListCategory === tab.key;
+                        return (
+                          <button
+                            key={tab.key}
+                            type="button"
+                            onClick={() => setAddToListCategory(tab.key)}
+                            className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold shrink-0 transition cursor-pointer ${
+                              active
+                                ? "bg-[#181B19] text-white"
+                                : "bg-[#F6F7F5] text-[#6E736D] hover:bg-[#EFF1EC]"
+                            }`}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* 3-Column Visual Food Grid (Matching Add to Fridge Recent Entries) */}
+                    <div className="space-y-2.5">
+                      <div className={T_CARD_TITLE}>
+                        {addToListCategory === "All"
+                          ? "All Groceries"
+                          : addToListCategory}
+                      </div>
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {filteredAddToListCatalog.map((option) => {
+                          const isSelected = Boolean(
+                            suggestedCheckedMap[option.id]
+                          );
+                          return (
+                            <button
+                              key={option.id}
+                              type="button"
+                              onClick={() => handleToggleAddToListItem(option)}
+                              className={`relative rounded-[20px] p-3 flex flex-col items-center text-center active:scale-95 transition cursor-pointer ${
+                                isSelected
+                                  ? "bg-[#EFF4EA]"
+                                  : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
+                              }`}
+                            >
+                              {isSelected && (
+                                <span className="absolute top-2.5 right-2.5 text-[#5E8D3B]">
+                                  <Check
+                                    className="w-3.5 h-3.5"
+                                    strokeWidth={2.5}
+                                  />
+                                </span>
+                              )}
+                              <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl mb-1.5">
+                                {option.emoji}
+                              </div>
+                              <span className="text-[12px] font-semibold text-[#141715] line-clamp-1 w-full">
+                                {option.name}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pt-3 border-t border-[#EFEFE9]">
+                    <button
+                      type="button"
+                      onClick={() => setAddToListOpen(false)}
+                      className={`w-full ${BTN_PRIMARY}`}
+                    >
+                      Done
+                    </button>
+                  </div>
+                </motion.div>
+              )}
             </AnimatePresence>
 
             {/* ===============================================================
@@ -3313,6 +3612,7 @@ export default function FreshDateApp() {
                       key={tab.id}
                       onClick={() => {
                         setImportScreen("closed");
+                        setAddToListOpen(false);
                         setSelectedCatalogItem(null);
                         setEditingFridgeItem(null);
                         setShowRecipeMealMenu(false);
