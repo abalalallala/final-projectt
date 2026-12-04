@@ -289,14 +289,7 @@ export default function FreshDateApp() {
   >({});
   const [suggestedCheckedMap, setSuggestedCheckedMap] = useState<
     Record<string, boolean>
-  >({
-    "sug-bread": true,
-    "sug-corn": true,
-    "sug-broccoli": true,
-    "sug-carrots": true,
-    "sug-eggs": true,
-    "sug-chicken": true,
-  });
+  >({});
   const [manualCategoryCollapse, setManualCategoryCollapse] = useState<
     Record<string, boolean>
   >({});
@@ -1068,90 +1061,101 @@ export default function FreshDateApp() {
     </div>
   );
 
-  // Minimalist Dietary Preferences Card
+  // Minimalist Dietary Preferences Section (Clear Outside Header + Medium Row Labels)
   const renderDietaryDropdownsWithOther = () => (
-    <div className={`${CARD_CLS} space-y-3.5`}>
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className={T_ITEM_NAME}>Foods to Avoid</span>
-          {renderCustomSansDropdown(
-            "avoid",
-            avoidFoods,
-            [
-              { value: "None", label: "None" },
-              { value: "Cilantro", label: "Cilantro" },
-              { value: "Spicy", label: "Spicy" },
-              { value: "Other", label: "Other..." },
-            ],
-            setAvoidFoods
-          )}
-        </div>
-        {avoidFoods === "Other" && (
-          <input
-            type="text"
-            value={customAvoidFoods}
-            onChange={(e) => setCustomAvoidFoods(e.target.value)}
-            placeholder="Please specify foods to avoid..."
-            className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
-          />
-        )}
+    <div className="space-y-2">
+      <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+        Dietary Preferences
       </div>
-
-      <div className="h-[1px] bg-[#E8EAE5]" />
-
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className={T_ITEM_NAME}>Allergens</span>
-          {renderCustomSansDropdown(
-            "allergens",
-            allergens,
-            [
-              { value: "None", label: "None" },
-              { value: "Seafood", label: "Seafood" },
-              { value: "Peanuts", label: "Peanuts" },
-              { value: "Lactose", label: "Lactose" },
-              { value: "Other", label: "Other..." },
-            ],
-            setAllergens
+      <div className={`${CARD_CLS} space-y-3.5`}>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[14px] font-medium text-[#141715]">
+              Foods to Avoid
+            </span>
+            {renderCustomSansDropdown(
+              "avoid",
+              avoidFoods,
+              [
+                { value: "None", label: "None" },
+                { value: "Cilantro", label: "Cilantro" },
+                { value: "Spicy", label: "Spicy" },
+                { value: "Other", label: "Other..." },
+              ],
+              setAvoidFoods
+            )}
+          </div>
+          {avoidFoods === "Other" && (
+            <input
+              type="text"
+              value={customAvoidFoods}
+              onChange={(e) => setCustomAvoidFoods(e.target.value)}
+              placeholder="Please specify foods to avoid..."
+              className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
+            />
           )}
         </div>
-        {allergens === "Other" && (
-          <input
-            type="text"
-            value={customAllergens}
-            onChange={(e) => setCustomAllergens(e.target.value)}
-            placeholder="Please specify your allergens..."
-            className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
-          />
-        )}
-      </div>
 
-      <div className="h-[1px] bg-[#E8EAE5]" />
+        <div className="h-[1px] bg-[#E8EAE5]" />
 
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className={T_ITEM_NAME}>Flavor Preferences</span>
-          {renderCustomSansDropdown(
-            "flavor",
-            flavorPref,
-            [
-              { value: "Regular", label: "Regular" },
-              { value: "Light", label: "Light" },
-              { value: "Savory", label: "Savory" },
-              { value: "Other", label: "Other..." },
-            ],
-            setFlavorPref
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[14px] font-medium text-[#141715]">
+              Allergens
+            </span>
+            {renderCustomSansDropdown(
+              "allergens",
+              allergens,
+              [
+                { value: "None", label: "None" },
+                { value: "Seafood", label: "Seafood" },
+                { value: "Peanuts", label: "Peanuts" },
+                { value: "Lactose", label: "Lactose" },
+                { value: "Other", label: "Other..." },
+              ],
+              setAllergens
+            )}
+          </div>
+          {allergens === "Other" && (
+            <input
+              type="text"
+              value={customAllergens}
+              onChange={(e) => setCustomAllergens(e.target.value)}
+              placeholder="Please specify your allergens..."
+              className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
+            />
           )}
         </div>
-        {flavorPref === "Other" && (
-          <input
-            type="text"
-            value={customFlavorPref}
-            onChange={(e) => setCustomFlavorPref(e.target.value)}
-            placeholder="Please specify your flavor preference..."
-            className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
-          />
-        )}
+
+        <div className="h-[1px] bg-[#E8EAE5]" />
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[14px] font-medium text-[#141715]">
+              Flavor Preferences
+            </span>
+            {renderCustomSansDropdown(
+              "flavor",
+              flavorPref,
+              [
+                { value: "Regular", label: "Regular" },
+                { value: "Light", label: "Light" },
+                { value: "Savory", label: "Savory" },
+                { value: "Other", label: "Other..." },
+              ],
+              setFlavorPref
+            )}
+          </div>
+          {flavorPref === "Other" && (
+            <input
+              type="text"
+              value={customFlavorPref}
+              onChange={(e) => setCustomFlavorPref(e.target.value)}
+              placeholder="Please specify your flavor preference..."
+              className="w-full px-3.5 py-2.5 bg-white rounded-[14px] text-[13px] text-[#141715] placeholder:text-[#A3A8A1] outline-none"
+            />
+          )}
+        </div>
       </div>
     </div>
   );
@@ -1492,16 +1496,23 @@ export default function FreshDateApp() {
                 </p>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="space-y-5">
                 {renderVernierWeightCard(false)}
 
-                <div className={`${CARD_CLS} flex items-center justify-between`}>
-                  <span className={T_CARD_TITLE}>Number of Diners</span>
-                  {renderStepperCapsule(
-                    dinersCount,
-                    () => setDinersCount(Math.max(1, dinersCount - 1)),
-                    () => setDinersCount(dinersCount + 1)
-                  )}
+                <div className="space-y-2">
+                  <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                    Household
+                  </div>
+                  <div className={`${CARD_CLS} flex items-center justify-between`}>
+                    <span className="text-[14px] font-medium text-[#141715]">
+                      Number of Diners
+                    </span>
+                    {renderStepperCapsule(
+                      dinersCount,
+                      () => setDinersCount(Math.max(1, dinersCount - 1)),
+                      () => setDinersCount(dinersCount + 1)
+                    )}
+                  </div>
                 </div>
 
                 {renderDietaryDropdownsWithOther()}
@@ -2415,38 +2426,54 @@ export default function FreshDateApp() {
                         </p>
                       </div>
 
-                      <div className={FRIDGE_FRAME_CLS}>
+                      <div className="space-y-5 flex-1 flex flex-col">
                         {renderVernierWeightCard(true)}
 
-                        <div
-                          className={`${CARD_CLS} flex items-center justify-between`}
-                        >
-                          <span className={T_CARD_TITLE}>Number of Diners</span>
-                          <span className="text-[15px] font-semibold text-[#141715]">
-                            {dinersCount}
-                          </span>
+                        <div className="space-y-2">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Household
+                          </div>
+                          <div
+                            className={`${CARD_CLS} flex items-center justify-between`}
+                          >
+                            <span className="text-[14px] font-medium text-[#141715]">
+                              Number of Diners
+                            </span>
+                            <span className="text-[14px] font-semibold text-[#141715]">
+                              {dinersCount}
+                            </span>
+                          </div>
                         </div>
 
-                        <div className={`${CARD_CLS} space-y-3.5`}>
-                          <div className="flex justify-between items-center">
-                            <span className={T_ITEM_NAME}>Foods to Avoid</span>
-                            <span className={T_META}>
-                              {effectiveAvoidFoods}
-                            </span>
+                        <div className="space-y-2">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Dietary Preferences
                           </div>
-                          <div className="h-[1px] bg-[#E8EAE5]" />
-                          <div className="flex justify-between items-center">
-                            <span className={T_ITEM_NAME}>Allergens</span>
-                            <span className={T_META}>{effectiveAllergens}</span>
-                          </div>
-                          <div className="h-[1px] bg-[#E8EAE5]" />
-                          <div className="flex justify-between items-center">
-                            <span className={T_ITEM_NAME}>
-                              Flavor Preferences
-                            </span>
-                            <span className={T_META}>
-                              {effectiveFlavorPref}
-                            </span>
+                          <div className={`${CARD_CLS} space-y-3.5`}>
+                            <div className="flex justify-between items-center">
+                              <span className="text-[14px] font-medium text-[#141715]">
+                                Foods to Avoid
+                              </span>
+                              <span className={T_META}>
+                                {effectiveAvoidFoods}
+                              </span>
+                            </div>
+                            <div className="h-[1px] bg-[#E8EAE5]" />
+                            <div className="flex justify-between items-center">
+                              <span className="text-[14px] font-medium text-[#141715]">
+                                Allergens
+                              </span>
+                              <span className={T_META}>{effectiveAllergens}</span>
+                            </div>
+                            <div className="h-[1px] bg-[#E8EAE5]" />
+                            <div className="flex justify-between items-center">
+                              <span className="text-[14px] font-medium text-[#141715]">
+                                Flavor Preferences
+                              </span>
+                              <span className={T_META}>
+                                {effectiveFlavorPref}
+                              </span>
+                            </div>
                           </div>
                         </div>
 
@@ -2484,86 +2511,96 @@ export default function FreshDateApp() {
                         </p>
                       </div>
 
-                      <div className={FRIDGE_FRAME_CLS}>
+                      <div className="space-y-5 flex-1 flex flex-col">
                         {renderVernierWeightCard(false)}
 
-                        <div
-                          className={`${CARD_CLS} flex items-center justify-between`}
-                        >
-                          <span className={T_CARD_TITLE}>Number of Diners</span>
-                          {renderStepperCapsule(
-                            dinersCount,
-                            () => setDinersCount(Math.max(1, dinersCount - 1)),
-                            () => setDinersCount(dinersCount + 1)
-                          )}
+                        <div className="space-y-2">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Household
+                          </div>
+                          <div
+                            className={`${CARD_CLS} flex items-center justify-between`}
+                          >
+                            <span className="text-[14px] font-medium text-[#141715]">
+                              Number of Diners
+                            </span>
+                            {renderStepperCapsule(
+                              dinersCount,
+                              () =>
+                                setDinersCount(Math.max(1, dinersCount - 1)),
+                              () => setDinersCount(dinersCount + 1)
+                            )}
+                          </div>
                         </div>
 
                         {renderDietaryDropdownsWithOther()}
 
-                        <div className={`${CARD_CLS} space-y-3.5`}>
-                          <div className={T_CARD_TITLE}>
-                            Notification Settings
+                        <div className="space-y-2">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                            Notifications
                           </div>
-                          <div className="flex items-center justify-between">
-                            <span className={T_ITEM_NAME}>
-                              Expiration Reminder
-                            </span>
-                            <button
-                              onClick={() =>
-                                setReminderEnabled(!reminderEnabled)
-                              }
-                              className={`w-11 h-6 rounded-full p-0.5 transition cursor-pointer ${
-                                reminderEnabled
-                                  ? "bg-[#181B19]"
-                                  : "bg-[#D9DCD6]"
-                              }`}
-                            >
-                              <div
-                                className={`w-5 h-5 rounded-full bg-white transition transform ${
-                                  reminderEnabled
-                                    ? "translate-x-5"
-                                    : "translate-x-0"
-                                }`}
-                              />
-                            </button>
-                          </div>
-
-                          <div className="h-[1px] bg-[#E8EAE5]" />
-
-                          <div className="space-y-2">
+                          <div className={`${CARD_CLS} space-y-3.5`}>
                             <div className="flex items-center justify-between">
-                              <span className={T_ITEM_NAME}>
-                                Reminder Interval
+                              <span className="text-[14px] font-medium text-[#141715]">
+                                Expiration Reminder
                               </span>
-                              {renderCustomSansDropdown(
-                                "reminder",
-                                reminderDaysChoice,
-                                [
-                                  { value: "1", label: "1 day" },
-                                  { value: "2", label: "2 days" },
-                                  { value: "3", label: "3 days" },
-                                  { value: "Other", label: "Other..." },
-                                ],
-                                setReminderDaysChoice
-                              )}
+                              <button
+                                onClick={() =>
+                                  setReminderEnabled(!reminderEnabled)
+                                }
+                                className={`w-11 h-6 rounded-full p-0.5 transition cursor-pointer ${
+                                  reminderEnabled
+                                    ? "bg-[#181B19]"
+                                    : "bg-[#D9DCD6]"
+                                }`}
+                              >
+                                <div
+                                  className={`w-5 h-5 rounded-full bg-white transition transform ${
+                                    reminderEnabled
+                                      ? "translate-x-5"
+                                      : "translate-x-0"
+                                  }`}
+                                />
+                              </button>
                             </div>
 
-                            {reminderDaysChoice === "Other" && (
-                              <div className="flex items-center gap-2 pt-1">
-                                <input
-                                  type="number"
-                                  min={1}
-                                  max={30}
-                                  value={customReminderDays}
-                                  onChange={(e) =>
-                                    setCustomReminderDays(e.target.value)
-                                  }
-                                  placeholder="Custom days..."
-                                  className="flex-1 px-3.5 py-2 bg-white rounded-[14px] text-[13px] text-[#141715] outline-none"
-                                />
-                                <span className={T_META}>days before</span>
+                            <div className="h-[1px] bg-[#E8EAE5]" />
+
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-[14px] font-medium text-[#141715]">
+                                  Reminder Interval
+                                </span>
+                                {renderCustomSansDropdown(
+                                  "reminder",
+                                  reminderDaysChoice,
+                                  [
+                                    { value: "1", label: "1 day" },
+                                    { value: "2", label: "2 days" },
+                                    { value: "3", label: "3 days" },
+                                    { value: "Other", label: "Other..." },
+                                  ],
+                                  setReminderDaysChoice
+                                )}
                               </div>
-                            )}
+
+                              {reminderDaysChoice === "Other" && (
+                                <div className="flex items-center gap-2 pt-1">
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    max={30}
+                                    value={customReminderDays}
+                                    onChange={(e) =>
+                                      setCustomReminderDays(e.target.value)
+                                    }
+                                    placeholder="Custom days..."
+                                    className="flex-1 px-3.5 py-2 bg-white rounded-[14px] text-[13px] text-[#141715] outline-none"
+                                  />
+                                  <span className={T_META}>days before</span>
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
 
