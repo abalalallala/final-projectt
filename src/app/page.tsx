@@ -263,6 +263,8 @@ export default function FreshDateApp() {
 
   const [showRecipeMealMenu, setShowRecipeMealMenu] = useState(false);
   const [activeRecipe, setActiveRecipe] = useState<Recipe>(RECIPES[0]);
+  const [dismissedRecipeIds, setDismissedRecipeIds] = useState<string[]>([]);
+  const recipeDraggedRef = useRef(false);
 
   const [excludedIngredientIds, setExcludedIngredientIds] = useState<string[]>(
     []
@@ -388,13 +390,11 @@ export default function FreshDateApp() {
   }, [manualCategory, searchQuery]);
 
   const recipesForCurrentMeal = useMemo(() => {
-    const byMeal = RECIPES.filter((r) => r.mealType === recipeMealFilter);
-    const filtered = byMeal.filter(
+    return RECIPES.filter(
       (r) =>
-        !r.ingredients.some((ing) => excludedIngredientIds.includes(ing.id))
+        r.mealType === recipeMealFilter && !dismissedRecipeIds.includes(r.id)
     );
-    return filtered.length > 0 ? filtered : byMeal;
-  }, [recipeMealFilter, excludedIngredientIds]);
+  }, [recipeMealFilter, dismissedRecipeIds]);
 
   const visibleIngredientsInRecipes = useMemo(() => {
     const map = new Map<
@@ -449,14 +449,14 @@ export default function FreshDateApp() {
     if (category === "Drinks & Condiments") {
       return {
         netToBuy,
-        quotaText: `${netToBuy} bottle${netToBuy === 1 ? "" : "s"}`,
+        quotaText: `+${netToBuy}`,
         totalInFridge,
       };
     }
 
     return {
       netToBuy,
-      quotaText: `${netToBuy}–${netToBuy + 1} servings`,
+      quotaText: `+${netToBuy}–${netToBuy + 1}`,
       totalInFridge,
     };
   };
@@ -641,6 +641,11 @@ export default function FreshDateApp() {
     e?: React.MouseEvent
   ) => {
     if (e) e.stopPropagation();
+    const targetDay = weekSchedule.find((d) => d.date === date);
+    const willBeOut = targetDay?.meals[mealType].status !== "dining_out";
+    if (willBeOut) {
+      setExpandedMeal((curr) => (curr === mealType ? null : curr));
+    }
     setWeekSchedule((prev) =>
       prev.map((day) => {
         if (day.date !== date) return day;
@@ -656,6 +661,13 @@ export default function FreshDateApp() {
         };
       })
     );
+  };
+
+  const dismissRecipe = (recipe: Recipe) => {
+    setDismissedRecipeIds((prev) =>
+      prev.includes(recipe.id) ? prev : [...prev, recipe.id]
+    );
+    notify(`Removed "${recipe.title}"`);
   };
 
   const handleImportSchedule = () => {
@@ -1524,22 +1536,34 @@ export default function FreshDateApp() {
                               return (
                                 <div key={mealType} className="py-3 first:pt-1">
                                   <div
-                                    onClick={() =>
-                                      setExpandedMeal((prev) =>
-                                        prev === mealType ? null : mealType
-                                      )
-                                    }
-                                    className="flex items-center justify-between cursor-pointer"
+                                    onClick={() => {
+                                      if (!isOut) {
+                                        setExpandedMeal((prev) =>
+                                          prev === mealType ? null : mealType
+                                        );
+                                      }
+                                    }}
+                                    className={`flex items-center justify-between ${
+                                      isOut ? "cursor-default" : "cursor-pointer"
+                                    }`}
                                   >
                                     <div className="flex items-center gap-2">
-                                      <span className={T_CARD_TITLE}>
+                                      <span
+                                        className={
+                                          isOut
+                                            ? "text-[16px] font-semibold text-[#9BA099] tracking-[-0.01em]"
+                                            : T_CARD_TITLE
+                                        }
+                                      >
                                         {mealType}
                                       </span>
-                                      <ChevronDown
-                                        className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
-                                          isExpanded ? "rotate-180" : ""
-                                        }`}
-                                      />
+                                      {!isOut && (
+                                        <ChevronDown
+                                          className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
+                                            isExpanded ? "rotate-180" : ""
+                                          }`}
+                                        />
+                                      )}
                                     </div>
 
                                     <button
@@ -1568,7 +1592,7 @@ export default function FreshDateApp() {
                                   </div>
 
                                   <AnimatePresence initial={false}>
-                                    {isExpanded && (
+                                    {isExpanded && !isOut && (
                                       <motion.div
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
@@ -1580,36 +1604,30 @@ export default function FreshDateApp() {
                                         className="overflow-hidden"
                                       >
                                         <div className="pt-3">
-                                          {isOut ? (
-                                            <div className="py-3.5 px-4 text-center text-[12px] text-[#7E837D] bg-[#F6F7F5] rounded-[18px]">
-                                              Marked as Dining Out — Excluded from grocery quota
-                                            </div>
-                                          ) : (
-                                            <div className="flex flex-wrap gap-2">
-                                              {slot.itemsPreview.map(
-                                                (item, idx) => (
-                                                  <button
-                                                    key={idx}
-                                                    type="button"
-                                                    onClick={() => {
-                                                      setRecipeMealFilter(
-                                                        mealType
-                                                      );
-                                                      setWeekSubScreen("recipes");
-                                                    }}
-                                                    className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 cursor-pointer transition"
-                                                  >
-                                                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
-                                                      {item.emoji}
-                                                    </span>
-                                                    <span className="text-[12.5px] font-medium text-[#4A4F49]">
-                                                      {item.name}
-                                                    </span>
-                                                  </button>
-                                                )
-                                              )}
-                                            </div>
-                                          )}
+                                          <div className="flex flex-wrap gap-2">
+                                            {slot.itemsPreview.map(
+                                              (item, idx) => (
+                                                <button
+                                                  key={idx}
+                                                  type="button"
+                                                  onClick={() => {
+                                                    setRecipeMealFilter(
+                                                      mealType
+                                                    );
+                                                    setWeekSubScreen("recipes");
+                                                  }}
+                                                  className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 cursor-pointer transition"
+                                                >
+                                                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
+                                                    {item.emoji}
+                                                  </span>
+                                                  <span className="text-[12.5px] font-medium text-[#4A4F49]">
+                                                    {item.name}
+                                                  </span>
+                                                </button>
+                                              )
+                                            )}
+                                          </div>
                                         </div>
                                       </motion.div>
                                     )}
@@ -1663,7 +1681,7 @@ export default function FreshDateApp() {
                       <div>
                         <h1 className={T_PAGE_TITLE}>Recipes</h1>
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Matched to expiring items in your fridge
+                          Matched to your fridge · Swipe left to remove
                         </p>
                       </div>
 
@@ -1732,168 +1750,132 @@ export default function FreshDateApp() {
                               </AnimatePresence>
                             </div>
 
-                            <span className={T_META}>
-                              {recipesForCurrentMeal.length} ideas
-                            </span>
+                            <div className="flex items-center gap-2.5">
+                              {dismissedRecipeIds.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setDismissedRecipeIds([]);
+                                    notify("Restored all dishes");
+                                  }}
+                                  className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#5C615B] font-medium text-[11px] rounded-full px-2.5 py-1 transition cursor-pointer inline-flex items-center gap-1"
+                                >
+                                  <RotateCcw className="w-3 h-3" />
+                                  <span>Reset</span>
+                                </button>
+                              )}
+                              <span className={T_META}>
+                                {recipesForCurrentMeal.length} ideas
+                              </span>
+                            </div>
                           </div>
 
                           <div className="space-y-2">
-                            {recipesForCurrentMeal.map((r) => (
-                              <div
-                                key={r.id}
-                                onClick={() => {
-                                  setActiveRecipe(r);
-                                  setWeekSubScreen("details");
-                                }}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.99] rounded-[18px] px-3 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition"
-                              >
-                                <div className="flex items-center gap-3 min-w-0">
-                                  <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[18px] shrink-0">
-                                    {r.emoji}
+                            <AnimatePresence initial={false}>
+                              {recipesForCurrentMeal.map((r) => (
+                                <motion.div
+                                  key={r.id}
+                                  layout
+                                  initial={{ opacity: 0, y: 6 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{
+                                    opacity: 0,
+                                    x: -160,
+                                    height: 0,
+                                    marginBottom: 0,
+                                  }}
+                                  transition={{
+                                    duration: 0.22,
+                                    ease: IOS_EASE,
+                                  }}
+                                  className="relative overflow-hidden rounded-[18px]"
+                                >
+                                  {/* Swipe-left red remove reveal */}
+                                  <div className="absolute inset-0 bg-[#FBECEC] rounded-[18px] px-4 flex items-center justify-end gap-1.5 text-[#D6453A] text-[12px] font-semibold">
+                                    <Trash2 className="w-4 h-4" />
+                                    <span>Remove</span>
                                   </div>
-                                  <div className="min-w-0">
-                                    <div className="text-[14px] font-semibold text-[#141715] truncate">
-                                      {r.title}
+
+                                  <motion.div
+                                    drag="x"
+                                    dragDirectionLock
+                                    dragConstraints={{ left: -120, right: 0 }}
+                                    dragElastic={{ left: 0.25, right: 0.04 }}
+                                    dragSnapToOrigin
+                                    onDragStart={() => {
+                                      recipeDraggedRef.current = true;
+                                    }}
+                                    onDragEnd={(_, info) => {
+                                      if (
+                                        info.offset.x < -72 ||
+                                        info.velocity.x < -380
+                                      ) {
+                                        dismissRecipe(r);
+                                      }
+                                      setTimeout(() => {
+                                        recipeDraggedRef.current = false;
+                                      }, 60);
+                                    }}
+                                    onClick={() => {
+                                      if (recipeDraggedRef.current) return;
+                                      setActiveRecipe(r);
+                                      setWeekSubScreen("details");
+                                    }}
+                                    className="relative z-10 bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[18px] px-3 py-2.5 flex items-center justify-between gap-3 cursor-grab active:cursor-grabbing select-none touch-pan-y"
+                                  >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                      <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[18px] shrink-0">
+                                        {r.emoji}
+                                      </div>
+                                      <div className="min-w-0">
+                                        <div className="text-[14px] font-semibold text-[#141715] truncate">
+                                          {r.title}
+                                        </div>
+                                        <div className="text-[11px] text-[#8D928B] mt-0.5">
+                                          {r.time} · {r.difficulty}
+                                        </div>
+                                      </div>
                                     </div>
-                                    <div className="text-[11px] text-[#8D928B] mt-0.5">
-                                      {r.time} · {r.difficulty}
-                                    </div>
-                                  </div>
-                                </div>
-                                <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
+                                    <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
+                                  </motion.div>
+                                </motion.div>
+                              ))}
+                            </AnimatePresence>
+
+                            {recipesForCurrentMeal.length === 0 && (
+                              <div className="bg-[#F6F7F5] rounded-[18px] py-6 px-4 text-center space-y-2.5">
+                                <p className="text-[13px] text-[#7E837D]">
+                                  No {recipeMealFilter.toLowerCase()} ideas left
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setDismissedRecipeIds([]);
+                                    notify("Restored all dishes");
+                                  }}
+                                  className="bg-white hover:bg-[#EFF1EC] text-[#141715] font-semibold text-[12px] rounded-full px-4 py-1.5 transition cursor-pointer inline-flex items-center gap-1.5"
+                                >
+                                  <RotateCcw className="w-3.5 h-3.5" />
+                                  <span>Restore dishes</span>
+                                </button>
                               </div>
-                            ))}
-                          </div>
-
-                          <button
-                            onClick={() => {
-                              if (recipesForCurrentMeal[0]) {
-                                setActiveRecipe(recipesForCurrentMeal[0]);
-                              }
-                              setWeekSubScreen("details");
-                            }}
-                            className={`w-full ${BTN_PRIMARY}`}
-                          >
-                            <Sparkles className="w-4 h-4" />
-                            <span>
-                              Pick a dish for {recipeMealFilter.toLowerCase()}
-                            </span>
-                          </button>
-                        </div>
-
-                        {/* Pure 2-Level Used Ingredients Section Directly on White Canvas */}
-                        <div className="space-y-3 pt-2 border-t border-[#EFEFE9]">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <span className={T_CARD_TITLE}>
-                                Ingredients Used
-                              </span>
-                              <p className={T_META}>Drag down to exclude</p>
-                            </div>
-                            {(excludedIngredientIds.length > 0 ||
-                              addedOtherIngredients.length > 0) && (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setExcludedIngredientIds([]);
-                                  setAddedOtherIngredients([]);
-                                  notify("Reset ingredients");
-                                }}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-95 text-[#141715] font-semibold text-[12px] rounded-full px-3.5 py-1.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
-                              >
-                                <RotateCcw className="w-3 h-3" />
-                                <span>Reset</span>
-                              </button>
                             )}
                           </div>
 
-                          <div className="flex flex-wrap gap-2">
-                            {visibleIngredientsInRecipes.map((ing) => {
-                              const isDragging =
-                                draggingIngredientId === ing.id;
-                              return (
-                                <div
-                                  key={ing.id}
-                                  draggable
-                                  onDragStart={(e) => {
-                                    e.dataTransfer.setData(
-                                      "text/plain",
-                                      ing.id
-                                    );
-                                    setDraggingIngredientId(ing.id);
-                                  }}
-                                  onDragEnd={() => {
-                                    setDraggingIngredientId(null);
-                                    setIsOverTrashZone(false);
-                                  }}
-                                  onTouchStart={() =>
-                                    setDraggingIngredientId(ing.id)
-                                  }
-                                  onTouchMove={handleTouchMoveIngredient}
-                                  onTouchEnd={(e) =>
-                                    handleTouchEndIngredient(e, ing.id)
-                                  }
-                                  className={`bg-[#F6F7F5] rounded-full pl-1.5 pr-3 py-1.5 inline-flex items-center gap-1.5 cursor-grab active:cursor-grabbing transition ${
-                                    isDragging
-                                      ? "opacity-40 scale-95 ring-2 ring-[#D6453A]"
-                                      : "hover:bg-[#EFF1EC]"
-                                  }`}
-                                >
-                                  <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
-                                    {ing.emoji}
-                                  </span>
-                                  <span className="text-[12px] font-medium text-[#4A4F49] leading-none">
-                                    {ing.name}
-                                  </span>
-                                </div>
-                              );
-                            })}
-
+                          {recipesForCurrentMeal.length > 0 && (
                             <button
-                              type="button"
-                              onClick={() => setShowOtherIngredientModal(true)}
-                              className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3 py-1.5 inline-flex items-center gap-1.5 transition cursor-pointer"
+                              onClick={() => {
+                                setActiveRecipe(recipesForCurrentMeal[0]);
+                                setWeekSubScreen("details");
+                              }}
+                              className={`w-full ${BTN_PRIMARY}`}
                             >
-                              <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[#5C615B] shrink-0">
-                                <Plus className="w-3.5 h-3.5" />
-                              </span>
-                              <span className="text-[12px] font-medium text-[#5C615B] leading-none">
-                                Other
+                              <Sparkles className="w-4 h-4" />
+                              <span>
+                                Pick a dish for {recipeMealFilter.toLowerCase()}
                               </span>
                             </button>
-                          </div>
-
-                          <div
-                            ref={trashZoneRef}
-                            onDragOver={(e) => {
-                              e.preventDefault();
-                              setIsOverTrashZone(true);
-                            }}
-                            onDragLeave={() => setIsOverTrashZone(false)}
-                            onDrop={(e) => {
-                              e.preventDefault();
-                              const droppedId =
-                                e.dataTransfer.getData("text/plain") ||
-                                draggingIngredientId;
-                              if (droppedId) {
-                                excludeIngredientById(droppedId);
-                              }
-                            }}
-                            className={`mt-1 py-3 px-3 rounded-[16px] border border-dashed flex items-center justify-center gap-2 text-[12px] font-medium transition ${
-                              isOverTrashZone
-                                ? "border-[#D6453A] bg-red-50 text-[#D6453A]"
-                                : draggingIngredientId
-                                ? "border-[#181B19] bg-white text-[#141715]"
-                                : "border-[#D9DCD6] bg-white/60 text-[#8D928B]"
-                            }`}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                            <span>
-                              {isOverTrashZone
-                                ? "Release to remove this ingredient"
-                                : "Drag unwanted ingredient here to remove"}
-                            </span>
-                          </div>
+                          )}
                         </div>
                       </div>
                     </>
@@ -2270,15 +2252,7 @@ export default function FreshDateApp() {
                                         </div>
                                       ) : (
                                         <div className="h-6 flex items-center justify-center text-[11px] font-medium text-[#9BA099]">
-                                          {item.servings}{" "}
-                                          {item.category ===
-                                          "Drinks & Condiments"
-                                            ? item.servings === 1
-                                              ? "bottle"
-                                              : "bottles"
-                                            : item.servings === 1
-                                            ? "serving"
-                                            : "servings"}
+                                          ×{item.servings}
                                         </div>
                                       )}
                                     </div>
