@@ -46,9 +46,9 @@ type MeSubScreen = "menu" | "profile_view" | "profile_edit";
 const IOS_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 // ============================================================================
-// UNIFIED GRAPHIC DESIGN TOKENS (Original Gradients + Clean Outer Frame)
+// UNIFIED GRAPHIC DESIGN TOKENS (Full-Bleed Gradient Canvas, No Outer Box Frame)
 // ============================================================================
-const FRIDGE_FRAME_CLS = "fridge-outer-frame p-3.5 space-y-3";
+const FRIDGE_FRAME_CLS = "space-y-3 flex-1 flex flex-col";
 const CONTEXT_BAR_CLS =
   "bg-[#F4F5F0] border-[1.2px] border-[#04453F] rounded-[18px] px-4 py-3";
 const CARD_CLS =
@@ -1117,24 +1117,24 @@ export default function FreshDateApp() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#ECEEE6] select-none font-sans">
+    <div className="min-h-[100dvh] w-full app-gradient-bg select-none font-sans">
       <Toaster position="top-center" />
 
       {/* =====================================================================
-          CLEAN MOBILE WEB APP CONTAINER (NO FAKE PHONE FRAME OR STATUS BAR)
+          FULL-BLEED MOBILE WEB APP CONTAINER (NO OUTER FRAME, FULL SCREEN FILL)
          ===================================================================== */}
-      <div className="relative w-full max-w-[480px] min-h-[100dvh] mx-auto bg-[#ECEEE6] flex flex-col font-sans">
+      <div className="relative w-full max-w-[480px] min-h-[100dvh] mx-auto flex flex-col font-sans">
         {/* ===================================================================
-            SCREEN 1: LOGIN PAGE (Clean Gradient Outer Frame, Zero Extra Decor)
+            SCREEN 1: LOGIN PAGE (Full-Bleed Gradient Canvas)
            =================================================================== */}
         {appStage === "login" && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-3.5 pt-4 pb-6 flex flex-col bg-[#ECEEE6] space-y-3"
+            className="flex-1 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col space-y-4"
           >
-            <div className="flex items-center justify-between px-0.5">
+            <div className="flex items-center justify-between">
               <div className="w-9" />
               <div className={T_HEADER_PILL}>FRESHDATE</div>
               <button
@@ -1145,7 +1145,7 @@ export default function FreshDateApp() {
               </button>
             </div>
 
-            <div className={`${FRIDGE_FRAME_CLS} flex-1 flex flex-col justify-between p-4`}>
+            <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
               <div className="space-y-3.5">
                 <div className={`${CARD_CLS} flex items-center gap-3 py-3`}>
                   <div className="w-10 h-10 rounded-[10px] amber-gradient-btn flex items-center justify-center text-xl shrink-0">
@@ -1211,16 +1211,16 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 1.5: MINIMAL WELCOME (Clean Gradient Outer Frame)
+            SCREEN 1.5: MINIMAL WELCOME (Full-Bleed Gradient Canvas)
            =================================================================== */}
         {appStage === "intro" && (
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-3.5 pt-4 pb-6 flex flex-col bg-[#ECEEE6] space-y-3"
+            className="flex-1 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col space-y-4"
           >
-            <div className="flex items-center justify-between px-0.5">
+            <div className="flex items-center justify-between">
               <button
                 onClick={() => setAppStage("login")}
                 className={BTN_ICON_CIRCLE}
@@ -1231,7 +1231,7 @@ export default function FreshDateApp() {
               <div className="w-9" />
             </div>
 
-            <div className={`${FRIDGE_FRAME_CLS} flex-1 flex flex-col justify-between p-5`}>
+            <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
               <div className="flex-1 flex items-center">
                 <div className={`${CARD_CLS} w-full py-10 px-6 text-center space-y-4`}>
                   <div className="w-14 h-14 rounded-[14px] amber-gradient-btn mx-auto flex items-center justify-center text-2xl">
@@ -1259,16 +1259,16 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 2: BASIC SETTINGS (Clean Gradient Outer Frame)
+            SCREEN 2: BASIC SETTINGS (Full-Bleed Gradient Canvas)
            =================================================================== */}
         {appStage === "onboarding" && (
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-4 pb-6 flex flex-col bg-[#ECEEE6] space-y-3"
+            className="flex-1 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col space-y-4"
           >
-            <div className="flex items-center justify-between px-0.5">
+            <div className="flex items-center justify-between">
               <button
                 onClick={() => setAppStage("intro")}
                 className={BTN_ICON_CIRCLE}
@@ -1288,7 +1288,7 @@ export default function FreshDateApp() {
               </button>
             </div>
 
-            <div className={`${FRIDGE_FRAME_CLS} flex-1 flex flex-col justify-between p-3.5`}>
+            <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
               <div className="space-y-3">
                 <div className={`${CARD_CLS} py-3`}>
                   <p className="text-[12px] text-[#0F2926] leading-relaxed font-medium">
@@ -1328,13 +1328,13 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            MAIN APP STAGE (4 TABS)
+            MAIN APP STAGE (4 TABS — FULL SCREEN FILL & SMOOTH VERTICAL SCROLL)
            =================================================================== */}
         {appStage === "main" && (
           <>
-            <main className="flex-1 overflow-y-auto no-scrollbar pt-2 pb-28">
+            <main className="flex-1 flex flex-col pt-[max(12px,env(safe-area-inset-top))] pb-28">
               {/* -------------------------------------------------------------
-                  TAB 1: MY WEEK (Screens #8, #9, #10 inside Clean Outer Frame)
+                  TAB 1: MY WEEK (Screens #8, #9, #10 — Full-Bleed Layout)
                  ------------------------------------------------------------- */}
               {activeTab === "week" && (
                 <motion.div
@@ -1342,7 +1342,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="px-3.5 pt-2 space-y-3"
+                  className="flex-1 flex flex-col px-4 pt-1 space-y-3.5"
                 >
                   {weekSubScreen === "overview" && (
                     <>
@@ -1477,20 +1477,20 @@ export default function FreshDateApp() {
                           )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3 pt-1">
+                        <div className="grid grid-cols-2 gap-3 mt-auto pt-2">
                           <button
                             onClick={() => {
                               if (expandedMeal)
                                 setRecipeMealFilter(expandedMeal);
                               setWeekSubScreen("recipes");
                             }}
-                            className={`${BTN_PRIMARY} w-full px-3`}
+                            className={`${BTN_PRIMARY} w-full px-3 py-2.5`}
                           >
                             Recipe Matches
                           </button>
                           <button
                             onClick={handleImportSchedule}
-                            className={`${BTN_PRIMARY} w-full px-3`}
+                            className={`${BTN_PRIMARY} w-full px-3 py-2.5`}
                           >
                             Import Schedule
                           </button>
@@ -1819,7 +1819,7 @@ export default function FreshDateApp() {
               )}
 
               {/* -------------------------------------------------------------
-                  TAB 2: MY FRIDGE (Clean Gradient Outer Frame, Zero Extra Decor)
+                  TAB 2: MY FRIDGE (Full-Bleed Gradient Canvas)
                  ------------------------------------------------------------- */}
               {activeTab === "fridge" && (
                 <motion.div
@@ -1827,7 +1827,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="px-3.5 pt-2 space-y-3"
+                  className="flex-1 flex flex-col px-4 pt-1 space-y-3.5"
                 >
                   <div className="flex items-center justify-between px-0.5">
                     <div className="w-9" />
@@ -1963,7 +1963,7 @@ export default function FreshDateApp() {
               )}
 
               {/* -------------------------------------------------------------
-                  TAB 3: SUGGESTED LIST (Matching Clear Original Design Image 2)
+                  TAB 3: SUGGESTED LIST (Full-Bleed Gradient Canvas)
                  ------------------------------------------------------------- */}
               {activeTab === "list" && (
                 <motion.div
@@ -1971,7 +1971,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="px-3.5 pt-2 space-y-3"
+                  className="flex-1 flex flex-col px-4 pt-1 space-y-3.5"
                 >
                   <div className="flex items-center justify-between px-0.5">
                     <div className="w-9" />
@@ -2139,18 +2139,20 @@ export default function FreshDateApp() {
                       );
                     })}
 
-                    <button
-                      onClick={importCheckedToFridge}
-                      className={`w-full ${BTN_PRIMARY} py-2.5`}
-                    >
-                      Import Selected Items to My Fridge
-                    </button>
+                    <div className="mt-auto pt-2">
+                      <button
+                        onClick={importCheckedToFridge}
+                        className={`w-full ${BTN_PRIMARY} py-3`}
+                      >
+                        Import Selected Items to My Fridge
+                      </button>
+                    </div>
                   </div>
                 </motion.div>
               )}
 
               {/* -------------------------------------------------------------
-                  TAB 4: ME -> PROFILE -> EDIT PROFILE (Matching Clear Image 2)
+                  TAB 4: ME -> PROFILE -> EDIT PROFILE (Full-Bleed Gradient Canvas)
                  ------------------------------------------------------------- */}
               {activeTab === "me" && (
                 <motion.div
@@ -2158,7 +2160,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="px-3.5 pt-2 space-y-3"
+                  className="flex-1 flex flex-col px-4 pt-1 space-y-3.5"
                 >
                   {meSubScreen === "menu" && (
                     <>
@@ -2310,7 +2312,7 @@ export default function FreshDateApp() {
                           </div>
                         </div>
 
-                        <div className="pt-4 pb-1 flex justify-center">
+                        <div className="mt-auto pt-4 pb-1 flex justify-center">
                           <button
                             onClick={() => setMeSubScreen("profile_edit")}
                             className={`w-36 ${BTN_PRIMARY}`}
@@ -2419,7 +2421,7 @@ export default function FreshDateApp() {
                           </div>
                         </div>
 
-                        <div className="pt-2 pb-1 flex justify-center">
+                        <div className="mt-auto pt-3 pb-1 flex justify-center">
                           <button
                             onClick={() => {
                               setOpenDropdownKey(null);
@@ -2605,10 +2607,10 @@ export default function FreshDateApp() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 16 }}
                   transition={{ duration: 0.24, ease: IOS_EASE }}
-                  className="fixed inset-0 max-w-[480px] mx-auto z-40 bg-[#ECEEE6] flex flex-col"
+                  className="fixed inset-0 max-w-[480px] mx-auto z-40 app-gradient-bg flex flex-col"
                 >
                   {importScreen === "hub" && (
-                    <div className="flex-1 overflow-y-auto px-3.5 pt-4 pb-8 space-y-3 no-scrollbar">
+                    <div className="flex-1 overflow-y-auto px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] space-y-3.5 no-scrollbar flex flex-col">
                       <div className="flex items-center justify-between px-0.5">
                         <button
                           onClick={() => setImportScreen("closed")}
@@ -2787,7 +2789,7 @@ export default function FreshDateApp() {
                   )}
 
                   {importScreen === "manual" && (
-                    <div className="flex-1 overflow-y-auto px-3.5 pt-4 pb-8 flex flex-col no-scrollbar space-y-3">
+                    <div className="flex-1 overflow-y-auto px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col no-scrollbar space-y-3.5">
                       <div className="flex items-center justify-between px-0.5">
                         <button
                           onClick={() => setImportScreen("hub")}
@@ -3014,10 +3016,7 @@ export default function FreshDateApp() {
                 MODERN FLOATING CAPSULE BOTTOM NAVIGATION BAR (NO FAKE HOME BAR)
                =============================================================== */}
             <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
-              <nav
-                aria-label="Main navigation"
-                className="pointer-events-auto bg-white/95 backdrop-blur-xl border-[1.2px] border-[#04453F] rounded-full p-1.5 shadow-[0_10px_28px_rgba(4,69,63,0.14)] grid grid-cols-4 gap-1"
-              >
+              <nav className="pointer-events-auto bg-white/95 backdrop-blur-xl border border-[#04453F]/10 rounded-full p-1.5 shadow-[0_12px_32px_rgba(4,69,63,0.12)] grid grid-cols-4 gap-1">
                 {[
                   { id: "week", label: "Week", icon: Calendar },
                   {
@@ -3031,19 +3030,9 @@ export default function FreshDateApp() {
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
-                  const isAtSectionRoot =
-                    isActive &&
-                    ((tab.id === "week" && weekSubScreen === "overview") ||
-                      (tab.id === "me" && meSubScreen === "menu") ||
-                      tab.id === "fridge" ||
-                      tab.id === "list");
-
                   return (
                     <button
                       key={tab.id}
-                      type="button"
-                      disabled={isAtSectionRoot}
-                      aria-current={isActive ? "page" : undefined}
                       onClick={() => {
                         setImportScreen("closed");
                         setSelectedCatalogItem(null);
@@ -3055,42 +3044,26 @@ export default function FreshDateApp() {
                         setMeSubScreen("menu");
                         setActiveTab(tab.id as ActiveTab);
                       }}
-                      className={`relative py-2 rounded-full flex flex-col items-center justify-center gap-0.5 transition-all duration-200 ${
-                        isAtSectionRoot
-                          ? "cursor-default"
-                          : "hover:bg-[#F4F5F0] active:scale-95 cursor-pointer"
-                      }`}
+                      className="relative py-2 rounded-full flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-transform cursor-pointer"
                     >
                       {isActive && (
                         <motion.div
                           layoutId="modern-nav-active-pill"
                           transition={{ duration: 0.25, ease: IOS_EASE }}
-                          className="absolute inset-0 bg-[#E2E5DD] border border-[#04453F]/20 rounded-full shadow-inner"
-                        />
-                      )}
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-1 left-1/2 -translate-x-1/2 z-10 w-4 h-[2px] rounded-full bg-[#6B7671]"
+                          className="absolute inset-0 bg-[#FFC45A] rounded-full shadow-2xs"
                         />
                       )}
                       <div className="relative z-10 flex items-center justify-center">
                         <Icon
-                          strokeWidth={isActive ? 2.2 : 2}
+                          strokeWidth={isActive ? 2.4 : 1.9}
                           className={`w-[19px] h-[19px] transition-colors duration-200 ${
                             isActive
-                              ? "text-[#6B7671]"
-                              : "text-[#04453F]"
+                              ? "text-[#04453F]"
+                              : "text-slate-400 hover:text-[#04453F]"
                           }`}
                         />
                         {tab.badge ? (
-                          <span
-                            className={`-top-1.5 -right-2.5 absolute min-w-[15px] h-[15px] px-1 rounded-full text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ${
-                              isActive
-                                ? "bg-slate-400 ring-[#E2E5DD]"
-                                : "bg-red-500 ring-white"
-                            }`}
-                          >
+                          <span className=" -top-1.5 -right-2.5 absolute min-w-[15px] h-[15px] px-1 rounded-full bg-red-500 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">
                             {tab.badge}
                           </span>
                         ) : null}
@@ -3098,8 +3071,8 @@ export default function FreshDateApp() {
                       <span
                         className={`relative z-10 text-[10px] tracking-tight transition-colors duration-200 ${
                           isActive
-                            ? "font-extrabold text-[#6B7671]"
-                            : "font-bold text-[#04453F]"
+                            ? "font-extrabold text-[#04453F]"
+                            : "font-semibold text-slate-400"
                         }`}
                       >
                         {tab.label}

@@ -29,10 +29,19 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: #ECEEE6;
+  min-height: 100dvh;
+  background-color: #ECF3E1;
+  background-image: linear-gradient(180deg, #ECF3E1 0%, #BED869 28%, #E4E27E 68%, #EFE98D 100%);
+  background-attachment: fixed;
   color: #0F2926;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+}
+
+.app-gradient-bg {
+  background-color: #ECF3E1;
+  background-image: linear-gradient(180deg, #ECF3E1 0%, #BED869 28%, #E4E27E 68%, #EFE98D 100%);
+  background-attachment: fixed;
 }
 
 /* Hide scrollbars inside iOS scroll containers for native feel */
@@ -47,13 +56,6 @@ body {
 /* Soft Multi-Layer Brand Shadows */
 .pro-card-shadow {
   box-shadow: 0 3px 10px rgba(4, 69, 63, 0.06);
-}
-
-/* Original Design: Clean Green-to-Butter-Yellow Outer Frame (Zero Fake Hinges/Handles) */
-.fridge-outer-frame {
-  background: linear-gradient(180deg, #7BB443 0%, #B8D45E 32%, #E5E27E 68%, #EDE685 100%);
-  border: 1.5px solid #04453F;
-  border-radius: 26px;
 }
 
 /* Original Design: Warm Amber Button & Badge Style */
