@@ -2379,49 +2379,13 @@ export default function FreshDateApp() {
                           className="bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[22px] p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
                         >
                           <div className="flex items-center gap-3.5">
-                            <motion.div
-                              whileTap={{ scale: 0.9, rotate: -6 }}
-                              transition={{
-                                type: "spring",
-                                stiffness: 420,
-                                damping: 18,
-                              }}
-                              className="relative w-13 h-13 rounded-full bg-white flex items-center justify-center text-2xl shrink-0"
-                            >
-                              <motion.span
-                                animate={{ rotate: [-3, 4, -3], y: [0, -1, 0] }}
-                                transition={{
-                                  duration: 4,
-                                  repeat: Infinity,
-                                  ease: "easeInOut",
-                                }}
-                                className="inline-block"
-                              >
-                                🙂
-                              </motion.span>
-                              {/* Signature FreshDate sprout peeking off Freshie's avatar */}
-                              <svg
-                                viewBox="0 0 32 20"
-                                fill="none"
-                                aria-hidden="true"
-                                className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-6 h-4 pointer-events-none"
-                              >
-                                <path
-                                  d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
-                                  stroke="#6B9E43"
-                                  strokeWidth="2.3"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                                <path
-                                  d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
-                                  stroke="#1D201E"
-                                  strokeWidth="2.2"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                              </svg>
-                            </motion.div>
+                            <FoodAvatar
+                              emoji="🙂"
+                              name="Freshie"
+                              mood="fresh"
+                              size="lg"
+                              className="w-13 h-13"
+                            />
                             <div className="space-y-0.5">
                               <h2 className="text-[16px] font-semibold text-[#141715]">
                                 Freshie
