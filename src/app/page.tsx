@@ -38,6 +38,11 @@ import {
   StorageZone,
   DaySchedule,
 } from "@/data/freshdateData";
+import {
+  FoodAvatar,
+  FoodMood,
+  getFoodMoodMessage,
+} from "@/components/FoodAvatar";
 
 type AppStage = "login" | "intro" | "onboarding" | "main";
 type ActiveTab = "week" | "fridge" | "list" | "me";
@@ -1295,9 +1300,17 @@ export default function FreshDateApp() {
     </div>
   );
 
-  // Reference-Inspired Ultra-Clean Fridge Item Row (Unified Tonal Pill + Circular White Icon + Urgent ! + Circular Countdown)
+  const getFridgeFoodMood = (item: FridgeItem): FoodMood => {
+    if (item.zone === "frozen") return "frozen";
+    if (item.daysLeft <= 1) return "critical";
+    if (item.daysLeft <= effectiveReminderDays) return "soon";
+    return "fresh";
+  };
+
+  // Reference-Inspired Ultra-Clean Fridge Item Row (Unified Tonal Pill + Expressive Food Avatar + Urgent ! + Circular Countdown)
   const renderEnhancedFridgeRow = (item: FridgeItem) => {
     const vis = getFreshnessVisuals(item);
+    const mood = getFridgeFoodMood(item);
     return (
       <div
         key={item.id}
@@ -1305,9 +1318,12 @@ export default function FreshDateApp() {
         className="flex items-center justify-between gap-2.5 rounded-[22px] px-3.5 py-3 cursor-pointer transition-colors duration-150 bg-[#F6F7F5] hover:bg-[#EFF1EC]"
       >
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
-            <span>{item.emoji}</span>
-          </div>
+          <FoodAvatar
+            emoji={item.emoji}
+            name={item.name}
+            mood={mood}
+            size="lg"
+          />
           <div className="min-w-0 flex-1">
             <div className={`${T_ITEM_NAME} leading-snug truncate`}>
               {item.name}
@@ -1788,9 +1804,12 @@ export default function FreshDateApp() {
                                                   }}
                                                   className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 cursor-pointer transition"
                                                 >
-                                                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
-                                                    {item.emoji}
-                                                  </span>
+                                                  <FoodAvatar
+                                                    emoji={item.emoji}
+                                                    name={item.name}
+                                                    size="sm"
+                                                    interactive={false}
+                                                  />
                                                   <span className="text-[12.5px] font-medium text-[#4A4F49]">
                                                     {item.name}
                                                   </span>
@@ -1964,9 +1983,12 @@ export default function FreshDateApp() {
                                     className="relative z-10 bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[18px] px-3 py-2.5 flex items-center justify-between gap-3 cursor-grab active:cursor-grabbing select-none touch-pan-y"
                                   >
                                     <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[18px] shrink-0">
-                                        {r.emoji}
-                                      </div>
+                                      <FoodAvatar
+                                        emoji={r.emoji}
+                                        name={r.title}
+                                        mood="fresh"
+                                        size="md"
+                                      />
                                       <div className="min-w-0">
                                         <div className="text-[14px] font-semibold text-[#141715] truncate">
                                           {r.title}
@@ -2036,9 +2058,13 @@ export default function FreshDateApp() {
 
                       <div className={FRIDGE_FRAME_CLS}>
                         <div className={`${CARD_CLS} flex items-center gap-4`}>
-                          <div className="w-18 h-18 rounded-full bg-white text-4xl flex items-center justify-center shrink-0">
-                            {activeRecipe.emoji}
-                          </div>
+                          <FoodAvatar
+                            emoji={activeRecipe.emoji}
+                            name={activeRecipe.title}
+                            mood="fresh"
+                            size="hero"
+                            showShadow
+                          />
                           <div className="space-y-1.5">
                             <h2 className="text-[18px] font-bold text-[#141715] tracking-tight">
                               {activeRecipe.title}
@@ -2353,9 +2379,49 @@ export default function FreshDateApp() {
                           className="bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[22px] p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
                         >
                           <div className="flex items-center gap-3.5">
-                            <div className="w-13 h-13 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
-                              🙂
-                            </div>
+                            <motion.div
+                              whileTap={{ scale: 0.9, rotate: -6 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 420,
+                                damping: 18,
+                              }}
+                              className="relative w-13 h-13 rounded-full bg-white flex items-center justify-center text-2xl shrink-0"
+                            >
+                              <motion.span
+                                animate={{ rotate: [-3, 4, -3], y: [0, -1, 0] }}
+                                transition={{
+                                  duration: 4,
+                                  repeat: Infinity,
+                                  ease: "easeInOut",
+                                }}
+                                className="inline-block"
+                              >
+                                🙂
+                              </motion.span>
+                              {/* Signature FreshDate sprout peeking off Freshie's avatar */}
+                              <svg
+                                viewBox="0 0 32 20"
+                                fill="none"
+                                aria-hidden="true"
+                                className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-6 h-4 pointer-events-none"
+                              >
+                                <path
+                                  d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                                  stroke="#6B9E43"
+                                  strokeWidth="2.3"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                                <path
+                                  d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                                  stroke="#1D201E"
+                                  strokeWidth="2.2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </motion.div>
                             <div className="space-y-0.5">
                               <h2 className="text-[16px] font-semibold text-[#141715]">
                                 Freshie
@@ -2738,14 +2804,25 @@ export default function FreshDateApp() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-full bg-[#F6F7F5] flex items-center justify-center text-3xl">
-                          {editingFridgeItem.emoji}
-                        </div>
+                        <FoodAvatar
+                          emoji={editingFridgeItem.emoji}
+                          name={editingFridgeItem.name}
+                          mood={getFridgeFoodMood(editingFridgeItem)}
+                          size="hero"
+                          surface="subtle"
+                          showShadow
+                        />
                         <div>
                           <h3 className={T_CARD_TITLE}>
                             {editingFridgeItem.name}
                           </h3>
-                          <span className={T_META}>
+                          <p className="text-[12px] font-medium text-[#5C615B] mt-0.5">
+                            {getFoodMoodMessage(
+                              editingFridgeItem.daysLeft,
+                              editingFridgeItem.zone
+                            )}
+                          </p>
+                          <span className="text-[11px] text-[#8D928B] block mt-0.5">
                             Added {editingFridgeItem.dateAdded} · Expires{" "}
                             {editingFridgeItem.expirationDate}
                           </span>
@@ -2889,9 +2966,12 @@ export default function FreshDateApp() {
                                 onClick={() => openFoodInfoSheet(item)}
                                 className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
                               >
-                                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
-                                  {item.emoji}
-                                </span>
+                                <FoodAvatar
+                                  emoji={item.emoji}
+                                  name={item.name}
+                                  size="sm"
+                                  interactive={false}
+                                />
                                 <span className="text-[12.5px] font-medium text-[#4A4F49]">
                                   {item.name}
                                 </span>
@@ -3159,9 +3239,12 @@ export default function FreshDateApp() {
                                   }
                                   className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
                                 >
-                                  <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
-                                    {item.emoji}
-                                  </span>
+                                  <FoodAvatar
+                                    emoji={item.emoji}
+                                    name={item.name}
+                                    size="sm"
+                                    interactive={false}
+                                  />
                                   <span className="text-[12.5px] font-medium text-[#4A4F49]">
                                     {item.name}
                                   </span>
@@ -3231,9 +3314,15 @@ export default function FreshDateApp() {
                                   className="w-12 h-12 rounded-full object-cover bg-[#F6F7F5]"
                                 />
                               ) : (
-                                <div className="w-11 h-11 rounded-full bg-[#F6F7F5] flex items-center justify-center text-2xl">
-                                  {selectedCatalogItem.emoji}
-                                </div>
+                                <FoodAvatar
+                                  emoji={selectedCatalogItem.emoji}
+                                  name={selectedCatalogItem.name}
+                                  mood={
+                                    draftZone === "frozen" ? "frozen" : "fresh"
+                                  }
+                                  size="lg"
+                                  surface="subtle"
+                                />
                               )}
                               <div>
                                 <h3 className="text-[18px] font-bold text-[#141715]">
