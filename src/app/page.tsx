@@ -1397,83 +1397,111 @@ export default function FreshDateApp() {
             transition={{ duration: 0.25, ease: IOS_EASE }}
             className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] md:pt-5 pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
-            {/* Top-Left FreshDate Brand Lockup (Upright + Signature Sprout) */}
-            <div className="relative z-10 flex items-center gap-2">
-              <svg
-                viewBox="0 0 32 20"
-                fill="none"
-                aria-hidden="true"
-                className="w-5 h-3.5 shrink-0"
-              >
-                <path
-                  d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
-                  stroke="#6B9E43"
-                  strokeWidth="2.3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
-                  stroke="#1D201E"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+            {/* Top-Left FreshDate Unified Brand Lockup (Sprout-in-Fridge Emblem + Wordmark) */}
+            <div className="relative z-10 flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#89C752] to-[#4A8B31] flex items-center justify-center shadow-[0_2px_8px_rgba(74,139,49,0.22)] shrink-0">
+                <svg
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  aria-hidden="true"
+                  className="w-[18px] h-[18px]"
+                >
+                  <rect
+                    x="6"
+                    y="3"
+                    width="16"
+                    height="22"
+                    rx="4.5"
+                    fill="#FFFFFF"
+                  />
+                  <line
+                    x1="6"
+                    y1="10"
+                    x2="22"
+                    y2="10"
+                    stroke="#5DA33B"
+                    strokeWidth="1.4"
+                  />
+                  <rect
+                    x="8.6"
+                    y="5.6"
+                    width="1.4"
+                    height="2.6"
+                    rx="0.7"
+                    fill="#A6CE84"
+                  />
+                  {/* Sprout fused organically inside the lower fresh chamber */}
+                  <path
+                    d="M14 21.5 V17.4"
+                    stroke="#4E8D34"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M14 17.5 C14 14.5, 16.2 12.6, 19.2 12.8 C18.8 15.6, 16.8 17.4, 14 17.5 Z"
+                    fill="#5DA33B"
+                  />
+                  <path
+                    d="M14 18.4 C13.5 16, 11.7 14.5, 9.2 14.9 C9.8 17.3, 11.7 18.4, 14 18.4 Z"
+                    fill="#95C967"
+                  />
+                </svg>
+              </div>
               <span className="font-display-title text-[20px] font-bold text-[#141715] tracking-[-0.025em] leading-none">
                 FreshDate
               </span>
             </div>
 
-            {/* Airy Middle Graphic Showcase: Sculptural Minimal Fridge + Playful Floating Food Emojis */}
+            {/* Airy Middle Graphic Showcase: Sculptural Sprout-in-Fridge Logo + Floating Food Emojis */}
             <div
               aria-hidden="true"
               className="relative flex-1 min-h-[270px] my-3 flex items-center justify-center pointer-events-none select-none"
             >
               {/* Soft Ambient Botanical Halo */}
-              <div className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/85 blur-2xl" />
+              <div className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/90 blur-2xl" />
 
-              {/* Centerpiece: Big Sculptural Minimalist FreshDate Fridge */}
+              {/* Centerpiece: Sculptural Minimalist Fridge with Integrated Sprout Mark (No harsh black bars) */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.94, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: IOS_EASE }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 flex flex-col items-center"
               >
-                {/* Signature Sprout Perched on Top of Fridge */}
-                <svg
-                  viewBox="0 0 64 36"
-                  fill="none"
-                  className="w-14 h-8 -mb-1.5 relative z-10"
-                >
-                  <path
-                    d="M32 33 C32 21, 39 10, 56 8 C52 20, 44 26, 32 26"
-                    fill="#EBF5E0"
-                    stroke="#6B9E43"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M32 30 C30 21, 22 14, 10 16 C14 24, 22 28, 32 28"
-                    fill="#F6F7F5"
-                    stroke="#1D201E"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-                {/* Rounded Sculptural Double-Door Fridge Body */}
-                <div className="w-[152px] h-[184px] rounded-[36px] bg-white border-[2px] border-[#E6EAE1] shadow-[0_22px_50px_-14px_rgba(20,23,21,0.12)] flex flex-col overflow-hidden relative">
-                  {/* Upper Freezer Door */}
-                  <div className="h-[68px] border-b-[2px] border-[#EAECE7] px-5 flex items-center justify-between bg-[#FAFBF9]">
-                    <span className="w-[5px] h-[22px] rounded-full bg-[#1D201E]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#7FB053]" />
+                <div className="w-[152px] h-[194px] rounded-[38px] bg-gradient-to-b from-white to-[#F7FAF3] border border-[#E3EAD9] shadow-[0_24px_56px_-16px_rgba(45,78,28,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col overflow-hidden relative">
+                  {/* Upper Freezer Door — soft tonal recessed handle */}
+                  <div className="h-[64px] border-b border-[#E6ECE0] px-5 flex items-center justify-between bg-white/80">
+                    <span className="w-[4px] h-[18px] rounded-full bg-[#D2DBC9]" />
+                    <span className="w-2 h-2 rounded-full bg-[#8AC458]" />
                   </div>
-                  {/* Lower Main Fridge Door */}
-                  <div className="flex-1 px-5 pt-5 flex items-start bg-white">
-                    <span className="w-[5px] h-[44px] rounded-full bg-[#1D201E]" />
+
+                  {/* Lower Fresh Chamber — Sprout Mark Integrated Organically Inside */}
+                  <div className="flex-1 px-5 pt-4 pb-5 flex items-center justify-center relative">
+                    {/* Subtle soft recessed left handle */}
+                    <span className="absolute left-5 top-5 w-[4px] h-[34px] rounded-full bg-[#D2DBC9]" />
+
+                    {/* Fused Botanical Sprout Emblem Blooming Inside Fridge */}
+                    <div className="w-[82px] h-[82px] rounded-full bg-[#EFF6E7]/85 flex items-center justify-center">
+                      <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        className="w-[54px] h-[54px]"
+                      >
+                        <path
+                          d="M32 50 V34"
+                          stroke="#4D8C33"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M32 34 C32 22, 40 13, 53 14 C51 26, 43 34, 32 34 Z"
+                          fill="#63A63F"
+                        />
+                        <path
+                          d="M32 38 C30 28, 23 21, 12 23 C14 33, 22 38, 32 38 Z"
+                          fill="#9AD06A"
+                        />
+                      </svg>
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -1684,58 +1712,109 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 1.5: MINIMALIST BRAND WELCOME PAGE
+            SCREEN 1.5: MINIMALIST BRAND WELCOME PAGE (Editorial Choreography)
            =================================================================== */}
         {appStage === "intro" && (
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.25, ease: IOS_EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] md:pt-4 pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
-            {/* Centered Iconic Brand Lockup + Tighter 3-Feature Overview */}
+            {/* Centered Iconic Brand Lockup + Choreographed 3-Feature Overview */}
             <div className="relative z-10 my-auto pb-4 flex flex-col items-center">
               <div className="text-center">
-                <h1 className="font-display-title text-[44px] font-bold not-italic text-[#1D201E] tracking-[-0.03em] leading-[1.06]">
-                  <span className="block">
-                    W
-                    <span className="relative inline-block">
-                      e
-                      <svg
-                        viewBox="0 0 32 20"
-                        fill="none"
-                        aria-hidden="true"
-                        className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-[30px] h-[18px] pointer-events-none"
-                      >
-                        <path
-                          d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
-                          stroke="#6B9E43"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
-                          stroke="#1D201E"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    lcome to
+                <h1 className="font-display-title text-[44px] font-bold not-italic text-[#1D201E] tracking-[-0.03em] leading-[1.08]">
+                  {/* Line 1: Masked Editorial Slide-Up + Live SVG Path Draw */}
+                  <span className="block overflow-hidden pt-2 -mt-2">
+                    <motion.span
+                      initial={{ y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.62,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      W
+                      <span className="relative inline-block">
+                        e
+                        <svg
+                          viewBox="0 0 32 20"
+                          fill="none"
+                          aria-hidden="true"
+                          className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-[30px] h-[18px] pointer-events-none"
+                        >
+                          <motion.path
+                            d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                            stroke="#6B9E43"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{
+                              duration: 0.6,
+                              delay: 0.34,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          />
+                          <motion.path
+                            d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                            stroke="#1D201E"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ pathLength: 0, opacity: 0 }}
+                            animate={{ pathLength: 1, opacity: 1 }}
+                            transition={{
+                              duration: 0.55,
+                              delay: 0.42,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          />
+                        </svg>
+                      </span>
+                      lcome to
+                    </motion.span>
                   </span>
-                  <span className="block">FreshDate</span>
+
+                  {/* Line 2: Masked Editorial Slide-Up */}
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      initial={{ y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.62,
+                        delay: 0.09,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      FreshDate
+                    </motion.span>
+                  </span>
                 </h1>
 
-                <p className="mt-3 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
+                {/* Optical Focus-Blur Tagline Resolve */}
+                <motion.p
+                  initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.32,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mt-3 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]"
+                >
                   Buy only{" "}
                   <span className="text-[#6B9E43] font-semibold">
                     what you&apos;ll eat
                   </span>
-                </p>
+                </motion.p>
               </div>
 
+              {/* Precision Tight-Stagger Feature Cascade */}
               <div className="mt-6 w-full max-w-[316px] space-y-3.5">
                 {[
                   {
@@ -1753,13 +1832,32 @@ export default function FreshDateApp() {
                     title: "Weekly buying guide",
                     desc: "Recommended portions per food group so you never overbuy.",
                   },
-                ].map((feat) => {
+                ].map((feat, idx) => {
                   const Icon = feat.icon;
                   return (
-                    <div key={feat.title} className="flex items-start gap-3.5">
-                      <div className="w-9 h-9 rounded-full bg-[#F1F6EB] flex items-center justify-center text-[#558434] shrink-0 mt-0.5">
+                    <motion.div
+                      key={feat.title}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.52,
+                        delay: 0.44 + idx * 0.09,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="flex items-start gap-3.5"
+                    >
+                      <motion.div
+                        initial={{ scale: 0.86, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.46 + idx * 0.09,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="w-9 h-9 rounded-full bg-[#F1F6EB] flex items-center justify-center text-[#558434] shrink-0 mt-0.5"
+                      >
                         <Icon className="w-4 h-4" strokeWidth={1.9} />
-                      </div>
+                      </motion.div>
                       <div className="text-left">
                         <div className="text-[14px] font-semibold text-[#141715] leading-snug">
                           {feat.title}
@@ -1768,20 +1866,29 @@ export default function FreshDateApp() {
                           {feat.desc}
                         </p>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
             </div>
 
-            <div className="relative z-10 pt-4">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.72,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative z-10 pt-4"
+            >
               <button
                 onClick={() => setAppStage("onboarding")}
                 className={`w-full ${BTN_PRIMARY}`}
               >
                 Continue
               </button>
-            </div>
+            </motion.div>
           </motion.div>
         )}
 
@@ -1869,40 +1976,7 @@ export default function FreshDateApp() {
                   {weekSubScreen === "overview" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <div className="inline-flex items-center gap-2">
-                          <h1 className={T_TAB_TITLE}>My Week</h1>
-                          <svg
-                            viewBox="0 0 28 28"
-                            fill="none"
-                            aria-hidden="true"
-                            className="w-[24px] h-[24px] shrink-0"
-                          >
-                            <rect
-                              x="4"
-                              y="7"
-                              width="20"
-                              height="17"
-                              rx="5"
-                              stroke="#1D201E"
-                              strokeWidth="1.9"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M9.5 4.5 V8 M18.5 4.5 V8 M4.5 12 H23.5"
-                              stroke="#1D201E"
-                              strokeWidth="1.9"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M10.5 17.5 C12.5 19.5, 14 20, 18.5 15.5"
-                              stroke="#6B9E43"
-                              strokeWidth="2.1"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </div>
+                        <h1 className={T_TAB_TITLE}>My Week</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
@@ -2334,40 +2408,7 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex items-center gap-2">
-                      <h1 className={T_TAB_TITLE}>My Fridge</h1>
-                      <svg
-                        viewBox="0 0 28 28"
-                        fill="none"
-                        aria-hidden="true"
-                        className="w-[24px] h-[24px] shrink-0"
-                      >
-                        <path
-                          d="M14 7.5 C14 4.5, 16.5 2.5, 20.5 2.5 C19.5 5.5, 17.5 7, 14 7.5"
-                          stroke="#6B9E43"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <rect
-                          x="7"
-                          y="8"
-                          width="14"
-                          height="17"
-                          rx="4"
-                          stroke="#1D201E"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M7.5 14 H20.5 M10.5 11 V12.2 M10.5 16.8 V19.8"
-                          stroke="#1D201E"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
+                    <h1 className={T_TAB_TITLE}>My Fridge</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2477,36 +2518,7 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex items-center gap-2">
-                      <h1 className={T_TAB_TITLE}>What to Buy</h1>
-                      <svg
-                        viewBox="0 0 28 28"
-                        fill="none"
-                        aria-hidden="true"
-                        className="w-[24px] h-[24px] shrink-0"
-                      >
-                        <path
-                          d="M16 10.5 C16.5 7, 19.5 4.5, 23.5 4.5 C22.5 8, 20 10, 16 10.5"
-                          stroke="#6B9E43"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M6.5 11 H21.5 L20.2 21.5 C19.9 23.3, 18.4 24.5, 16.6 24.5 H11.4 C9.6 24.5, 8.1 23.3, 7.8 21.5 L6.5 11 Z"
-                          stroke="#1D201E"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M10.5 11 V8.8 C10.5 6.8, 12 5.5, 14 5.5 C15.4 5.5, 16.5 6.2, 17 7.3"
-                          stroke="#1D201E"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
+                    <h1 className={T_TAB_TITLE}>What to Buy</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2609,42 +2621,7 @@ export default function FreshDateApp() {
                   {meSubScreen === "menu" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <div className="inline-flex items-center gap-2">
-                          <h1 className={T_TAB_TITLE}>Me</h1>
-                          <svg
-                            viewBox="0 0 28 28"
-                            fill="none"
-                            aria-hidden="true"
-                            className="w-[24px] h-[24px] shrink-0"
-                          >
-                            <path
-                              d="M14 7.5 C14.5 4.5, 17.5 2.5, 21.5 2.8 C20.5 5.8, 18 7.2, 14 7.5"
-                              stroke="#6B9E43"
-                              strokeWidth="1.9"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <circle
-                              cx="14"
-                              cy="16.5"
-                              r="8"
-                              stroke="#1D201E"
-                              strokeWidth="1.9"
-                            />
-                            <path
-                              d="M11 15.2 V15.4 M17 15.2 V15.4"
-                              stroke="#1D201E"
-                              strokeWidth="2.3"
-                              strokeLinecap="round"
-                            />
-                            <path
-                              d="M11.2 18.6 C12.4 20.1, 15.6 20.1, 16.8 18.6"
-                              stroke="#6B9E43"
-                              strokeWidth="1.9"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                        </div>
+                        <h1 className={T_TAB_TITLE}>Me</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}

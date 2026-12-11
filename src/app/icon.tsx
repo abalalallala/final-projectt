@@ -35,54 +35,53 @@ export default function Icon() {
           }}
         />
 
+        {/* Unified FreshDate Logo: Sprout integrated cleanly inside the minimalist fridge */}
         <svg
-          width="432"
-          height="432"
+          width="420"
+          height="420"
           viewBox="0 0 512 512"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <path
-            d="M256 158 C256 106, 294 64, 356 64 C350 120, 314 156, 256 158 Z"
-            fill="#FFFFFF"
-          />
-          <path
-            d="M254 158 C248 118, 218 88, 172 92 C180 134, 210 156, 254 158 Z"
-            fill="#E7F8C8"
-          />
           <rect
-            x="144"
-            y="162"
-            width="224"
-            height="276"
-            rx="54"
+            x="132"
+            y="84"
+            width="248"
+            height="344"
+            rx="64"
             fill="#FFFFFF"
           />
           <line
-            x1="144"
-            y1="264"
-            x2="368"
-            y2="264"
+            x1="132"
+            y1="196"
+            x2="380"
+            y2="196"
             stroke="#59A039"
             strokeWidth="14"
           />
           <rect
-            x="182"
-            y="196"
-            width="16"
-            height="42"
-            rx="8"
-            fill="#59A039"
+            x="174"
+            y="126"
+            width="14"
+            height="38"
+            rx="7"
+            fill="#B7DC94"
           />
-          <rect
-            x="182"
-            y="294"
-            width="16"
-            height="72"
-            rx="8"
-            fill="#59A039"
+          <circle cx="332" cy="145" r="10" fill="#8CC959" />
+          <path
+            d="M256 382 V300"
+            stroke="#4C8B31"
+            strokeWidth="16"
+            strokeLinecap="round"
           />
-          <circle cx="322" cy="216" r="10" fill="#A5DC6E" />
+          <path
+            d="M256 302 C256 248, 294 214, 344 218 C336 270, 302 302, 256 302 Z"
+            fill="#5EA33B"
+          />
+          <path
+            d="M256 322 C248 278, 218 248, 174 256 C184 298, 216 322, 256 322 Z"
+            fill="#97CE68"
+          />
         </svg>
       </div>
     ),
