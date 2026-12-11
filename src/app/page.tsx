@@ -2132,7 +2132,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="flex-1 flex flex-col px-5 pt-1 space-y-5"
+                  className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -2159,7 +2159,7 @@ export default function FreshDateApp() {
                           refrigerated: !prev.refrigerated,
                         }))
                       }
-                      className="flex items-center justify-between px-1 py-1 cursor-pointer"
+                      className="flex items-center justify-between cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className={T_CARD_TITLE}>Refrigerated</span>
@@ -2202,7 +2202,7 @@ export default function FreshDateApp() {
                           frozen: !prev.frozen,
                         }))
                       }
-                      className="flex items-center justify-between px-1 py-1 cursor-pointer"
+                      className="flex items-center justify-between cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className={T_CARD_TITLE}>Frozen</span>
@@ -2247,7 +2247,7 @@ export default function FreshDateApp() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, ease: IOS_EASE }}
-                  className="flex-1 flex flex-col px-5 pt-1 space-y-5"
+                  className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -2833,7 +2833,7 @@ export default function FreshDateApp() {
                   className="fixed inset-0 max-w-[480px] mx-auto z-40 bg-white flex flex-col"
                 >
                   {importScreen === "hub" && (
-                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 no-scrollbar flex flex-col">
+                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] pb-[max(28px,env(safe-area-inset-bottom))] space-y-4 no-scrollbar flex flex-col">
                       <div className="flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("closed")}
