@@ -55,10 +55,155 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Left-aligned titles, crisp weight contrast)
+// 2. Editorial Typography Hierarchy (Default Lingo–Inspired Mixed Regular / Italic / Pixel Titles)
 const T_PAGE_TITLE =
-  "text-[24px] font-bold text-[#141715] tracking-[-0.02em] leading-tight";
+  "font-editorial-serif text-[34px] text-[#141715] tracking-[-0.01em] leading-[1.04]";
 const T_PAGE_SUB = "text-[13px] font-normal text-[#7E837D] leading-relaxed";
+
+type EditorialSegment = { text: string; mode?: "r" | "i" | "p" };
+
+const EDITORIAL_TITLE_RECIPES: Record<string, EditorialSegment[]> = {
+  "My Week": [
+    { text: "M", mode: "i" },
+    { text: "y ", mode: "r" },
+    { text: "W", mode: "r" },
+    { text: "ee", mode: "p" },
+    { text: "k", mode: "i" },
+  ],
+  "My Fridge": [
+    { text: "M", mode: "i" },
+    { text: "y ", mode: "r" },
+    { text: "F", mode: "r" },
+    { text: "r", mode: "i" },
+    { text: "id", mode: "p" },
+    { text: "g", mode: "r" },
+    { text: "e", mode: "i" },
+  ],
+  "What to Buy": [
+    { text: "W", mode: "i" },
+    { text: "h", mode: "r" },
+    { text: "a", mode: "p" },
+    { text: "t ", mode: "i" },
+    { text: "t", mode: "r" },
+    { text: "o ", mode: "i" },
+    { text: "B", mode: "r" },
+    { text: "u", mode: "p" },
+    { text: "y", mode: "i" },
+  ],
+  Me: [
+    { text: "M", mode: "i" },
+    { text: "e", mode: "p" },
+  ],
+  Recipes: [
+    { text: "R", mode: "i" },
+    { text: "e", mode: "r" },
+    { text: "ci", mode: "p" },
+    { text: "p", mode: "r" },
+    { text: "e", mode: "i" },
+    { text: "s", mode: "r" },
+  ],
+  Profile: [
+    { text: "P", mode: "r" },
+    { text: "r", mode: "i" },
+    { text: "of", mode: "p" },
+    { text: "i", mode: "i" },
+    { text: "l", mode: "r" },
+    { text: "e", mode: "i" },
+  ],
+  "Edit Profile": [
+    { text: "E", mode: "i" },
+    { text: "d", mode: "r" },
+    { text: "i", mode: "p" },
+    { text: "t ", mode: "i" },
+    { text: "P", mode: "r" },
+    { text: "r", mode: "i" },
+    { text: "o", mode: "p" },
+    { text: "fil", mode: "r" },
+    { text: "e", mode: "i" },
+  ],
+  "Add to Fridge": [
+    { text: "A", mode: "i" },
+    { text: "d", mode: "r" },
+    { text: "d ", mode: "p" },
+    { text: "t", mode: "r" },
+    { text: "o ", mode: "i" },
+    { text: "F", mode: "r" },
+    { text: "r", mode: "i" },
+    { text: "id", mode: "p" },
+    { text: "g", mode: "r" },
+    { text: "e", mode: "i" },
+  ],
+  "Manual Entry": [
+    { text: "M", mode: "i" },
+    { text: "a", mode: "r" },
+    { text: "nu", mode: "p" },
+    { text: "a", mode: "r" },
+    { text: "l ", mode: "i" },
+    { text: "E", mode: "r" },
+    { text: "n", mode: "i" },
+    { text: "t", mode: "p" },
+    { text: "r", mode: "r" },
+    { text: "y", mode: "i" },
+  ],
+  "Basic Settings": [
+    { text: "B", mode: "i" },
+    { text: "a", mode: "r" },
+    { text: "s", mode: "p" },
+    { text: "i", mode: "i" },
+    { text: "c ", mode: "r" },
+    { text: "S", mode: "r" },
+    { text: "e", mode: "i" },
+    { text: "tt", mode: "p" },
+    { text: "ing", mode: "r" },
+    { text: "s", mode: "i" },
+  ],
+  "Browse Foods": [
+    { text: "B", mode: "i" },
+    { text: "r", mode: "r" },
+    { text: "ow", mode: "p" },
+    { text: "s", mode: "r" },
+    { text: "e ", mode: "i" },
+    { text: "F", mode: "r" },
+    { text: "oo", mode: "p" },
+    { text: "d", mode: "r" },
+    { text: "s", mode: "i" },
+  ],
+};
+
+function EditorialHeading({
+  title,
+  className = T_PAGE_TITLE,
+}: {
+  title: string;
+  className?: string;
+}) {
+  const segments = EDITORIAL_TITLE_RECIPES[title] || [{ text: title, mode: "r" }];
+  return (
+    <h1 className={className} aria-label={title}>
+      {segments.map((seg, idx) => {
+        if (seg.mode === "p") {
+          return (
+            <span key={idx} className="font-editorial-pixel">
+              {seg.text}
+            </span>
+          );
+        }
+        if (seg.mode === "i") {
+          return (
+            <span key={idx} className="font-editorial-serif italic pr-[0.03em]">
+              {seg.text}
+            </span>
+          );
+        }
+        return (
+          <span key={idx} className="font-editorial-serif not-italic">
+            {seg.text}
+          </span>
+        );
+      })}
+    </h1>
+  );
+}
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -1433,10 +1578,29 @@ export default function FreshDateApp() {
               </div>
 
               <div className="space-y-2 pt-2">
-                <h1 className="text-[28px] font-bold text-[#141715] tracking-[-0.025em] leading-[1.15]">
-                  Stay Organized
+                <h1
+                  className="font-editorial-serif text-[38px] text-[#141715] tracking-[-0.01em] leading-[1.04]"
+                  aria-label="Stay Organized with Ease"
+                >
+                  <span className="font-editorial-serif italic pr-[0.03em]">S</span>
+                  <span className="font-editorial-serif">t</span>
+                  <span className="font-editorial-pixel">a</span>
+                  <span className="font-editorial-serif italic pr-[0.03em]">y </span>
+                  <span className="font-editorial-serif">O</span>
+                  <span className="font-editorial-serif italic pr-[0.03em]">r</span>
+                  <span className="font-editorial-pixel">g</span>
+                  <span className="font-editorial-serif">ani</span>
+                  <span className="font-editorial-serif italic pr-[0.03em]">z</span>
+                  <span className="font-editorial-serif">ed</span>
                   <br />
-                  with Ease
+                  <span className="font-editorial-serif">w</span>
+                  <span className="font-editorial-serif italic pr-[0.03em]">i</span>
+                  <span className="font-editorial-pixel">t</span>
+                  <span className="font-editorial-serif">h </span>
+                  <span className="font-editorial-serif italic pr-[0.03em]">E</span>
+                  <span className="font-editorial-serif">a</span>
+                  <span className="font-editorial-pixel">s</span>
+                  <span className="font-editorial-serif italic">e</span>
                 </h1>
                 <p className={T_PAGE_SUB}>
                   Effortlessly track and manage your refrigerator inventory.
@@ -1630,7 +1794,7 @@ export default function FreshDateApp() {
               </div>
 
               <div className="space-y-1.5">
-                <h1 className={T_PAGE_TITLE}>Basic Settings</h1>
+                <EditorialHeading title="Basic Settings" />
                 <p className={T_PAGE_SUB}>
                   Personalize your weekly portions and meal recommendations.
                 </p>
@@ -1696,7 +1860,7 @@ export default function FreshDateApp() {
                     <>
                       <div className="flex items-start justify-between">
                         <div>
-                          <h1 className={T_PAGE_TITLE}>My Week</h1>
+                          <EditorialHeading title="My Week" />
                           <p className={`${T_PAGE_SUB} mt-0.5`}>
                             Plan dining out to avoid overbuying
                           </p>
@@ -1879,7 +2043,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Recipes</h1>
+                        <EditorialHeading title="Recipes" />
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
                           Matched to your fridge · Swipe left to remove
                         </p>
@@ -2136,7 +2300,7 @@ export default function FreshDateApp() {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h1 className={T_PAGE_TITLE}>My Fridge</h1>
+                      <EditorialHeading title="My Fridge" />
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
                         Expiry countdown · {urgentCount} expiring soon
                       </p>
@@ -2251,7 +2415,7 @@ export default function FreshDateApp() {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h1 className={T_PAGE_TITLE}>What to Buy</h1>
+                      <EditorialHeading title="What to Buy" />
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
                         For {Math.max(0, 21 - weeklyAbsencesCount)} home meals ·{" "}
                         {fridgeItems.reduce((s, i) => s + i.servings, 0)} in
@@ -2364,7 +2528,7 @@ export default function FreshDateApp() {
                     <>
                       <div className="flex items-start justify-between">
                         <div>
-                          <h1 className={T_PAGE_TITLE}>Me</h1>
+                          <EditorialHeading title="Me" />
                           <p className={`${T_PAGE_SUB} mt-0.5`}>
                             Preferences &amp; household settings
                           </p>
@@ -2462,7 +2626,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Profile</h1>
+                        <EditorialHeading title="Profile" />
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
                           Your dietary &amp; household overview
                         </p>
@@ -2547,7 +2711,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Edit Profile</h1>
+                        <EditorialHeading title="Edit Profile" />
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
                           Update portions, allergens &amp; alerts
                         </p>
@@ -2846,7 +3010,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Add to Fridge</h1>
+                        <EditorialHeading title="Add to Fridge" />
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
                           Scan a barcode, take a photo, or pick manually
                         </p>
@@ -3126,7 +3290,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Manual Entry</h1>
+                        <EditorialHeading title="Manual Entry" />
                         <p className={`${T_PAGE_SUB} mt-0.5`}>
                           Search or browse groceries to add
                         </p>
@@ -3398,7 +3562,7 @@ export default function FreshDateApp() {
 
                   <div className="flex-1 overflow-y-auto px-5 pt-4 pb-6 space-y-5 no-scrollbar">
                     <div>
-                      <h1 className={T_PAGE_TITLE}>Browse Foods</h1>
+                      <EditorialHeading title="Browse Foods" />
                       <p className={`${T_PAGE_SUB} mt-0.5`}>
                         Pick options to fill your weekly portions
                       </p>
