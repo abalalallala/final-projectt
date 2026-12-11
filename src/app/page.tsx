@@ -1312,7 +1312,7 @@ export default function FreshDateApp() {
               {item.name}
             </div>
             <div className="text-[11px] text-[#8D928B] mt-0.5 truncate">
-              {item.category} · {item.dateAdded}
+              {item.dateAdded}
             </div>
           </div>
         </div>
@@ -1722,7 +1722,10 @@ export default function FreshDateApp() {
                               const isOut = slot.status === "dining_out";
 
                               return (
-                                <div key={mealType} className="py-3 first:pt-1">
+                                <div
+                                  key={mealType}
+                                  className="py-3 first:pt-1 px-4"
+                                >
                                   <div
                                     onClick={() => {
                                       if (!isOut) {
@@ -1987,7 +1990,7 @@ export default function FreshDateApp() {
                                           {r.title}
                                         </div>
                                         <div className="text-[11px] text-[#8D928B] mt-0.5">
-                                          {r.time} · {r.difficulty}
+                                          {r.time}
                                         </div>
                                       </div>
                                     </div>
@@ -2061,9 +2064,6 @@ export default function FreshDateApp() {
                             <div className="flex items-center gap-2">
                               <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-[#141715]">
                                 {activeRecipe.time}
-                              </span>
-                              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-[#5C615B]">
-                                {activeRecipe.difficulty}
                               </span>
                             </div>
                           </div>
@@ -2270,10 +2270,7 @@ export default function FreshDateApp() {
                             <div>
                               <div className={T_CARD_TITLE}>{catKey}</div>
                               <div className="text-[12px] text-[#8D928B] mt-0.5">
-                                {quotaInfo.totalInFridge} in fridge ·{" "}
-                                {isStocked
-                                  ? "All set this week"
-                                  : `${quotaInfo.categoryTarget} needed this week`}
+                                {quotaInfo.totalInFridge} in fridge
                               </div>
                             </div>
 
@@ -2834,9 +2831,6 @@ export default function FreshDateApp() {
                                   <div className="text-[14px] font-medium text-[#141715] leading-snug">
                                     Scan or Take Photo
                                   </div>
-                                  <p className="text-[12px] text-[#8D928B] truncate mt-0.5">
-                                    Auto-identify groceries &amp; expiry dates
-                                  </p>
                                 </div>
                               </div>
                               <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
@@ -2855,9 +2849,6 @@ export default function FreshDateApp() {
                                   <div className="text-[14px] font-medium text-[#141715] leading-snug">
                                     Manual Entry
                                   </div>
-                                  <p className="text-[12px] text-[#8D928B] truncate mt-0.5">
-                                    Search catalog &amp; pick storage zone
-                                  </p>
                                 </div>
                               </div>
                               <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
