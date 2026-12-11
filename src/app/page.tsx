@@ -1813,17 +1813,8 @@ export default function FreshDateApp() {
                 </motion.p>
               </div>
 
-              {/* Prominent Core Features Card (Full Width, Large Icons & Bold Titles) */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.52,
-                  delay: 0.44,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mt-10 w-full bg-[#F6F7F5] rounded-[24px] px-4 py-1.5 divide-y divide-[#EAECE7]"
-              >
+              {/* Prominent Core Features (Frameless on Pure White Canvas) */}
+              <div className="mt-10 w-full max-w-[250px] space-y-4">
                 {[
                   {
                     icon: Refrigerator,
@@ -1842,16 +1833,16 @@ export default function FreshDateApp() {
                   return (
                     <motion.div
                       key={feat.title}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.46,
-                        delay: 0.48 + idx * 0.08,
+                        duration: 0.48,
+                        delay: 0.44 + idx * 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="py-4 flex items-center gap-3.5"
+                      className="flex items-center gap-3.5"
                     >
-                      <span className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#558434] shrink-0">
+                      <span className="w-10 h-10 rounded-full bg-[#F1F6EB] flex items-center justify-center text-[#558434] shrink-0">
                         <Icon className="w-[18px] h-[18px]" strokeWidth={2} />
                       </span>
                       <span className="text-[15.5px] font-semibold text-[#141715] tracking-[-0.01em]">
@@ -1860,7 +1851,7 @@ export default function FreshDateApp() {
                     </motion.div>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
 
             <motion.div
