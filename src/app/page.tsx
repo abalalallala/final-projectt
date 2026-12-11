@@ -2733,9 +2733,6 @@ export default function FreshDateApp() {
                               <p className="text-[12px] text-[#7E837D]">
                                 {weightKg} kg · {dinersCount} Diner(s) · {effectiveFlavorPref}
                               </p>
-                              <p className="text-[11px] font-medium text-[#5E8D3B]">
-                                Expiry Risk: Low · Share: 25%
-                              </p>
                             </div>
                           </div>
                           <ChevronRight className="w-4 h-4 text-[#A3A8A1]" />
