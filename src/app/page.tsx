@@ -1795,7 +1795,7 @@ export default function FreshDateApp() {
                   </span>
                 </h1>
 
-                {/* Tier 2: Prominent Brand Manifesto Tagline (Clearly Separated Above Features) */}
+                {/* Quiet Subtitle Paired Under Hero Title */}
                 <motion.p
                   initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -1804,16 +1804,16 @@ export default function FreshDateApp() {
                     delay: 0.32,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="mt-4 text-[18px] font-semibold text-[#181B19] tracking-[-0.02em]"
+                  className="mt-2.5 text-[13.5px] font-medium text-[#8D928B] tracking-[0.005em]"
                 >
                   Buy only{" "}
-                  <span className="text-[#5E8D3B]">
+                  <span className="text-[#5E8D3B] font-semibold">
                     what you&apos;ll eat
                   </span>
                 </motion.p>
               </div>
 
-              {/* Tier 3: Quiet Subordinate Feature Highlights (Single-Line, Unified Tonal Surface) */}
+              {/* Prominent Core Features Card (Full Width, Large Icons & Bold Titles) */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1822,7 +1822,7 @@ export default function FreshDateApp() {
                   delay: 0.44,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-10 w-full max-w-[276px] bg-[#F6F7F5] rounded-[22px] px-4 py-1 divide-y divide-[#EAECE7]"
+                className="mt-10 w-full bg-[#F6F7F5] rounded-[24px] px-4 py-1.5 divide-y divide-[#EAECE7]"
               >
                 {[
                   {
@@ -1849,12 +1849,12 @@ export default function FreshDateApp() {
                         delay: 0.48 + idx * 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="py-3 flex items-center gap-3"
+                      className="py-4 flex items-center gap-3.5"
                     >
-                      <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#5E8D3B] shrink-0">
-                        <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+                      <span className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#558434] shrink-0">
+                        <Icon className="w-[18px] h-[18px]" strokeWidth={2} />
                       </span>
-                      <span className="text-[13px] font-medium text-[#5C615B] tracking-[-0.005em]">
+                      <span className="text-[15.5px] font-semibold text-[#141715] tracking-[-0.01em]">
                         {feat.title}
                       </span>
                     </motion.div>
