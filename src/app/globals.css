@@ -14,7 +14,6 @@
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 html,
@@ -24,10 +23,11 @@ select,
 option,
 button,
 textarea {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.font-display-title {
+.font-display-title,
+.font-display-title * {
   font-family: var(--font-display), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
   font-style: normal;
 }
