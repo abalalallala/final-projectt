@@ -1469,12 +1469,9 @@ export default function FreshDateApp() {
               </span>
             </motion.div>
 
-            {/* Pure Minimalist Breathing Space */}
-            <div className="flex-1" />
-
-            {/* Lower-Center Editorial Headline + Distinctive FreshDate Auth Stack */}
-            <div className="relative z-10 flex flex-col">
-              <div className="text-center mb-6">
+            {/* Centered Editorial Headline */}
+            <div className="flex-1 flex items-center justify-center relative z-10 pt-6">
+              <div className="text-center">
                 <h1 className="font-display-title text-[32px] font-extrabold not-italic text-[#141715] tracking-[-0.03em] leading-[1.14]">
                   <span className="block overflow-hidden">
                     <motion.span
@@ -1506,6 +1503,10 @@ export default function FreshDateApp() {
                   </span>
                 </h1>
               </div>
+            </div>
+
+            {/* Bottom Auth Stack */}
+            <div className="relative z-10 flex flex-col">
 
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
