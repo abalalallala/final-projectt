@@ -2499,91 +2499,114 @@ export default function FreshDateApp() {
                     </button>
                   </div>
 
-                  {/* SECTION 1: COLLAPSIBLE REFRIGERATED (Direct Airy Rows on Pure White Canvas) */}
-                  <div className="space-y-2.5">
-                    <div
-                      onClick={() =>
-                        setCollapsedFridgeZones((prev) => ({
-                          ...prev,
-                          refrigerated: !prev.refrigerated,
-                        }))
-                      }
-                      className="flex items-center justify-between cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className={T_CARD_TITLE}>Refrigerated</span>
-                        <span className="text-[12px] font-medium text-[#8D928B]">
-                          {refrigeratedItems.length}
-                        </span>
+                  {fridgeItems.length === 0 ? (
+                    <div className="flex-1 flex flex-col items-center justify-center text-center pb-12">
+                      <div className="w-14 h-14 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[#8D928B]">
+                        <Refrigerator className="w-6 h-6" strokeWidth={1.7} />
                       </div>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
-                          !collapsedFridgeZones.refrigerated ? "rotate-180" : ""
-                        }`}
-                      />
+                      <p className="mt-4 text-[15px] font-semibold text-[#141715]">
+                        Your fridge is empty
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setImportScreen("hub")}
+                        className="mt-4 px-5 py-2.5 rounded-full bg-[#F3F4F1] hover:bg-[#EAECE7] active:bg-[#181B19] active:text-white active:scale-[0.98] text-[#141715] text-[13.5px] font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>Add Food</span>
+                      </button>
                     </div>
-
-                    <AnimatePresence initial={false}>
-                      {!collapsedFridgeZones.refrigerated && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24, ease: IOS_EASE }}
-                          className="overflow-hidden"
+                  ) : (
+                    <>
+                      {/* SECTION 1: COLLAPSIBLE REFRIGERATED (Direct Airy Rows on Pure White Canvas) */}
+                      <div className="space-y-2.5">
+                        <div
+                          onClick={() =>
+                            setCollapsedFridgeZones((prev) => ({
+                              ...prev,
+                              refrigerated: !prev.refrigerated,
+                            }))
+                          }
+                          className="flex items-center justify-between cursor-pointer"
                         >
-                          <div className="space-y-2.5">
-                            {refrigeratedItems.map((item) =>
-                              renderEnhancedFridgeRow(item)
-                            )}
+                          <div className="flex items-center gap-2">
+                            <span className={T_CARD_TITLE}>Refrigerated</span>
+                            <span className="text-[12px] font-medium text-[#8D928B]">
+                              {refrigeratedItems.length}
+                            </span>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
+                              !collapsedFridgeZones.refrigerated
+                                ? "rotate-180"
+                                : ""
+                            }`}
+                          />
+                        </div>
 
-                  {/* SECTION 2: COLLAPSIBLE FROZEN */}
-                  <div className="space-y-2.5 pt-3 border-t border-[#EFEFE9]">
-                    <div
-                      onClick={() =>
-                        setCollapsedFridgeZones((prev) => ({
-                          ...prev,
-                          frozen: !prev.frozen,
-                        }))
-                      }
-                      className="flex items-center justify-between cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className={T_CARD_TITLE}>Frozen</span>
-                        <span className="text-[12px] font-medium text-[#8D928B]">
-                          {frozenItems.length}
-                        </span>
+                        <AnimatePresence initial={false}>
+                          {!collapsedFridgeZones.refrigerated && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.24, ease: IOS_EASE }}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-2.5">
+                                {refrigeratedItems.map((item) =>
+                                  renderEnhancedFridgeRow(item)
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
-                          !collapsedFridgeZones.frozen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </div>
 
-                    <AnimatePresence initial={false}>
-                      {!collapsedFridgeZones.frozen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24, ease: IOS_EASE }}
-                          className="overflow-hidden"
+                      {/* SECTION 2: COLLAPSIBLE FROZEN */}
+                      <div className="space-y-2.5 pt-3 border-t border-[#EFEFE9]">
+                        <div
+                          onClick={() =>
+                            setCollapsedFridgeZones((prev) => ({
+                              ...prev,
+                              frozen: !prev.frozen,
+                            }))
+                          }
+                          className="flex items-center justify-between cursor-pointer"
                         >
-                          <div className="space-y-2.5">
-                            {frozenItems.map((item) =>
-                              renderEnhancedFridgeRow(item)
-                            )}
+                          <div className="flex items-center gap-2">
+                            <span className={T_CARD_TITLE}>Frozen</span>
+                            <span className="text-[12px] font-medium text-[#8D928B]">
+                              {frozenItems.length}
+                            </span>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                          <ChevronDown
+                            className={`w-4 h-4 text-[#8D928B] transition-transform duration-200 ${
+                              !collapsedFridgeZones.frozen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                          {!collapsedFridgeZones.frozen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.24, ease: IOS_EASE }}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-2.5">
+                                {frozenItems.map((item) =>
+                                  renderEnhancedFridgeRow(item)
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </>
+                  )}
                 </motion.div>
               )}
 

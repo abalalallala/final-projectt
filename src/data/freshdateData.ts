@@ -93,79 +93,8 @@ export function formatDateFromToday(offsetDays: number): string {
   return `${yy}-${mm}-${dd}`;
 }
 
-// Realistic 7 total servings in My Fridge for 1 diner (anchored to 2026-12-11)
-export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
-  {
-    id: "milk",
-    name: "Milk",
-    category: "Drinks & Condiments",
-    emoji: "🥛",
-    zone: "refrigerated",
-    servings: 2,
-    daysLeft: 1,
-    shelfLifeDays: 7,
-    frozenShelfLifeDays: 30,
-    dateAdded: formatDateFromToday(-6),
-    expirationDate: formatDateFromToday(1), // 26-12-12
-    storageTip: "Keep on the middle shelf at 3°C away from the fridge door.",
-  },
-  {
-    id: "steamed-bun",
-    name: "Steamed Bun",
-    category: "Staples",
-    emoji: "🥟",
-    zone: "refrigerated",
-    servings: 1,
-    daysLeft: 2,
-    shelfLifeDays: 4,
-    frozenShelfLifeDays: 60,
-    dateAdded: formatDateFromToday(-2),
-    expirationDate: formatDateFromToday(2), // 26-12-13
-    storageTip: "Seal in an airtight bag; transfer to freezer if keeping past 48h.",
-  },
-  {
-    id: "potatoes",
-    name: "Potatoes",
-    category: "Staples",
-    emoji: "🥔",
-    zone: "refrigerated",
-    servings: 2,
-    daysLeft: 4,
-    shelfLifeDays: 10,
-    frozenShelfLifeDays: 90,
-    dateAdded: formatDateFromToday(-6),
-    expirationDate: formatDateFromToday(4), // 26-12-15
-    storageTip: "Store in a breathable paper bag in the low-humidity drawer.",
-  },
-  {
-    id: "steak",
-    name: "Steak",
-    category: "Protein",
-    emoji: "🥩",
-    zone: "frozen",
-    servings: 1,
-    daysLeft: 150,
-    shelfLifeDays: 3,
-    frozenShelfLifeDays: 180,
-    dateAdded: formatDateFromToday(-30),
-    expirationDate: formatDateFromToday(150), // 27-05-10
-    storageTip: "Thaw in the refrigerator 12 hours before cooking.",
-  },
-  {
-    id: "ice-cream",
-    name: "Ice Cream",
-    category: "Drinks & Condiments",
-    emoji: "🍨",
-    zone: "frozen",
-    servings: 1,
-    daysLeft: 180,
-    shelfLifeDays: 1,
-    frozenShelfLifeDays: 180,
-    dateAdded: formatDateFromToday(0),
-    expirationDate: formatDateFromToday(180), // 27-06-09
-    storageTip: "Store at the back of the freezer where temperature stays steady.",
-  },
-];
+// Empty fridge by default — users add groceries directly or via What to Buy
+export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [];
 
 // Matches Screen #3 (Recent Entries — anchored to 2026-12-11)
 export const RECENT_ENTRIES: CatalogItem[] = [
