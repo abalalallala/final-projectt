@@ -84,7 +84,7 @@ export default function FreshDateApp() {
   // 1. AUTH & ONBOARDING FLOW
   // =========================================================================
   const [appStage, setAppStage] = useState<AppStage>("login");
-  const [userEmail, setUserEmail] = useState("freshie@freshdate.app");
+  const [userEmail, setUserEmail] = useState("bria@freshdate.app");
   const [showEmailLoginSheet, setShowEmailLoginSheet] = useState(false);
 
   const [weightKg, setWeightKg] = useState(65);
@@ -2642,17 +2642,6 @@ export default function FreshDateApp() {
                         </div>
                       );
                     })}
-
-                    <div className="mt-auto pt-3">
-                      <button
-                        type="button"
-                        onClick={() => setImportScreen("hub")}
-                        className={`w-full ${BTN_PRIMARY}`}
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>Import Purchased Groceries</span>
-                      </button>
-                    </div>
                   </div>
                 </motion.div>
               )}
@@ -2691,7 +2680,7 @@ export default function FreshDateApp() {
                             </div>
                             <div className="space-y-0.5">
                               <h2 className="text-[16px] font-semibold text-[#141715]">
-                                Freshie
+                                Bria
                               </h2>
                               <p className="text-[12px] text-[#7E837D]">
                                 {weightKg} kg · {dinersCount} Diner(s) · {effectiveFlavorPref}
