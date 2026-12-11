@@ -55,11 +55,11 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Clean upright geometric display titles)
+// 2. Editorial Typography Hierarchy (User's VanillaX SemiBold upright display titles)
 const T_PAGE_TITLE =
-  "font-display-title text-[28px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
+  "font-display-title text-[28px] font-semibold not-italic text-[#141715] tracking-[-0.02em] leading-tight";
 const T_TAB_TITLE =
-  "font-display-title text-[30px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
+  "font-display-title text-[30px] font-semibold not-italic text-[#141715] tracking-[-0.02em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -121,7 +121,7 @@ export default function FreshDateApp() {
   // =========================================================================
   // 2. MAIN TABS & SUB-SCREENS
   // =========================================================================
-  const [activeTab, setActiveTab] = useState<ActiveTab>("fridge");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("week");
 
   const [fridgeItems, setFridgeItems] =
     useState<FridgeItem[]>(INITIAL_FRIDGE_ITEMS);
@@ -1397,8 +1397,13 @@ export default function FreshDateApp() {
             transition={{ duration: 0.25, ease: IOS_EASE }}
             className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] md:pt-5 pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
-            {/* Top-Left FreshDate Unified Brand Lockup (Sprout-in-Fridge Emblem + Wordmark) */}
-            <div className="relative z-10 flex items-center gap-2.5">
+            {/* Top-Left FreshDate Unified Brand Lockup (Fridge + Calendar Emblem + VanillaX Wordmark) */}
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 flex items-center gap-2.5"
+            >
               <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#89C752] to-[#4A8B31] flex items-center justify-center shadow-[0_2px_8px_rgba(74,139,49,0.22)] shrink-0">
                 <svg
                   viewBox="0 0 28 28"
@@ -1406,101 +1411,117 @@ export default function FreshDateApp() {
                   aria-hidden="true"
                   className="w-[18px] h-[18px]"
                 >
+                  {/* Calendar binding rings */}
                   <rect
-                    x="6"
-                    y="3"
-                    width="16"
-                    height="22"
+                    x="9.5"
+                    y="2.2"
+                    width="2.2"
+                    height="4.4"
+                    rx="1.1"
+                    fill="#EBF7DC"
+                  />
+                  <rect
+                    x="16.3"
+                    y="2.2"
+                    width="2.2"
+                    height="4.4"
+                    rx="1.1"
+                    fill="#EBF7DC"
+                  />
+                  {/* Sculptural Fridge + Calendar Body */}
+                  <rect
+                    x="5.5"
+                    y="4.8"
+                    width="17"
+                    height="20.4"
                     rx="4.5"
                     fill="#FFFFFF"
                   />
                   <line
-                    x1="6"
-                    y1="10"
-                    x2="22"
-                    y2="10"
+                    x1="5.5"
+                    y1="11.2"
+                    x2="22.5"
+                    y2="11.2"
                     stroke="#5DA33B"
                     strokeWidth="1.4"
                   />
-                  <rect
-                    x="8.6"
-                    y="5.6"
-                    width="1.4"
-                    height="2.6"
-                    rx="0.7"
-                    fill="#A6CE84"
-                  />
-                  {/* Sprout fused organically inside the lower fresh chamber */}
-                  <path
-                    d="M14 21.5 V17.4"
-                    stroke="#4E8D34"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M14 17.5 C14 14.5, 16.2 12.6, 19.2 12.8 C18.8 15.6, 16.8 17.4, 14 17.5 Z"
-                    fill="#5DA33B"
-                  />
-                  <path
-                    d="M14 18.4 C13.5 16, 11.7 14.5, 9.2 14.9 C9.8 17.3, 11.7 18.4, 14 18.4 Z"
-                    fill="#95C967"
-                  />
+                  {/* Minimal 3x2 calendar grid dots inside lower chamber */}
+                  <circle cx="10.2" cy="15.4" r="1.4" fill="#5DA33B" />
+                  <circle cx="14" cy="15.4" r="1.4" fill="#5DA33B" />
+                  <circle cx="17.8" cy="15.4" r="1.4" fill="#95C967" />
+                  <circle cx="10.2" cy="19.8" r="1.4" fill="#95C967" />
+                  <circle cx="14" cy="19.8" r="1.4" fill="#DCE5D4" />
+                  <circle cx="17.8" cy="19.8" r="1.4" fill="#DCE5D4" />
                 </svg>
               </div>
-              <span className="font-display-title text-[20px] font-bold text-[#141715] tracking-[-0.025em] leading-none">
+              <span className="font-display-title text-[20px] font-semibold not-italic text-[#141715] tracking-[-0.02em] leading-none">
                 FreshDate
               </span>
-            </div>
+            </motion.div>
 
-            {/* Airy Middle Graphic Showcase: Sculptural Sprout-in-Fridge Logo + Floating Food Emojis */}
+            {/* Airy Middle Graphic Showcase: Sculptural Fridge + Calendar Fusion + Floating Food Emojis */}
             <div
               aria-hidden="true"
               className="relative flex-1 min-h-[270px] my-3 flex items-center justify-center pointer-events-none select-none"
             >
               {/* Soft Ambient Botanical Halo */}
-              <div className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/90 blur-2xl" />
-
-              {/* Centerpiece: Sculptural Minimalist Fridge with Integrated Sprout Mark (No harsh black bars) */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.94, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/90 blur-2xl"
+              />
+
+              {/* Centerpiece: Sculptural Minimalist Fridge + Calendar Fusion */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, y: 18 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -5, 0] }}
+                transition={{
+                  opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                  y: {
+                    duration: 4.8,
+                    delay: 0.55,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
+                }}
                 className="relative z-10 flex flex-col items-center"
               >
-                <div className="w-[152px] h-[194px] rounded-[38px] bg-gradient-to-b from-white to-[#F7FAF3] border border-[#E3EAD9] shadow-[0_24px_56px_-16px_rgba(45,78,28,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col overflow-hidden relative">
-                  {/* Upper Freezer Door — soft tonal recessed handle */}
-                  <div className="h-[64px] border-b border-[#E6ECE0] px-5 flex items-center justify-between bg-white/80">
-                    <span className="w-[4px] h-[18px] rounded-full bg-[#D2DBC9]" />
-                    <span className="w-2 h-2 rounded-full bg-[#8AC458]" />
+                {/* Twin Minimal Calendar Binding Rings */}
+                <div className="flex items-center justify-between w-[78px] -mb-[10px] relative z-20">
+                  <span className="w-[10px] h-[20px] rounded-full bg-[#6B9E43] ring-[3px] ring-white shadow-[0_2px_6px_rgba(75,130,45,0.25)]" />
+                  <span className="w-[10px] h-[20px] rounded-full bg-[#6B9E43] ring-[3px] ring-white shadow-[0_2px_6px_rgba(75,130,45,0.25)]" />
+                </div>
+
+                {/* Rounded Sculptural Double-Door Fridge-Calendar Body */}
+                <div className="w-[158px] h-[196px] rounded-[36px] bg-gradient-to-b from-white to-[#F7FAF3] border border-[#E2EAD8] shadow-[0_24px_56px_-16px_rgba(45,78,28,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col overflow-hidden relative">
+                  {/* Upper Freezer Door = Calendar Month Header */}
+                  <div className="h-[64px] border-b border-[#E6ECE0] px-5 pt-2 flex items-center justify-between bg-[#F4F8EE]/80">
+                    <span className="w-[4px] h-[16px] rounded-full bg-[#CBD6C1]" />
+                    <span className="font-display-title text-[12px] font-semibold tracking-[0.14em] uppercase text-[#568236]">
+                      DEC
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-[#7FB053]" />
                   </div>
 
-                  {/* Lower Fresh Chamber — Sprout Mark Integrated Organically Inside */}
-                  <div className="flex-1 px-5 pt-4 pb-5 flex items-center justify-center relative">
-                    {/* Subtle soft recessed left handle */}
-                    <span className="absolute left-5 top-5 w-[4px] h-[34px] rounded-full bg-[#D2DBC9]" />
+                  {/* Lower Fresh Chamber = Calendar Date & Meal Freshness Dots */}
+                  <div className="flex-1 px-5 py-4 flex flex-col items-center justify-center relative">
+                    {/* Soft recessed left fridge door handle */}
+                    <span className="absolute left-4 top-5 w-[4px] h-[30px] rounded-full bg-[#D3DCCB]" />
 
-                    {/* Fused Botanical Sprout Emblem Blooming Inside Fridge */}
-                    <div className="w-[82px] h-[82px] rounded-full bg-[#EFF6E7]/85 flex items-center justify-center">
-                      <svg
-                        viewBox="0 0 64 64"
-                        fill="none"
-                        className="w-[54px] h-[54px]"
-                      >
-                        <path
-                          d="M32 50 V34"
-                          stroke="#4D8C33"
-                          strokeWidth="3.2"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M32 34 C32 22, 40 13, 53 14 C51 26, 43 34, 32 34 Z"
-                          fill="#63A63F"
-                        />
-                        <path
-                          d="M32 38 C30 28, 23 21, 12 23 C14 33, 22 38, 32 38 Z"
-                          fill="#9AD06A"
-                        />
-                      </svg>
+                    <div className="flex flex-col items-center">
+                      <span className="font-display-title text-[42px] font-semibold text-[#181B19] tracking-[-0.03em] leading-none">
+                        01
+                      </span>
+                      {/* Minimal 5-Dot Weekly Schedule Strip */}
+                      <div className="mt-3 flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#6B9E43]" />
+                        <span className="w-2 h-2 rounded-full bg-[#6B9E43]" />
+                        <span className="w-2 h-2 rounded-full bg-[#8CC45A]" />
+                        <span className="w-2 h-2 rounded-full bg-[#DDE3D7]" />
+                        <span className="w-2 h-2 rounded-full bg-[#DDE3D7]" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1563,15 +1584,48 @@ export default function FreshDateApp() {
             {/* Lower-Center Editorial Headline + Distinctive FreshDate Auth Stack */}
             <div className="relative z-10 flex flex-col">
               <div className="text-center mb-6">
-                <h1 className="font-display-title text-[32px] font-bold not-italic text-[#141715] tracking-[-0.028em] leading-[1.14]">
-                  Freshness,
-                  <br />
-                  made{" "}
-                  <span className="text-[#5E8D3B]">effortless.</span>
+                <h1 className="font-display-title text-[32px] font-semibold not-italic text-[#141715] tracking-[-0.025em] leading-[1.14]">
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      initial={{ y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.6,
+                        delay: 0.16,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      Freshness,
+                    </motion.span>
+                  </span>
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      initial={{ y: "105%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: 0.6,
+                        delay: 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      made <span className="text-[#5E8D3B]">effortless.</span>
+                    </motion.span>
+                  </span>
                 </h1>
               </div>
 
-              <div className="space-y-2.5">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.52,
+                  delay: 0.36,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="space-y-2.5"
+              >
                 <button
                   type="button"
                   onClick={() => setAppStage("intro")}
@@ -1627,13 +1681,18 @@ export default function FreshDateApp() {
                     Email
                   </button>
                 </div>
-              </div>
+              </motion.div>
 
-              <p className="pt-4 text-center text-[11px] text-[#9BA099]">
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.45, delay: 0.5 }}
+                className="pt-4 text-center text-[11px] text-[#9BA099]"
+              >
                 By continuing, you agree to FreshDate&apos;s{" "}
                 <span className="text-[#5C615B] font-medium">Terms</span> &amp;{" "}
                 <span className="text-[#5C615B] font-medium">Privacy</span>
-              </p>
+              </motion.p>
             </div>
 
             {/* Clean Slide-Up Sheet for Email Login */}
@@ -1724,7 +1783,7 @@ export default function FreshDateApp() {
             {/* Centered Iconic Brand Lockup + Choreographed 3-Feature Overview */}
             <div className="relative z-10 my-auto pb-4 flex flex-col items-center">
               <div className="text-center">
-                <h1 className="font-display-title text-[44px] font-bold not-italic text-[#1D201E] tracking-[-0.03em] leading-[1.08]">
+                <h1 className="font-display-title text-[44px] font-semibold not-italic text-[#1D201E] tracking-[-0.025em] leading-[1.08]">
                   {/* Line 1: Masked Editorial Slide-Up + Live SVG Path Draw */}
                   <span className="block overflow-hidden pt-2 -mt-2">
                     <motion.span
@@ -1893,17 +1952,22 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            SCREEN 2: BASIC SETTINGS (Minimalist Editorial Hierarchy)
+            SCREEN 2: BASIC SETTINGS (Choreographed Editorial Entrance)
            =================================================================== */}
         {appStage === "onboarding" && (
           <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.25, ease: IOS_EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="flex-1 px-5 pt-[max(20px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
+              <motion.div
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-between"
+              >
                 <button
                   onClick={() => setAppStage("intro")}
                   className={BTN_ICON_CIRCLE}
@@ -1911,16 +1975,46 @@ export default function FreshDateApp() {
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <div className="w-9" />
-              </div>
+              </motion.div>
 
-              <div>
-                <h1 className={T_PAGE_TITLE}>Basic Settings</h1>
+              <div className="overflow-hidden">
+                <motion.h1
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.05,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={T_PAGE_TITLE}
+                >
+                  Basic Settings
+                </motion.h1>
               </div>
 
               <div className="space-y-5">
-                {renderVernierWeightCard(false)}
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {renderVernierWeightCard(false)}
+                </motion.div>
 
-                <div className="space-y-2">
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: 0.22,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="space-y-2"
+                >
                   <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                     Household
                   </div>
@@ -1934,25 +2028,44 @@ export default function FreshDateApp() {
                       () => setDinersCount(dinersCount + 1)
                     )}
                   </div>
-                </div>
+                </motion.div>
 
-                {renderDietaryDropdownsWithOther()}
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {renderDietaryDropdownsWithOther()}
+                </motion.div>
               </div>
             </div>
 
-            <div className="pt-6">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.48,
+                delay: 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="pt-6"
+            >
               <button
                 onClick={() => {
                   setOpenDropdownKey(null);
                   setAppStage("main");
-                  setActiveTab("fridge");
+                  setActiveTab("week");
                   notify("Welcome to FRESHDATE!");
                 }}
                 className={`w-full ${BTN_PRIMARY}`}
               >
                 Done
               </button>
-            </div>
+            </motion.div>
           </motion.div>
         )}
 

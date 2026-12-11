@@ -34,7 +34,7 @@ export default function AppleIcon() {
           }}
         />
 
-        {/* Unified FreshDate Logo: Sprout integrated cleanly inside the minimalist fridge */}
+        {/* FreshDate Unified Emblem: Fridge + Calendar Fusion */}
         <svg
           width="148"
           height="148"
@@ -42,52 +42,48 @@ export default function AppleIcon() {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Rounded white fridge body */}
+          {/* Twin calendar binding rings */}
+          <rect x="184" y="54" width="28" height="62" rx="14" fill="#EBF8DC" />
+          <rect x="300" y="54" width="28" height="62" rx="14" fill="#EBF8DC" />
+
+          {/* Rounded white fridge-calendar body */}
           <rect
-            x="132"
-            y="84"
-            width="248"
+            x="124"
+            y="92"
+            width="264"
             height="344"
             rx="64"
             fill="#FFFFFF"
           />
 
-          {/* Clean freezer/fridge seam */}
+          {/* Freezer / calendar month header seam */}
           <line
-            x1="132"
-            y1="196"
-            x2="380"
-            y2="196"
+            x1="124"
+            y1="202"
+            x2="388"
+            y2="202"
             stroke="#59A039"
             strokeWidth="14"
           />
 
-          {/* Soft subtle freezer handle + fresh LED dot */}
+          {/* Subtle recessed handle + fresh dot */}
           <rect
-            x="174"
-            y="126"
+            x="166"
+            y="134"
             width="14"
-            height="38"
+            height="36"
             rx="7"
             fill="#B7DC94"
           />
-          <circle cx="332" cy="145" r="10" fill="#8CC959" />
+          <circle cx="340" cy="152" r="11" fill="#8CC959" />
 
-          {/* Botanical Sprout blooming organically INSIDE the lower fresh chamber */}
-          <path
-            d="M256 382 V300"
-            stroke="#4C8B31"
-            strokeWidth="16"
-            strokeLinecap="round"
-          />
-          <path
-            d="M256 302 C256 248, 294 214, 344 218 C336 270, 302 302, 256 302 Z"
-            fill="#5EA33B"
-          />
-          <path
-            d="M256 322 C248 278, 218 248, 174 256 C184 298, 216 322, 256 322 Z"
-            fill="#97CE68"
-          />
+          {/* Minimal 3x2 calendar grid inside lower fridge chamber */}
+          <circle cx="192" cy="276" r="21" fill="#5CA43A" />
+          <circle cx="256" cy="276" r="21" fill="#5CA43A" />
+          <circle cx="320" cy="276" r="21" fill="#95CD65" />
+          <circle cx="192" cy="348" r="21" fill="#95CD65" />
+          <circle cx="256" cy="348" r="21" fill="#DCE6D3" />
+          <circle cx="320" cy="348" r="21" fill="#DCE6D3" />
         </svg>
       </div>
     ),

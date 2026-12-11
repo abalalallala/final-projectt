@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const displayUpright = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  style: ["normal"],
+const displayUpright = localFont({
+  src: "./fonts/VanillaXTRIAL-SemiBold.otf",
+  weight: "600",
+  style: "normal",
   variable: "--font-display",
   display: "swap",
 });
