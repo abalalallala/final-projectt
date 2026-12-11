@@ -997,72 +997,14 @@ export default function FreshDateApp() {
 
           {!readOnly && (
             <div className="pt-2.5">
-              {(() => {
-                const pct = ((weightKg - 50) / 40) * 100;
-                return (
-                  <div className="relative h-8 flex items-center">
-                    {/* Clean Slider Track */}
-                    <div className="w-full h-1 rounded-full bg-[#E5E7E2] overflow-hidden">
-                      <div
-                        style={{ width: `${pct}%` }}
-                        className="h-full bg-[#C7D7B7] rounded-full"
-                      />
-                    </div>
-
-                    {/* Minimalist Tiny Fridge Thumb */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        left: `calc(${pct}% - ${(pct / 100) * 24}px)`,
-                      }}
-                      className="pointer-events-none absolute top-1/2 -translate-y-1/2 w-[24px] h-[28px] rounded-[7px] bg-[#181B19] border-[2.5px] border-white shadow-[0_2px_8px_rgba(0,0,0,0.2)] flex items-center justify-center"
-                    >
-                      <svg
-                        viewBox="0 0 18 22"
-                        fill="none"
-                        className="w-[15px] h-[19px]"
-                      >
-                        <line
-                          x1="2"
-                          y1="8.5"
-                          x2="16"
-                          y2="8.5"
-                          stroke="#FFFFFF"
-                          strokeWidth="1.4"
-                          strokeLinecap="round"
-                        />
-                        <rect
-                          x="4.2"
-                          y="3.4"
-                          width="1.6"
-                          height="3.2"
-                          rx="0.8"
-                          fill="#FFFFFF"
-                        />
-                        <rect
-                          x="4.2"
-                          y="11"
-                          width="1.6"
-                          height="5.4"
-                          rx="0.8"
-                          fill="#FFFFFF"
-                        />
-                      </svg>
-                    </div>
-
-                    {/* Full-Hit-Area Native Range Input */}
-                    <input
-                      type="range"
-                      min={50}
-                      max={90}
-                      value={weightKg}
-                      onChange={(e) => setWeightKg(Number(e.target.value))}
-                      aria-label="Current Weight"
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                    />
-                  </div>
-                );
-              })()}
+              <input
+                type="range"
+                min={50}
+                max={90}
+                value={weightKg}
+                onChange={(e) => setWeightKg(Number(e.target.value))}
+                className="w-full vernier-slider"
+              />
             </div>
           )}
         </div>

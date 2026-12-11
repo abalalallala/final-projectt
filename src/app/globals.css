@@ -110,7 +110,7 @@ input[type="range"].vernier-slider::-webkit-slider-thumb {
   appearance: none;
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: 5px;
   background: #141715;
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
