@@ -1471,22 +1471,22 @@ export default function FreshDateApp() {
               </span>
             </motion.div>
 
-            {/* Quiet, Soft, Airy Floating Food Constellation (Calm Depth Behind Hero Headline) */}
+            {/* Oversized Low-Opacity Ambient Food Graphics (Atmospheric Depth Behind Hero Headline) */}
             <div className="relative flex-1 min-h-[250px] my-2 flex items-center justify-center select-none">
               {/* Soft Breathing Botanical Halo */}
               <motion.div
                 aria-hidden="true"
                 initial={{ opacity: 0, scale: 0.75 }}
-                animate={{ opacity: [0.6, 0.85, 0.6], scale: [0.96, 1.04, 0.96] }}
+                animate={{ opacity: [0.5, 0.75, 0.5], scale: [0.96, 1.04, 0.96] }}
                 transition={{
                   duration: 6,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="pointer-events-none absolute w-[210px] h-[210px] rounded-full bg-[#F1F6EB]/85 blur-2xl"
+                className="pointer-events-none absolute w-[260px] h-[260px] rounded-full bg-[#EFF5E7]/75 blur-3xl"
               />
 
-              {/* Subtle Centerpiece Orb — Tap to cycle, drag & snap back */}
+              {/* Oversized Soft Centerpiece — Tap to cycle, drag & snap back */}
               <motion.button
                 type="button"
                 aria-label="Swap featured food"
@@ -1496,231 +1496,231 @@ export default function FreshDateApp() {
                 drag
                 dragSnapToOrigin
                 dragElastic={0.35}
-                initial={{ opacity: 0, scale: 0.65, rotate: -10 }}
+                initial={{ opacity: 0, scale: 0.75, rotate: -10 }}
                 animate={{
-                  opacity: 0.95,
+                  opacity: 0.32,
                   scale: 1,
-                  y: [0, -6, 0],
-                  rotate: [-3, 2, -3],
+                  y: [0, -8, 0],
+                  rotate: [-6, 2, -6],
                 }}
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
+                whileHover={{ scale: 1.06, opacity: 0.55 }}
+                whileTap={{ scale: 0.94, opacity: 0.65 }}
                 transition={{
-                  opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                  scale: { type: "spring", stiffness: 260, damping: 20 },
+                  opacity: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+                  scale: { type: "spring", stiffness: 220, damping: 22 },
                   y: {
-                    duration: 4.8,
-                    delay: 0.4,
+                    duration: 5.4,
+                    delay: 0.3,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   rotate: {
-                    duration: 6.5,
-                    delay: 0.4,
+                    duration: 7.2,
+                    delay: 0.3,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                 }}
-                className="relative z-20 w-[76px] h-[76px] rounded-full bg-[#F8FAF6] shadow-[0_14px_34px_-10px_rgba(32,56,22,0.1)] border border-black/[0.03] flex items-center justify-center cursor-grab active:cursor-grabbing"
+                className="relative z-10 w-[142px] h-[142px] rounded-full bg-[#F5F8F1]/65 flex items-center justify-center cursor-grab active:cursor-grabbing"
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={heroEmojiIdx}
-                    initial={{ scale: 0.45, rotate: -18, opacity: 0 }}
+                    initial={{ scale: 0.55, rotate: -16, opacity: 0 }}
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                    exit={{ scale: 0.45, rotate: 18, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 340, damping: 22 }}
-                    className="text-[36px] leading-none block saturate-[0.88]"
+                    exit={{ scale: 0.55, rotate: 16, opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                    className="text-[88px] leading-none block saturate-[0.75]"
                   >
                     {HERO_EMOJIS[heroEmojiIdx]}
                   </motion.span>
                 </AnimatePresence>
               </motion.button>
 
-              {/* Soft Medium Orb 1 (Upper-Right): Strawberry */}
+              {/* Oversized Ghost Orb 1 (Upper-Right): Strawberry */}
               <motion.div
                 drag
                 dragSnapToOrigin
                 dragElastic={0.45}
-                initial={{ opacity: 0, scale: 0.35, x: -56, y: 52, rotate: -18 }}
+                initial={{ opacity: 0, scale: 0.5, x: -48, y: 40 }}
                 animate={{
-                  opacity: 0.82,
+                  opacity: 0.24,
                   scale: 1,
-                  x: [0, 4, 0, -3, 0],
-                  y: [0, -5, 0, 4, 0],
-                  rotate: [8, 13, 8],
+                  x: [0, 5, 0, -4, 0],
+                  y: [0, -6, 0, 5, 0],
+                  rotate: [10, 16, 10],
                 }}
-                whileHover={{ scale: 1.12, opacity: 1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08, opacity: 0.5 }}
+                whileTap={{ scale: 0.94, opacity: 0.6 }}
                 transition={{
-                  opacity: { duration: 0.45, delay: 0.14 },
+                  opacity: { duration: 0.65, delay: 0.12 },
                   scale: {
                     type: "spring",
-                    stiffness: 230,
-                    damping: 20,
-                    delay: 0.14,
+                    stiffness: 200,
+                    damping: 22,
+                    delay: 0.12,
                   },
                   x: {
-                    duration: 5.6,
-                    delay: 0.65,
+                    duration: 6.2,
+                    delay: 0.6,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   y: {
-                    duration: 4.5,
-                    delay: 0.65,
+                    duration: 5.2,
+                    delay: 0.6,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   rotate: {
-                    duration: 6,
-                    delay: 0.65,
+                    duration: 6.8,
+                    delay: 0.6,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                 }}
-                className="absolute top-[12%] right-[14%] z-10 w-[54px] h-[54px] rounded-full bg-[#F7F8F5]/90 shadow-[0_8px_22px_rgba(20,23,21,0.05)] border border-black/[0.025] flex items-center justify-center text-[25px] saturate-[0.82] cursor-grab active:cursor-grabbing"
+                className="absolute -top-[4%] -right-[6%] z-10 w-[116px] h-[116px] rounded-full bg-[#F6F7F4]/60 flex items-center justify-center text-[68px] saturate-[0.7] blur-[0.3px] cursor-grab active:cursor-grabbing"
               >
                 🍓
               </motion.div>
 
-              {/* Soft Medium Orb 2 (Mid-Left): Milk */}
+              {/* Oversized Ghost Orb 2 (Mid-Left): Milk */}
               <motion.div
                 drag
                 dragSnapToOrigin
                 dragElastic={0.45}
-                initial={{ opacity: 0, scale: 0.35, x: 64, y: 12, rotate: 18 }}
+                initial={{ opacity: 0, scale: 0.5, x: 52, y: 12 }}
                 animate={{
-                  opacity: 0.82,
+                  opacity: 0.24,
                   scale: 1,
-                  x: [0, -4, 0, 3, 0],
-                  y: [0, -5, 0, 4, 0],
-                  rotate: [-8, -3, -8],
+                  x: [0, -5, 0, 4, 0],
+                  y: [0, -7, 0, 5, 0],
+                  rotate: [-12, -5, -12],
                 }}
-                whileHover={{ scale: 1.12, opacity: 1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08, opacity: 0.5 }}
+                whileTap={{ scale: 0.94, opacity: 0.6 }}
                 transition={{
-                  opacity: { duration: 0.45, delay: 0.2 },
+                  opacity: { duration: 0.65, delay: 0.18 },
                   scale: {
                     type: "spring",
-                    stiffness: 230,
-                    damping: 20,
-                    delay: 0.2,
+                    stiffness: 200,
+                    damping: 22,
+                    delay: 0.18,
                   },
                   x: {
-                    duration: 6,
-                    delay: 0.72,
+                    duration: 6.6,
+                    delay: 0.68,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
+                  y: {
+                    duration: 5.4,
+                    delay: 0.68,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
+                  rotate: {
+                    duration: 7.0,
+                    delay: 0.68,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  },
+                }}
+                className="absolute top-[22%] -left-[8%] z-10 w-[110px] h-[110px] rounded-full bg-[#F6F7F4]/60 flex items-center justify-center text-[64px] saturate-[0.7] blur-[0.3px] cursor-grab active:cursor-grabbing"
+              >
+                🥛
+              </motion.div>
+
+              {/* Oversized Ghost Orb 3 (Lower-Right): Avocado */}
+              <motion.div
+                drag
+                dragSnapToOrigin
+                dragElastic={0.5}
+                initial={{ opacity: 0, scale: 0.5, x: -44, y: -36 }}
+                animate={{
+                  opacity: 0.22,
+                  scale: 1,
+                  x: [0, 4, 0, -5, 0],
+                  y: [0, 5, 0, -5, 0],
+                  rotate: [-8, -15, -8],
+                }}
+                whileHover={{ scale: 1.08, opacity: 0.5 }}
+                whileTap={{ scale: 0.94, opacity: 0.6 }}
+                transition={{
+                  opacity: { duration: 0.65, delay: 0.25 },
+                  scale: {
+                    type: "spring",
+                    stiffness: 200,
+                    damping: 22,
+                    delay: 0.25,
+                  },
+                  x: {
+                    duration: 5.8,
+                    delay: 0.75,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   y: {
                     duration: 4.9,
-                    delay: 0.72,
+                    delay: 0.75,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   rotate: {
-                    duration: 6.2,
-                    delay: 0.72,
+                    duration: 6.4,
+                    delay: 0.75,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                 }}
-                className="absolute top-[30%] left-[10%] z-10 w-[52px] h-[52px] rounded-full bg-[#F7F8F5]/90 shadow-[0_8px_22px_rgba(20,23,21,0.05)] border border-black/[0.025] flex items-center justify-center text-[24px] saturate-[0.82] cursor-grab active:cursor-grabbing"
-              >
-                🥛
-              </motion.div>
-
-              {/* Dreamy Tiny Satellite 1 (Lower-Right): Avocado */}
-              <motion.div
-                drag
-                dragSnapToOrigin
-                dragElastic={0.5}
-                initial={{ opacity: 0, scale: 0.3, x: -54, y: -44 }}
-                animate={{
-                  opacity: 0.72,
-                  scale: 1,
-                  x: [0, 3, 0, -4, 0],
-                  y: [0, 4, 0, -4, 0],
-                  rotate: [-6, -12, -6],
-                }}
-                whileHover={{ scale: 1.15, opacity: 1 }}
-                whileTap={{ scale: 0.9 }}
-                transition={{
-                  opacity: { duration: 0.45, delay: 0.28 },
-                  scale: {
-                    type: "spring",
-                    stiffness: 240,
-                    damping: 20,
-                    delay: 0.28,
-                  },
-                  x: {
-                    duration: 5.2,
-                    delay: 0.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  },
-                  y: {
-                    duration: 4.3,
-                    delay: 0.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  },
-                  rotate: {
-                    duration: 5.6,
-                    delay: 0.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  },
-                }}
-                className="absolute bottom-[18%] right-[16%] z-10 w-[40px] h-[40px] rounded-full bg-[#F7F8F5]/85 shadow-[0_6px_16px_rgba(20,23,21,0.04)] border border-black/[0.02] flex items-center justify-center text-[19px] saturate-[0.78] cursor-grab active:cursor-grabbing"
+                className="absolute bottom-[4%] -right-[2%] z-10 w-[96px] h-[96px] rounded-full bg-[#F6F7F4]/55 flex items-center justify-center text-[56px] saturate-[0.7] blur-[0.4px] cursor-grab active:cursor-grabbing"
               >
                 🥑
               </motion.div>
 
-              {/* Dreamy Tiny Satellite 2 (Top-Left): Blueberries */}
+              {/* Oversized Ghost Orb 4 (Top-Left): Blueberries */}
               <motion.div
                 drag
                 dragSnapToOrigin
                 dragElastic={0.5}
-                initial={{ opacity: 0, scale: 0.3, x: 46, y: 54 }}
+                initial={{ opacity: 0, scale: 0.5, x: 40, y: 44 }}
                 animate={{
-                  opacity: 0.68,
+                  opacity: 0.2,
                   scale: 1,
-                  x: [0, -3, 0, 3, 0],
-                  y: [0, -4, 0, 3, 0],
+                  x: [0, -4, 0, 4, 0],
+                  y: [0, -5, 0, 4, 0],
                   rotate: [8, 16, 8],
                 }}
-                whileHover={{ scale: 1.15, opacity: 1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08, opacity: 0.48 }}
+                whileTap={{ scale: 0.94, opacity: 0.58 }}
                 transition={{
-                  opacity: { duration: 0.45, delay: 0.34 },
+                  opacity: { duration: 0.65, delay: 0.32 },
                   scale: {
                     type: "spring",
-                    stiffness: 240,
-                    damping: 20,
-                    delay: 0.34,
+                    stiffness: 200,
+                    damping: 22,
+                    delay: 0.32,
                   },
                   x: {
-                    duration: 4.8,
-                    delay: 0.85,
+                    duration: 5.4,
+                    delay: 0.82,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   y: {
-                    duration: 3.9,
-                    delay: 0.85,
+                    duration: 4.6,
+                    delay: 0.82,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                   rotate: {
-                    duration: 5.4,
-                    delay: 0.85,
+                    duration: 6.0,
+                    delay: 0.82,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                 }}
-                className="absolute top-[14%] left-[22%] z-10 w-[36px] h-[36px] rounded-full bg-[#F7F8F5]/80 shadow-[0_6px_16px_rgba(20,23,21,0.04)] border border-black/[0.02] flex items-center justify-center text-[17px] saturate-[0.75] cursor-grab active:cursor-grabbing"
+                className="absolute top-[2%] left-[14%] z-10 w-[82px] h-[82px] rounded-full bg-[#F6F7F4]/50 flex items-center justify-center text-[46px] saturate-[0.68] blur-[0.4px] cursor-grab active:cursor-grabbing"
               >
                 🫐
               </motion.div>
