@@ -1882,10 +1882,10 @@ export default function FreshDateApp() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="flex-1 px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-3 pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
+            className="flex-1 px-5 pt-[max(14px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
           >
-            <div className="space-y-4">
-              <div className="overflow-hidden">
+            <div className="pt-1 space-y-4">
+              <div className="min-h-[36px] flex items-center overflow-hidden">
                 <motion.h1
                   initial={{ y: "105%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
@@ -1894,7 +1894,7 @@ export default function FreshDateApp() {
                     delay: 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={T_PAGE_TITLE}
+                  className={T_TAB_TITLE}
                 >
                   Basic Settings
                 </motion.h1>
