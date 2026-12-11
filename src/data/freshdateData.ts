@@ -79,7 +79,7 @@ export interface SuggestedBaseItem {
   unit: string;
 }
 
-// Realistic 9 total servings in My Fridge for 1 diner (Matches Screens #11 & #12)
+// Realistic 7 total servings in My Fridge for 1 diner
 export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
   {
     id: "milk",
@@ -122,34 +122,6 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     dateAdded: "25-12-03",
     expirationDate: "25-12-09",
     storageTip: "Store in a breathable paper bag in the low-humidity drawer.",
-  },
-  {
-    id: "blueberries",
-    name: "Frozen Blueberries",
-    category: "Produce",
-    emoji: "🫐",
-    zone: "frozen",
-    servings: 1,
-    daysLeft: 20,
-    shelfLifeDays: 5,
-    frozenShelfLifeDays: 60,
-    dateAdded: "25-11-28",
-    expirationDate: "25-12-25",
-    storageTip: "Keep frozen at -18°C; rinse only right before eating.",
-  },
-  {
-    id: "dumplings",
-    name: "Frozen Dumplings",
-    category: "Staples",
-    emoji: "🥟",
-    zone: "frozen",
-    servings: 1,
-    daysLeft: 120,
-    shelfLifeDays: 3,
-    frozenShelfLifeDays: 150,
-    dateAdded: "25-10-15",
-    expirationDate: "26-04-04",
-    storageTip: "Press air out of the pouch after each use to prevent freezer burn.",
   },
   {
     id: "steak",
@@ -402,6 +374,114 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     dateAdded: "25-11-30",
     expirationDate: "25-12-14",
     storageGuide: "Keep whole until needed; wrap cut edges with cling film.",
+  },
+  {
+    id: "cat-blueberries",
+    name: "Blueberries",
+    category: "Produce",
+    emoji: "🫐",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 5,
+    defaultShelfLifeFrozen: 60,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-05",
+    storageGuide: "Store unwashed in a breathable container lined with paper towel.",
+  },
+  {
+    id: "cat-tomatoes",
+    name: "Tomatoes",
+    category: "Produce",
+    emoji: "🍅",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 7,
+    defaultShelfLifeFrozen: 60,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-07",
+    storageGuide: "Keep stem-side down in the crisper once fully ripe.",
+  },
+  {
+    id: "cat-rice",
+    name: "Cooked Rice",
+    category: "Staples",
+    emoji: "🍚",
+    recommendedZone: "frozen",
+    defaultShelfLifeRefrigerated: 2,
+    defaultShelfLifeFrozen: 30,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-30",
+    storageGuide: "Portion and freeze warm rice; reheat 2 min before serving.",
+  },
+  {
+    id: "cat-dumplings",
+    name: "Dumplings",
+    category: "Staples",
+    emoji: "🥟",
+    recommendedZone: "frozen",
+    defaultShelfLifeRefrigerated: 2,
+    defaultShelfLifeFrozen: 120,
+    dateAdded: "25-11-30",
+    expirationDate: "26-03-30",
+    storageGuide: "Keep sealed in the freezer at -18°C.",
+  },
+  {
+    id: "cat-salmon",
+    name: "Salmon",
+    category: "Protein",
+    emoji: "🐟",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 2,
+    defaultShelfLifeFrozen: 90,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-02",
+    storageGuide: "Store on the coldest shelf or freeze tightly wrapped.",
+  },
+  {
+    id: "cat-tofu",
+    name: "Tofu",
+    category: "Protein",
+    emoji: "🧈",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 5,
+    defaultShelfLifeFrozen: 90,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-05",
+    storageGuide: "Submerge opened tofu in fresh water and change daily.",
+  },
+  {
+    id: "cat-milk",
+    name: "Milk",
+    category: "Drinks & Condiments",
+    emoji: "🥛",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 7,
+    defaultShelfLifeFrozen: 30,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-07",
+    storageGuide: "Keep on the middle interior shelf at 3°C away from the door.",
+  },
+  {
+    id: "cat-yogurt",
+    name: "Greek Yogurt",
+    category: "Drinks & Condiments",
+    emoji: "🥣",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 14,
+    defaultShelfLifeFrozen: 60,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-14",
+    storageGuide: "Keep tightly sealed at 3–4°C and use a clean spoon.",
+  },
+  {
+    id: "cat-juice",
+    name: "Orange Juice",
+    category: "Drinks & Condiments",
+    emoji: "🧃",
+    recommendedZone: "refrigerated",
+    defaultShelfLifeRefrigerated: 7,
+    defaultShelfLifeFrozen: 60,
+    dateAdded: "25-11-30",
+    expirationDate: "25-12-07",
+    storageGuide: "Keep chilled and finish within 5–7 days after opening.",
   },
 ];
 
@@ -694,10 +774,10 @@ export const CATEGORY_WEEKLY_TARGETS: Record<
   "Staples" | "Produce" | "Protein" | "Drinks & Condiments",
   number
 > = {
-  Staples: 6, // With 4 in fridge initially -> recommends buying 2-3 servings
-  Produce: 4, // With 1 in fridge initially -> recommends buying 2-3 servings
-  Protein: 3, // With 1 in fridge initially -> recommends buying 1-2 servings
-  "Drinks & Condiments": 3, // With 3 in fridge initially -> 0 needed -> auto-collapses!
+  Staples: 6, // With 3 in fridge initially -> recommends buying ~2 srv
+  Produce: 4, // With 0 in fridge initially -> recommends buying ~4 srv
+  Protein: 3, // With 1 in fridge initially -> recommends buying ~2 srv
+  "Drinks & Condiments": 4, // With 3 in fridge initially -> recommends buying ~1 bottle
 };
 
 // Swipable options per category in Suggested List (default 1 serving per card so totals stay realistic)

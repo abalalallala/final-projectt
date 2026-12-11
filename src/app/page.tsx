@@ -36,6 +36,7 @@ import {
   CatalogItem,
   Recipe,
   StorageZone,
+  FoodCategory,
   DaySchedule,
 } from "@/data/freshdateData";
 
@@ -138,9 +139,9 @@ export default function FreshDateApp() {
   // Import Flow State
   const [importScreen, setImportScreen] = useState<ImportScreen>("closed");
   const [cameraMode, setCameraMode] = useState<"scan" | "photo">("scan");
-  const [manualCategory, setManualCategory] = useState<
-    "All" | "Staples" | "Produce" | "Protein"
-  >("All");
+  const [manualCategory, setManualCategory] = useState<"All" | FoodCategory>(
+    "All"
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [defaultZoneFilter, setDefaultZoneFilter] =
     useState<StorageZone>("refrigerated");
@@ -149,6 +150,7 @@ export default function FreshDateApp() {
     useState<CatalogItem | null>(null);
   const [draftServings, setDraftServings] = useState(1);
   const [draftZone, setDraftZone] = useState<StorageZone>("refrigerated");
+  const [draftCategory, setDraftCategory] = useState<FoodCategory>("Produce");
   const [draftShelfLife, setDraftShelfLife] = useState(5);
 
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
@@ -453,7 +455,7 @@ export default function FreshDateApp() {
     return {
       categoryTarget,
       netToBuy,
-      quotaText: `${netToBuy}–${netToBuy + 1} srv`,
+      quotaText: `${netToBuy} srv`,
       totalInFridge,
     };
   };
@@ -637,11 +639,56 @@ export default function FreshDateApp() {
     setSelectedCatalogItem(item);
     setDraftServings(1);
     setDraftZone(zone);
+    setDraftCategory(item.category);
     setDraftShelfLife(
       zone === "refrigerated"
         ? item.defaultShelfLifeRefrigerated
         : item.defaultShelfLifeFrozen
     );
+  };
+
+  const openCustomFoodInfoSheet = (rawName: string) => {
+    const trimmed = rawName.trim();
+    if (!trimmed) return;
+    const lower = trimmed.toLowerCase();
+    const inferredCategory: FoodCategory =
+      manualCategory !== "All"
+        ? manualCategory
+        : /milk|juice|yogurt|coffee|tea|sauce|oil|soda|water|drink|cream/.test(lower)
+        ? "Drinks & Condiments"
+        : /beef|pork|chicken|steak|fish|salmon|shrimp|egg|tofu|meat|turkey|tuna|ham|bacon/.test(
+            lower
+          )
+        ? "Protein"
+        : /rice|bread|pasta|noodle|bun|dumpling|potato|corn|oat|cereal|tortilla|bagel|flour/.test(
+            lower
+          )
+        ? "Staples"
+        : "Produce";
+
+    const emojiByCategory: Record<FoodCategory, string> = {
+      Staples: "🥖",
+      Produce: "🥬",
+      Protein: "🍗",
+      "Drinks & Condiments": "🧃",
+    };
+
+    openFoodInfoSheet(
+      {
+        id: `custom-${Date.now()}`,
+        name: trimmed.charAt(0).toUpperCase() + trimmed.slice(1),
+        category: inferredCategory,
+        emoji: emojiByCategory[inferredCategory],
+        recommendedZone: defaultZoneFilter,
+        defaultShelfLifeRefrigerated: 7,
+        defaultShelfLifeFrozen: 60,
+        dateAdded: "25-12-01",
+        expirationDate: "25-12-08",
+        storageGuide: "Keep sealed at recommended temperature.",
+      },
+      defaultZoneFilter
+    );
+    setSearchQuery("");
   };
 
   const confirmAddCatalogItem = () => {
@@ -650,7 +697,8 @@ export default function FreshDateApp() {
       const existingIdx = prev.findIndex(
         (f) =>
           f.name.toLowerCase() === selectedCatalogItem.name.toLowerCase() &&
-          f.zone === draftZone
+          f.zone === draftZone &&
+          f.category === draftCategory
       );
       if (existingIdx > -1) {
         const copy = [...prev];
@@ -663,7 +711,7 @@ export default function FreshDateApp() {
       const newItem: FridgeItem = {
         id: `item-${Date.now()}`,
         name: selectedCatalogItem.name,
-        category: selectedCatalogItem.category,
+        category: draftCategory,
         emoji: selectedCatalogItem.emoji,
         zone: draftZone,
         servings: draftServings,
@@ -3340,20 +3388,29 @@ export default function FreshDateApp() {
                             )}
                           </div>
 
-                          <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-4 gap-1">
+                          <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-5 gap-0.5">
                             {(
-                              ["All", "Staples", "Produce", "Protein"] as const
+                              [
+                                { value: "All", label: "All" },
+                                { value: "Staples", label: "Staples" },
+                                { value: "Produce", label: "Produce" },
+                                { value: "Protein", label: "Protein" },
+                                {
+                                  value: "Drinks & Condiments",
+                                  label: "Drinks",
+                                },
+                              ] as const
                             ).map((cat) => (
                               <button
-                                key={cat}
-                                onClick={() => setManualCategory(cat)}
+                                key={cat.value}
+                                onClick={() => setManualCategory(cat.value)}
                                 className={
-                                  manualCategory === cat
-                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[12px] font-semibold cursor-pointer transition"
-                                    : "py-1.5 rounded-full text-[12px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
+                                  manualCategory === cat.value
+                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[11.5px] font-semibold cursor-pointer transition"
+                                    : "py-1.5 rounded-full text-[11.5px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
                                 }
                               >
-                                {cat}
+                                {cat.label}
                               </button>
                             ))}
                           </div>
@@ -3383,6 +3440,27 @@ export default function FreshDateApp() {
                                   </span>
                                 </button>
                               ))}
+                              {searchQuery.trim() &&
+                                !filteredCatalog.some(
+                                  (i) =>
+                                    i.name.toLowerCase() ===
+                                    searchQuery.trim().toLowerCase()
+                                ) && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      openCustomFoodInfoSheet(searchQuery)
+                                    }
+                                    className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
+                                  >
+                                    <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                      <Plus className="w-3.5 h-3.5" />
+                                    </span>
+                                    <span className="text-[12.5px] font-semibold text-[#141715]">
+                                      Add &ldquo;{searchQuery.trim()}&rdquo;
+                                    </span>
+                                  </button>
+                                )}
                             </div>
                           </div>
                         </div>
@@ -3480,6 +3558,36 @@ export default function FreshDateApp() {
                                 setDraftServings(Math.max(1, draftServings - 1)),
                               () => setDraftServings(draftServings + 1)
                             )}
+                          </div>
+
+                          <div className={`${CARD_CLS} py-3 space-y-2.5`}>
+                            <span className={T_ITEM_NAME}>Category</span>
+                            <div className="bg-white p-1 rounded-full grid grid-cols-4 gap-0.5">
+                              {(
+                                [
+                                  { value: "Staples", label: "Staples" },
+                                  { value: "Produce", label: "Produce" },
+                                  { value: "Protein", label: "Protein" },
+                                  {
+                                    value: "Drinks & Condiments",
+                                    label: "Drinks",
+                                  },
+                                ] as const
+                              ).map((cat) => (
+                                <button
+                                  key={cat.value}
+                                  type="button"
+                                  onClick={() => setDraftCategory(cat.value)}
+                                  className={
+                                    draftCategory === cat.value
+                                      ? "py-1 rounded-full bg-[#181B19] text-white text-[11.5px] font-semibold cursor-pointer transition"
+                                      : "py-1 rounded-full text-[11.5px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
+                                  }
+                                >
+                                  {cat.label}
+                                </button>
+                              ))}
+                            </div>
                           </div>
 
                           <div
