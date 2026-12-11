@@ -610,6 +610,15 @@ export default function FreshDateApp() {
     );
   };
 
+  const computeExpirationDate = (days: number) => {
+    const base = new Date(Date.UTC(2025, 11, 5)); // 2025-12-05 baseline
+    base.setUTCDate(base.getUTCDate() + days);
+    const yy = String(base.getUTCFullYear()).slice(-2);
+    const mm = String(base.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(base.getUTCDate()).padStart(2, "0");
+    return `${yy}-${mm}-${dd}`;
+  };
+
   const toggleFridgeItemZone = (id: string) => {
     setFridgeItems((prev) =>
       prev.map((item) => {
@@ -619,12 +628,18 @@ export default function FreshDateApp() {
         const nextDays = toFreezer
           ? item.frozenShelfLifeDays
           : item.shelfLifeDays;
+        const nextExpiration = computeExpirationDate(nextDays);
         notify(
           `Moved ${item.name} to ${
             toFreezer ? "Frozen" : "Refrigerated"
           } (${nextDays}d)`
         );
-        const updated = { ...item, zone: nextZone, daysLeft: nextDays };
+        const updated = {
+          ...item,
+          zone: nextZone,
+          daysLeft: nextDays,
+          expirationDate: nextExpiration,
+        };
         setEditingFridgeItem(updated);
         return updated;
       })
@@ -719,7 +734,7 @@ export default function FreshDateApp() {
         shelfLifeDays: selectedCatalogItem.defaultShelfLifeRefrigerated,
         frozenShelfLifeDays: selectedCatalogItem.defaultShelfLifeFrozen,
         dateAdded: selectedCatalogItem.dateAdded,
-        expirationDate: selectedCatalogItem.expirationDate,
+        expirationDate: computeExpirationDate(draftShelfLife),
         storageTip: selectedCatalogItem.storageGuide,
       };
       return [newItem, ...prev];
@@ -1363,7 +1378,7 @@ export default function FreshDateApp() {
               {item.name}
             </div>
             <div className="text-[11px] text-[#8D928B] mt-0.5 truncate">
-              {item.dateAdded}
+              {item.expirationDate}
             </div>
           </div>
         </div>
@@ -3585,7 +3600,7 @@ export default function FreshDateApp() {
                                 Expiration Date
                               </span>
                               <span className={T_META}>
-                                {selectedCatalogItem.expirationDate}
+                                {computeExpirationDate(draftShelfLife)}
                               </span>
                             </div>
                           </div>
