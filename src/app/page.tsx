@@ -127,6 +127,9 @@ export default function FreshDateApp() {
 
   const [fridgeItems, setFridgeItems] =
     useState<FridgeItem[]>(INITIAL_FRIDGE_ITEMS);
+  const [lastZoneByName, setLastZoneByName] = useState<
+    Record<string, StorageZone>
+  >({});
   const [editingFridgeItem, setEditingFridgeItem] =
     useState<FridgeItem | null>(null);
   const [collapsedFridgeZones, setCollapsedFridgeZones] = useState<{
@@ -632,6 +635,10 @@ export default function FreshDateApp() {
           daysLeft: nextDays,
           expirationDate: nextExpiration,
         };
+        setLastZoneByName((z) => ({
+          ...z,
+          [item.name.toLowerCase()]: nextZone,
+        }));
         setEditingFridgeItem(updated);
         return updated;
       })
@@ -700,8 +707,60 @@ export default function FreshDateApp() {
     setSearchQuery("");
   };
 
+  const quickAddRecentEntry = (item: CatalogItem) => {
+    const zone = lastZoneByName[item.name.toLowerCase()] || item.recommendedZone;
+    const shelfLife =
+      zone === "refrigerated"
+        ? item.defaultShelfLifeRefrigerated
+        : item.defaultShelfLifeFrozen;
+
+    setFridgeItems((prev) => {
+      const existingIdx = prev.findIndex(
+        (f) =>
+          f.name.toLowerCase() === item.name.toLowerCase() &&
+          f.zone === zone &&
+          f.category === item.category
+      );
+      if (existingIdx > -1) {
+        const copy = [...prev];
+        copy[existingIdx] = {
+          ...copy[existingIdx],
+          servings: copy[existingIdx].servings + 1,
+        };
+        return copy;
+      }
+      const newItem: FridgeItem = {
+        id: `item-${Date.now()}`,
+        name: item.name,
+        category: item.category,
+        emoji: item.emoji,
+        zone,
+        servings: 1,
+        daysLeft: shelfLife,
+        shelfLifeDays: item.defaultShelfLifeRefrigerated,
+        frozenShelfLifeDays: item.defaultShelfLifeFrozen,
+        dateAdded: formatDateFromToday(0),
+        expirationDate: formatDateFromToday(shelfLife),
+        storageTip: item.storageGuide,
+      };
+      return [newItem, ...prev];
+    });
+
+    setSelectedCatalogItem(null);
+    setUploadedPhotoUrl(null);
+    setImportScreen("closed");
+    if (activeTab !== "list") {
+      setActiveTab("fridge");
+    }
+    notify(`Added 1x ${item.name}`);
+  };
+
   const confirmAddCatalogItem = () => {
     if (!selectedCatalogItem) return;
+    setLastZoneByName((prev) => ({
+      ...prev,
+      [selectedCatalogItem.name.toLowerCase()]: draftZone,
+    }));
     setFridgeItems((prev) => {
       const existingIdx = prev.findIndex(
         (f) =>
@@ -3156,7 +3215,7 @@ export default function FreshDateApp() {
                               <button
                                 key={item.id}
                                 type="button"
-                                onClick={() => openFoodInfoSheet(item)}
+                                onClick={() => quickAddRecentEntry(item)}
                                 className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3 py-1 inline-flex items-center gap-1.5 transition cursor-pointer"
                               >
                                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
