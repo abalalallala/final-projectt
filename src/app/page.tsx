@@ -1795,7 +1795,7 @@ export default function FreshDateApp() {
                   </span>
                 </h1>
 
-                {/* Optical Focus-Blur Tagline Resolve */}
+                {/* Tier 2: Prominent Brand Manifesto Tagline (Clearly Separated Above Features) */}
                 <motion.p
                   initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -1804,71 +1804,63 @@ export default function FreshDateApp() {
                     delay: 0.32,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="mt-3 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]"
+                  className="mt-4 text-[18px] font-semibold text-[#181B19] tracking-[-0.02em]"
                 >
                   Buy only{" "}
-                  <span className="text-[#6B9E43] font-semibold">
+                  <span className="text-[#5E8D3B]">
                     what you&apos;ll eat
                   </span>
                 </motion.p>
               </div>
 
-              {/* Precision Tight-Stagger Feature Cascade */}
-              <div className="mt-6 w-full max-w-[316px] space-y-3.5">
+              {/* Tier 3: Quiet Subordinate Feature Highlights (Single-Line, Unified Tonal Surface) */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.52,
+                  delay: 0.44,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mt-10 w-full max-w-[276px] bg-[#F6F7F5] rounded-[22px] px-4 py-1 divide-y divide-[#EAECE7]"
+              >
                 {[
                   {
                     icon: Refrigerator,
                     title: "Track your fridge",
-                    desc: "Scan groceries and see expiry countdowns at a glance.",
                   },
                   {
                     icon: Calendar,
                     title: "Plan your week",
-                    desc: "Log meals out and match recipes to ingredients you already have.",
                   },
                   {
                     icon: ClipboardList,
                     title: "Weekly buying guide",
-                    desc: "Recommended portions per food group so you never overbuy.",
                   },
                 ].map((feat, idx) => {
                   const Icon = feat.icon;
                   return (
                     <motion.div
                       key={feat.title}
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.52,
-                        delay: 0.44 + idx * 0.09,
+                        duration: 0.46,
+                        delay: 0.48 + idx * 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="flex items-start gap-3.5"
+                      className="py-3 flex items-center gap-3"
                     >
-                      <motion.div
-                        initial={{ scale: 0.86, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{
-                          duration: 0.45,
-                          delay: 0.46 + idx * 0.09,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="w-9 h-9 rounded-full bg-[#F1F6EB] flex items-center justify-center text-[#558434] shrink-0 mt-0.5"
-                      >
-                        <Icon className="w-4 h-4" strokeWidth={1.9} />
-                      </motion.div>
-                      <div className="text-left">
-                        <div className="text-[14px] font-semibold text-[#141715] leading-snug">
-                          {feat.title}
-                        </div>
-                        <p className="text-[12.5px] text-[#7E837D] leading-relaxed mt-0.5">
-                          {feat.desc}
-                        </p>
-                      </div>
+                      <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#5E8D3B] shrink-0">
+                        <Icon className="w-3.5 h-3.5" strokeWidth={2} />
+                      </span>
+                      <span className="text-[13px] font-medium text-[#5C615B] tracking-[-0.005em]">
+                        {feat.title}
+                      </span>
                     </motion.div>
                   );
                 })}
-              </div>
+              </motion.div>
             </div>
 
             <motion.div
