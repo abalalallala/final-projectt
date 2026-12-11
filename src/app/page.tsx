@@ -55,11 +55,11 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Buenos Aires SemiBold Italic on top-level titles)
+// 2. Editorial Typography Hierarchy (Clean upright geometric display titles)
 const T_PAGE_TITLE =
-  "font-display-title text-[26px] font-semibold italic text-[#141715] tracking-[-0.02em] leading-tight";
+  "font-display-title text-[25px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
 const T_TAB_TITLE =
-  "font-display-title text-[28px] font-semibold italic text-[#141715] tracking-[-0.02em] leading-tight";
+  "font-display-title text-[26px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -1388,43 +1388,119 @@ export default function FreshDateApp() {
           {/* Scrollable App Viewport */}
           <div className="relative w-full max-w-[480px] min-h-[100dvh] md:min-h-0 md:h-full md:overflow-y-auto md:pt-[42px] md:pb-[16px] mx-auto flex flex-col font-sans no-scrollbar">
         {/* ===================================================================
-            SCREEN 1: EDITORIAL MINIMALIST LANDING / LOGIN PAGE
+            SCREEN 1: ORIGINAL FRESHDATE EDITORIAL LANDING PAGE
            =================================================================== */}
         {appStage === "login" && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] md:pt-5 pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white relative overflow-hidden"
+            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] md:pt-5 pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
-            {/* Subtle Floating Tilted Architectural Ghost Tiles */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[17%] -right-[38px] w-[144px] h-[144px] rounded-[28px] bg-[#F7F8F6] rotate-[16deg]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[41%] -left-[46px] w-[132px] h-[132px] rounded-[26px] bg-[#F7F8F6] -rotate-[14deg]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-[26%] -right-[26px] w-[136px] h-[136px] rounded-[28px] bg-[#F7F8F6] rotate-[15deg]"
-            />
-
-            {/* Top-Left Quiet Brand Wordmark */}
-            <div className="relative z-10 flex items-center">
-              <span className="font-display-title text-[22px] font-semibold text-[#181B19] tracking-[-0.02em] leading-none">
+            {/* Top-Left FreshDate Brand Lockup (Upright + Signature Sprout) */}
+            <div className="relative z-10 flex items-center gap-2">
+              <svg
+                viewBox="0 0 32 20"
+                fill="none"
+                aria-hidden="true"
+                className="w-5 h-3.5 shrink-0"
+              >
+                <path
+                  d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
+                  stroke="#6B9E43"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
+                  stroke="#1D201E"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="font-display-title text-[20px] font-bold text-[#141715] tracking-[-0.025em] leading-none">
                 FreshDate
               </span>
             </div>
 
-            {/* Lower-Center Editorial Headline + Clean 3-Button Auth Stack */}
-            <div className="relative z-10 mt-auto flex flex-col">
-              <div className="text-center mb-7">
-                <h1 className="font-display-title text-[30px] font-semibold text-[#181B19] tracking-[-0.02em] leading-[1.18]">
-                  Your own
+            {/* Airy Middle Showcase: 3 Quiet Floating FreshDate Product Previews */}
+            <div
+              aria-hidden="true"
+              className="relative flex-1 min-h-[250px] my-4 flex items-center justify-center pointer-events-none select-none"
+            >
+              {/* Soft Ambient Botanical Circle */}
+              <div className="w-[220px] h-[220px] rounded-full bg-[#F1F6EB]/75 blur-2xl" />
+
+              {/* Card 1 (Upper-Right): Live Expiry Countdown Glimpse */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.05, ease: IOS_EASE }}
+                className="absolute top-[10%] right-0 bg-white/95 rounded-[20px] px-3.5 py-2.5 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] rotate-[5deg] flex items-center gap-2.5"
+              >
+                <span className="w-8 h-8 rounded-full bg-[#F6F7F5] flex items-center justify-center text-base">
+                  🥛
+                </span>
+                <div className="pr-1">
+                  <div className="text-[12px] font-semibold text-[#141715] leading-tight">
+                    Milk
+                  </div>
+                  <div className="text-[10px] font-medium text-[#8D928B]">
+                    Refrigerated
+                  </div>
+                </div>
+                <span className="w-7 h-7 rounded-full bg-[#FDF1F0] text-[#D6453A] text-[10.5px] font-bold flex items-center justify-center">
+                  1d
+                </span>
+              </motion.div>
+
+              {/* Card 2 (Center-Left): Weekly Portion Guide Glimpse */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.14, ease: IOS_EASE }}
+                className="absolute top-[41%] left-0 w-[184px] bg-white/95 rounded-[20px] px-3.5 py-3 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] -rotate-[4deg] space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[12px] font-semibold text-[#141715]">
+                    Produce
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#5E8D3B]">
+                    Stocked ✓
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-[#EFEFE9] overflow-hidden">
+                  <div className="h-full w-full rounded-full bg-[#6B9E43]" />
+                </div>
+              </motion.div>
+
+              {/* Card 3 (Lower-Right): Meal Plan Chip Glimpse */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.22, ease: IOS_EASE }}
+                className="absolute bottom-[8%] right-2 bg-white/95 rounded-full pl-2 pr-3.5 py-1.5 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] rotate-[3deg] inline-flex items-center gap-2"
+              >
+                <span className="w-6 h-6 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[13px]">
+                  🥦
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
+                <span className="text-[11.5px] font-medium text-[#141715]">
+                  Eat at Home
+                </span>
+              </motion.div>
+            </div>
+
+            {/* Lower-Center Editorial Headline + Distinctive FreshDate Auth Stack */}
+            <div className="relative z-10 flex flex-col">
+              <div className="text-center mb-6">
+                <h1 className="font-display-title text-[29px] font-bold text-[#141715] tracking-[-0.028em] leading-[1.16]">
+                  Freshness,
                   <br />
-                  Smart Fridge
+                  made{" "}
+                  <span className="text-[#5E8D3B]">effortless.</span>
                 </h1>
               </div>
 
@@ -1432,7 +1508,7 @@ export default function FreshDateApp() {
                 <button
                   type="button"
                   onClick={() => setAppStage("intro")}
-                  className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
+                  className="w-full h-[50px] rounded-full bg-[#181B19] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
                 >
                   <svg
                     viewBox="0 0 17 20"
@@ -1445,51 +1521,51 @@ export default function FreshDateApp() {
                   <span>Continue with Apple</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setAppStage("intro")}
-                  className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="w-[16px] h-[16px]"
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setAppStage("intro")}
+                    className="h-[48px] rounded-full bg-[#F4F5F3] hover:bg-[#EAECE7] active:scale-[0.985] text-[#141715] text-[14px] font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
                   >
-                    <path
-                      fill="#4285F4"
-                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                    />
-                  </svg>
-                  <span>Continue with Google</span>
-                </button>
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="w-[15px] h-[15px]"
+                    >
+                      <path
+                        fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                      />
+                    </svg>
+                    <span>Google</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setShowEmailLoginSheet(true)}
-                  className="w-full h-[50px] rounded-full bg-[#F4F5F3] hover:bg-[#EAECE7] active:scale-[0.985] text-[#181B19] text-[14.5px] font-medium inline-flex items-center justify-center transition cursor-pointer"
-                >
-                  Continue with Email
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowEmailLoginSheet(true)}
+                    className="h-[48px] rounded-full bg-[#F4F5F3] hover:bg-[#EAECE7] active:scale-[0.985] text-[#141715] text-[14px] font-medium inline-flex items-center justify-center transition cursor-pointer"
+                  >
+                    Email
+                  </button>
+                </div>
               </div>
 
               <p className="pt-4 text-center text-[11px] text-[#9BA099]">
-                By using FreshDate you agree to our{" "}
-                <span className="text-[#5C615B] font-medium">Terms</span> and{" "}
-                <span className="text-[#5C615B] font-medium">
-                  Privacy Policy
-                </span>
+                By continuing, you agree to FreshDate&apos;s{" "}
+                <span className="text-[#5C615B] font-medium">Terms</span> &amp;{" "}
+                <span className="text-[#5C615B] font-medium">Privacy</span>
               </p>
             </div>
 
@@ -1513,7 +1589,7 @@ export default function FreshDateApp() {
                     className="w-full bg-white rounded-t-[28px] p-6 pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 shadow-2xl"
                   >
                     <div className="flex items-center justify-between">
-                      <h2 className="font-display-title text-[22px] font-semibold text-[#141715]">
+                      <h2 className="font-display-title text-[22px] font-bold text-[#141715]">
                         Sign in with Email
                       </h2>
                       <button
@@ -1557,7 +1633,7 @@ export default function FreshDateApp() {
                         setShowEmailLoginSheet(false);
                         setAppStage("intro");
                       }}
-                      className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium transition cursor-pointer"
+                      className="w-full h-[50px] rounded-full bg-[#181B19] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium transition cursor-pointer"
                     >
                       Continue
                     </button>

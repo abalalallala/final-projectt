@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const buenosDisplay = localFont({
-  src: "./fonts/BuenosAiresTESTFONT-SemiBoldItalic.otf",
-  weight: "600",
-  style: "italic",
-  variable: "--font-buenos",
+const displayUpright = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["normal"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={buenosDisplay.variable}>
+    <html lang="en" className={displayUpright.variable}>
       <body className="antialiased selection:bg-[#94C060]/30">{children}</body>
     </html>
   );
