@@ -29,9 +29,7 @@ textarea {
 
 .font-display-title {
   font-family: var(--font-display), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
-  font-weight: 600;
   font-style: normal;
-  font-synthesis: none;
 }
 
 html,

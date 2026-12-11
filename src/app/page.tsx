@@ -1459,125 +1459,120 @@ export default function FreshDateApp() {
               </span>
             </motion.div>
 
-            {/* Airy Middle Graphic Showcase: Sculptural Fridge + Calendar Fusion + Floating Food Emojis */}
+            {/* Airy Middle Graphic Showcase: Playful Multi-Scale Floating Food Emoji Constellation */}
             <div
               aria-hidden="true"
-              className="relative flex-1 min-h-[270px] my-3 flex items-center justify-center pointer-events-none select-none"
+              className="relative flex-1 min-h-[280px] my-3 flex items-center justify-center pointer-events-none select-none"
             >
-              {/* Soft Ambient Botanical Halo */}
+              {/* Soft Ambient Botanical Glow */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.85 }}
+                initial={{ opacity: 0, scale: 0.82 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/90 blur-2xl"
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute w-[250px] h-[250px] rounded-full bg-[#EFF5E7]/90 blur-2xl"
               />
 
-              {/* Centerpiece: Sculptural Minimalist Fridge + Calendar Fusion */}
+              {/* Hero Large Centerpiece Orb */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: 18 }}
-                animate={{ opacity: 1, scale: 1, y: [0, -5, 0] }}
+                initial={{ opacity: 0, scale: 0.72, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
                 transition={{
-                  opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-                  scale: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                  opacity: { duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.55, delay: 0.04, ease: [0.22, 1, 0.36, 1] },
                   y: {
-                    duration: 4.8,
+                    duration: 4.6,
                     delay: 0.55,
                     repeat: Infinity,
                     ease: "easeInOut",
                   },
                 }}
-                className="relative z-10 flex flex-col items-center"
-              >
-                {/* Twin Minimal Calendar Binding Rings */}
-                <div className="flex items-center justify-between w-[78px] -mb-[10px] relative z-20">
-                  <span className="w-[10px] h-[20px] rounded-full bg-[#6B9E43] ring-[3px] ring-white shadow-[0_2px_6px_rgba(75,130,45,0.25)]" />
-                  <span className="w-[10px] h-[20px] rounded-full bg-[#6B9E43] ring-[3px] ring-white shadow-[0_2px_6px_rgba(75,130,45,0.25)]" />
-                </div>
-
-                {/* Rounded Sculptural Double-Door Fridge-Calendar Body */}
-                <div className="w-[158px] h-[196px] rounded-[36px] bg-gradient-to-b from-white to-[#F7FAF3] border border-[#E2EAD8] shadow-[0_24px_56px_-16px_rgba(45,78,28,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] flex flex-col overflow-hidden relative">
-                  {/* Upper Freezer Door = Calendar Month Header */}
-                  <div className="h-[64px] border-b border-[#E6ECE0] px-5 pt-2 flex items-center justify-between bg-[#F4F8EE]/80">
-                    <span className="w-[4px] h-[16px] rounded-full bg-[#CBD6C1]" />
-                    <span className="font-display-title text-[12px] font-semibold tracking-[0.14em] uppercase text-[#568236]">
-                      DEC
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-[#7FB053]" />
-                  </div>
-
-                  {/* Lower Fresh Chamber = Calendar Date & Meal Freshness Dots */}
-                  <div className="flex-1 px-5 py-4 flex flex-col items-center justify-center relative">
-                    {/* Soft recessed left fridge door handle */}
-                    <span className="absolute left-4 top-5 w-[4px] h-[30px] rounded-full bg-[#D3DCCB]" />
-
-                    <div className="flex flex-col items-center">
-                      <span className="font-display-title text-[42px] font-semibold text-[#181B19] tracking-[-0.03em] leading-none">
-                        01
-                      </span>
-                      {/* Minimal 5-Dot Weekly Schedule Strip */}
-                      <div className="mt-3 flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#6B9E43]" />
-                        <span className="w-2 h-2 rounded-full bg-[#6B9E43]" />
-                        <span className="w-2 h-2 rounded-full bg-[#8CC45A]" />
-                        <span className="w-2 h-2 rounded-full bg-[#DDE3D7]" />
-                        <span className="w-2 h-2 rounded-full bg-[#DDE3D7]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Floating Playful Food Emojis Orbiting the Fridge */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
-                transition={{
-                  opacity: { duration: 0.4, delay: 0.1 },
-                  scale: { duration: 0.4, delay: 0.1 },
-                  y: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="absolute top-[10%] left-[8%] z-20 w-[58px] h-[58px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[32px] -rotate-[10deg]"
+                className="relative z-20 w-[104px] h-[104px] rounded-full bg-white shadow-[0_24px_54px_-12px_rgba(32,56,22,0.14)] border border-black/[0.03] flex items-center justify-center text-[54px] -rotate-[4deg]"
               >
                 🥦
               </motion.div>
 
+              {/* Medium Orb 1 (Upper-Right): Strawberry */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.72, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: [0, 6, 0] }}
                 transition={{
-                  opacity: { duration: 0.4, delay: 0.18 },
-                  scale: { duration: 0.4, delay: 0.18 },
-                  y: { duration: 4.1, repeat: Infinity, ease: "easeInOut" },
+                  opacity: { duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.1, delay: 0.6, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="absolute top-[22%] right-[6%] z-20 w-[62px] h-[62px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[34px] rotate-[12deg]"
+                className="absolute top-[8%] right-[10%] z-10 w-[72px] h-[72px] rounded-full bg-white shadow-[0_14px_32px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[38px] rotate-[12deg]"
               >
                 🍓
               </motion.div>
 
+              {/* Medium Orb 2 (Mid-Left): Milk */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.72, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: [0, -5, 0] }}
                 transition={{
-                  opacity: { duration: 0.4, delay: 0.24 },
-                  scale: { duration: 0.4, delay: 0.24 },
-                  y: { duration: 3.8, repeat: Infinity, ease: "easeInOut" },
+                  opacity: { duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.8, delay: 0.65, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="absolute bottom-[10%] left-[12%] z-20 w-[54px] h-[54px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[28px] rotate-[8deg]"
+                className="absolute top-[28%] left-[5%] z-10 w-[68px] h-[68px] rounded-full bg-white shadow-[0_14px_32px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[35px] -rotate-[10deg]"
               >
                 🥛
               </motion.div>
 
+              {/* Medium Orb 3 (Lower-Right): Avocado */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.72, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: [0, 5, 0] }}
                 transition={{
-                  opacity: { duration: 0.4, delay: 0.3 },
-                  scale: { duration: 0.4, delay: 0.3 },
-                  y: { duration: 4.4, repeat: Infinity, ease: "easeInOut" },
+                  opacity: { duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.3, delay: 0.7, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="absolute bottom-[14%] right-[12%] z-20 w-[52px] h-[52px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[27px] -rotate-[8deg]"
+                className="absolute bottom-[10%] right-[11%] z-10 w-[66px] h-[66px] rounded-full bg-white shadow-[0_14px_32px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[34px] -rotate-[8deg]"
               >
                 🥑
+              </motion.div>
+
+              {/* Small Satellite Orb 1 (Top-Left): Blueberries */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.65 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -4, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 3.7, delay: 0.75, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute top-[10%] left-[21%] z-10 w-[44px] h-[44px] rounded-full bg-white shadow-[0_10px_22px_rgba(20,23,21,0.07)] border border-black/[0.03] flex items-center justify-center text-[22px] rotate-[10deg]"
+              >
+                🫐
+              </motion.div>
+
+              {/* Small Satellite Orb 2 (Bottom-Left): Carrot */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.65 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 4, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.34, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, delay: 0.34, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 3.9, delay: 0.8, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute bottom-[13%] left-[16%] z-10 w-[48px] h-[48px] rounded-full bg-white shadow-[0_10px_22px_rgba(20,23,21,0.07)] border border-black/[0.03] flex items-center justify-center text-[24px] -rotate-[14deg]"
+              >
+                🥕
+              </motion.div>
+
+              {/* Micro Satellite Orb 3 (Mid-Right): Egg */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.65 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -3.5, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, delay: 0.4, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 3.5, delay: 0.85, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute top-[47%] right-[4%] z-10 w-[40px] h-[40px] rounded-full bg-white shadow-[0_10px_22px_rgba(20,23,21,0.07)] border border-black/[0.03] flex items-center justify-center text-[20px] rotate-[8deg]"
+              >
+                🥚
               </motion.div>
             </div>
 
@@ -2070,25 +2065,35 @@ export default function FreshDateApp() {
         )}
 
         {/* ===================================================================
-            MAIN APP STAGE (4 TABS — PURE WHITE MINIMALIST HIERARCHY)
+            MAIN APP STAGE (4 TABS — CHOREOGRAPHED ENTRY + MINIMALIST HIERARCHY)
            =================================================================== */}
         {appStage === "main" && (
           <>
-            <main className="flex-1 flex flex-col pt-[max(14px,env(safe-area-inset-top))] pb-28 bg-transparent">
+            <motion.main
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="flex-1 flex flex-col pt-[max(14px,env(safe-area-inset-top))] pb-28 bg-transparent"
+            >
               {/* -------------------------------------------------------------
                   TAB 1: MY WEEK (Screens #8, #9, #10)
                  ------------------------------------------------------------- */}
               {activeTab === "week" && (
                 <motion.div
                   key={`week-${weekSubScreen}`}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.22, ease: IOS_EASE }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   {weekSubScreen === "overview" && (
                     <>
-                      <div className="flex items-center justify-between">
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex items-center justify-between"
+                      >
                         <h1 className={T_TAB_TITLE}>My Week</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
@@ -2097,12 +2102,29 @@ export default function FreshDateApp() {
                         >
                           <Plus className="w-4 h-4" />
                         </button>
-                      </div>
+                      </motion.div>
 
                       <div className={FRIDGE_FRAME_CLS}>
-                        {renderCalendarCard()}
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.42,
+                            delay: 0.06,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          {renderCalendarCard()}
+                        </motion.div>
 
-                        <div
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.42,
+                            delay: 0.12,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
                           className={`${CONTEXT_BAR_CLS} flex items-center justify-between`}
                         >
                           <span className="text-[13px] font-medium text-[#5C615B]">
@@ -2112,10 +2134,19 @@ export default function FreshDateApp() {
                             {totalAbsencesCount}{" "}
                             {totalAbsencesCount === 1 ? "meal" : "meals"}
                           </span>
-                        </div>
+                        </motion.div>
 
-                        {/* Pure 2-Level Meal Sections Directly on White Canvas (Matching Reference 4) */}
-                        <div className="divide-y divide-[#EFEFE9]">
+                        {/* Pure 2-Level Meal Sections Directly on White Canvas */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.42,
+                            delay: 0.17,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="divide-y divide-[#EFEFE9]"
+                        >
                           {(["Breakfast", "Lunch", "Dinner"] as const).map(
                             (mealType) => {
                               const slot = currentDaySchedule.meals[mealType];
@@ -2228,9 +2259,18 @@ export default function FreshDateApp() {
                               );
                             }
                           )}
-                        </div>
+                        </motion.div>
 
-                        <div className="grid grid-cols-2 gap-3 mt-auto pt-3">
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.42,
+                            delay: 0.22,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="grid grid-cols-2 gap-3 mt-auto pt-3"
+                        >
                           <button
                             onClick={() => {
                               if (expandedMeal)
@@ -2247,7 +2287,7 @@ export default function FreshDateApp() {
                           >
                             Import Schedule
                           </button>
-                        </div>
+                        </motion.div>
                       </div>
                     </>
                   )}
@@ -3023,7 +3063,7 @@ export default function FreshDateApp() {
                   )}
                 </motion.div>
               )}
-            </main>
+            </motion.main>
 
             {/* ===============================================================
                 MODAL: "+ OTHER" INGREDIENT PICKER IN RECIPES
@@ -3882,7 +3922,16 @@ export default function FreshDateApp() {
             {/* ===============================================================
                 ULTRA-CLEAN MINIMALIST FLOATING BOTTOM NAVIGATION DOCK
                =============================================================== */}
-            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] md:pb-[20px] pt-2 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] md:pb-[20px] pt-2 pointer-events-none"
+            >
               <nav className="pointer-events-auto bg-white/92 backdrop-blur-xl rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-black/[0.04] grid grid-cols-4 gap-1">
                 {[
                   { id: "week", label: "Week", icon: Calendar },
@@ -3953,7 +4002,7 @@ export default function FreshDateApp() {
                   );
                 })}
               </nav>
-            </div>
+            </motion.div>
           </>
         )}
           </div>
