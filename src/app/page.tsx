@@ -1395,7 +1395,7 @@ export default function FreshDateApp() {
             className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
           >
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center">
                 <div className="inline-flex items-center gap-1.5">
                   <svg
                     viewBox="0 0 32 20"
@@ -1422,13 +1422,6 @@ export default function FreshDateApp() {
                     FRESHDATE
                   </span>
                 </div>
-                <button
-                  onClick={() => setAppStage("intro")}
-                  className={BTN_ICON_CIRCLE}
-                  aria-label="Skip"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
 
               <div className="pt-2">
@@ -1499,21 +1492,10 @@ export default function FreshDateApp() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
+            className="flex-1 px-6 pt-[max(44px,env(safe-area-inset-top))] md:pt-8 pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
-            <div className="relative z-10 flex items-center justify-between">
-              <button
-                onClick={() => setAppStage("login")}
-                className={BTN_ICON_CIRCLE}
-                aria-label="Back"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <div className="w-9" />
-            </div>
-
-            {/* Centered Iconic Brand Lockup + Clear 3-Feature Overview */}
-            <div className="relative z-10 my-auto flex flex-col items-center py-6">
+            {/* Centered Iconic Brand Lockup + Tighter 3-Feature Overview */}
+            <div className="relative z-10 mt-6 mb-auto flex flex-col items-center">
               <div className="text-center">
                 <h1 className="font-display-title text-[42px] font-semibold text-[#1D201E] tracking-[-0.025em] leading-[1.06]">
                   <span className="block">
@@ -1547,7 +1529,7 @@ export default function FreshDateApp() {
                   <span className="block">FreshDate</span>
                 </h1>
 
-                <p className="mt-3.5 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
+                <p className="mt-3 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
                   Buy only{" "}
                   <span className="text-[#6B9E43] font-semibold">
                     what you&apos;ll eat
@@ -1555,7 +1537,7 @@ export default function FreshDateApp() {
                 </p>
               </div>
 
-              <div className="mt-10 w-full max-w-[316px] space-y-4">
+              <div className="mt-6 w-full max-w-[316px] space-y-3.5">
                 {[
                   {
                     icon: Refrigerator,
@@ -2808,57 +2790,48 @@ export default function FreshDateApp() {
                         <h1 className={T_PAGE_TITLE}>Add to Fridge</h1>
                       </div>
 
-                      <div className="space-y-5 flex-1 flex flex-col">
-                        {/* Unified Grouped Entry Methods Card */}
-                        <div className="space-y-2">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
-                            Add Method
-                          </div>
-                          <div className="bg-[#F6F7F5] rounded-[22px] divide-y divide-[#E9EBE6] overflow-hidden">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCameraMode("scan");
-                                setImportScreen("scan");
-                              }}
-                              className="w-full px-4 py-3.5 hover:bg-[#EFF1EC] flex items-center justify-between gap-3 text-left transition cursor-pointer"
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
-                                  <Camera className="w-4 h-4" strokeWidth={1.9} />
-                                </span>
-                                <div className="min-w-0">
-                                  <div className="text-[14px] font-medium text-[#141715] leading-snug">
-                                    Scan or Take Photo
-                                  </div>
-                                </div>
-                              </div>
-                              <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
-                            </button>
+                      <div className="space-y-6 flex-1 flex flex-col">
+                        {/* Primary Hero Entry Actions (Clearly Elevated Above Recent Entries) */}
+                        <div className="space-y-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCameraMode("scan");
+                              setImportScreen("scan");
+                            }}
+                            className="w-full bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.99] rounded-[22px] px-4 py-4 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+                          >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                              <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                <Camera className="w-5 h-5" strokeWidth={2} />
+                              </span>
+                              <span className="text-[16px] font-semibold text-[#141715] tracking-[-0.01em]">
+                                Scan or Take Photo
+                              </span>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-[#6E736D] shrink-0" />
+                          </button>
 
-                            <button
-                              type="button"
-                              onClick={() => setImportScreen("manual")}
-                              className="w-full px-4 py-3.5 hover:bg-[#EFF1EC] flex items-center justify-between gap-3 text-left transition cursor-pointer"
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
-                                  <Search className="w-4 h-4" strokeWidth={1.9} />
-                                </span>
-                                <div className="min-w-0">
-                                  <div className="text-[14px] font-medium text-[#141715] leading-snug">
-                                    Manual Entry
-                                  </div>
-                                </div>
-                              </div>
-                              <ChevronRight className="w-4 h-4 text-[#A3A8A1] shrink-0" />
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setImportScreen("manual")}
+                            className="w-full bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.99] rounded-[22px] px-4 py-4 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+                          >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                              <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#141715] shrink-0">
+                                <Search className="w-5 h-5" strokeWidth={2} />
+                              </span>
+                              <span className="text-[16px] font-semibold text-[#141715] tracking-[-0.01em]">
+                                Manual Entry
+                              </span>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-[#6E736D] shrink-0" />
+                          </button>
                         </div>
 
-                        {/* Calm Subordinate Recent Entries Food Pills (Unified with My Week) */}
-                        <div className="space-y-2.5">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                        {/* Quiet Subordinate Recent Entries Shortcuts */}
+                        <div className="space-y-2.5 pt-4 border-t border-[#EFEFE9]">
+                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9BA099]">
                             Recent Entries
                           </div>
                           <div className="flex flex-wrap gap-2">
@@ -2867,12 +2840,12 @@ export default function FreshDateApp() {
                                 key={item.id}
                                 type="button"
                                 onClick={() => openFoodInfoSheet(item)}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3.5 py-1.5 inline-flex items-center gap-2 transition cursor-pointer"
+                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3 py-1 inline-flex items-center gap-1.5 transition cursor-pointer"
                               >
-                                <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[15px] shrink-0">
+                                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
                                   {item.emoji}
                                 </span>
-                                <span className="text-[12.5px] font-medium text-[#4A4F49]">
+                                <span className="text-[12px] font-medium text-[#5C615B]">
                                   {item.name}
                                 </span>
                               </button>
