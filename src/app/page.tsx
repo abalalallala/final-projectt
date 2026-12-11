@@ -57,9 +57,9 @@ const TILE_CLS = "bg-white rounded-[16px]";
 
 // 2. Editorial Typography Hierarchy (Clean upright geometric display titles)
 const T_PAGE_TITLE =
-  "font-display-title text-[25px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
+  "font-display-title text-[28px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
 const T_TAB_TITLE =
-  "font-display-title text-[26px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
+  "font-display-title text-[30px] font-bold not-italic text-[#141715] tracking-[-0.025em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -1425,78 +1425,117 @@ export default function FreshDateApp() {
               </span>
             </div>
 
-            {/* Airy Middle Showcase: 3 Quiet Floating FreshDate Product Previews */}
+            {/* Airy Middle Graphic Showcase: Sculptural Minimal Fridge + Playful Floating Food Emojis */}
             <div
               aria-hidden="true"
-              className="relative flex-1 min-h-[250px] my-4 flex items-center justify-center pointer-events-none select-none"
+              className="relative flex-1 min-h-[270px] my-3 flex items-center justify-center pointer-events-none select-none"
             >
-              {/* Soft Ambient Botanical Circle */}
-              <div className="w-[220px] h-[220px] rounded-full bg-[#F1F6EB]/75 blur-2xl" />
+              {/* Soft Ambient Botanical Halo */}
+              <div className="absolute w-[240px] h-[240px] rounded-full bg-[#EFF5E7]/85 blur-2xl" />
 
-              {/* Card 1 (Upper-Right): Live Expiry Countdown Glimpse */}
+              {/* Centerpiece: Big Sculptural Minimalist FreshDate Fridge */}
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05, ease: IOS_EASE }}
-                className="absolute top-[10%] right-0 bg-white/95 rounded-[20px] px-3.5 py-2.5 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] rotate-[5deg] flex items-center gap-2.5"
+                initial={{ opacity: 0, scale: 0.94, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: IOS_EASE }}
+                className="relative z-10 flex flex-col items-center"
               >
-                <span className="w-8 h-8 rounded-full bg-[#F6F7F5] flex items-center justify-center text-base">
-                  🥛
-                </span>
-                <div className="pr-1">
-                  <div className="text-[12px] font-semibold text-[#141715] leading-tight">
-                    Milk
+                {/* Signature Sprout Perched on Top of Fridge */}
+                <svg
+                  viewBox="0 0 64 36"
+                  fill="none"
+                  className="w-14 h-8 -mb-1.5 relative z-10"
+                >
+                  <path
+                    d="M32 33 C32 21, 39 10, 56 8 C52 20, 44 26, 32 26"
+                    fill="#EBF5E0"
+                    stroke="#6B9E43"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M32 30 C30 21, 22 14, 10 16 C14 24, 22 28, 32 28"
+                    fill="#F6F7F5"
+                    stroke="#1D201E"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+
+                {/* Rounded Sculptural Double-Door Fridge Body */}
+                <div className="w-[152px] h-[184px] rounded-[36px] bg-white border-[2px] border-[#E6EAE1] shadow-[0_22px_50px_-14px_rgba(20,23,21,0.12)] flex flex-col overflow-hidden relative">
+                  {/* Upper Freezer Door */}
+                  <div className="h-[68px] border-b-[2px] border-[#EAECE7] px-5 flex items-center justify-between bg-[#FAFBF9]">
+                    <span className="w-[5px] h-[22px] rounded-full bg-[#1D201E]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#7FB053]" />
                   </div>
-                  <div className="text-[10px] font-medium text-[#8D928B]">
-                    Refrigerated
+                  {/* Lower Main Fridge Door */}
+                  <div className="flex-1 px-5 pt-5 flex items-start bg-white">
+                    <span className="w-[5px] h-[44px] rounded-full bg-[#1D201E]" />
                   </div>
                 </div>
-                <span className="w-7 h-7 rounded-full bg-[#FDF1F0] text-[#D6453A] text-[10.5px] font-bold flex items-center justify-center">
-                  1d
-                </span>
               </motion.div>
 
-              {/* Card 2 (Center-Left): Weekly Portion Guide Glimpse */}
+              {/* Floating Playful Food Emojis Orbiting the Fridge */}
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.14, ease: IOS_EASE }}
-                className="absolute top-[41%] left-0 w-[184px] bg-white/95 rounded-[20px] px-3.5 py-3 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] -rotate-[4deg] space-y-2"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+                transition={{
+                  opacity: { duration: 0.4, delay: 0.1 },
+                  scale: { duration: 0.4, delay: 0.1 },
+                  y: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute top-[10%] left-[8%] z-20 w-[58px] h-[58px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[32px] -rotate-[10deg]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-semibold text-[#141715]">
-                    Produce
-                  </span>
-                  <span className="text-[11px] font-semibold text-[#5E8D3B]">
-                    Stocked ✓
-                  </span>
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-[#EFEFE9] overflow-hidden">
-                  <div className="h-full w-full rounded-full bg-[#6B9E43]" />
-                </div>
+                🥦
               </motion.div>
 
-              {/* Card 3 (Lower-Right): Meal Plan Chip Glimpse */}
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.22, ease: IOS_EASE }}
-                className="absolute bottom-[8%] right-2 bg-white/95 rounded-full pl-2 pr-3.5 py-1.5 shadow-[0_12px_30px_rgba(20,23,21,0.06)] border border-black/[0.04] rotate-[3deg] inline-flex items-center gap-2"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 6, 0] }}
+                transition={{
+                  opacity: { duration: 0.4, delay: 0.18 },
+                  scale: { duration: 0.4, delay: 0.18 },
+                  y: { duration: 4.1, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute top-[22%] right-[6%] z-20 w-[62px] h-[62px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[34px] rotate-[12deg]"
               >
-                <span className="w-6 h-6 rounded-full bg-[#F6F7F5] flex items-center justify-center text-[13px]">
-                  🥦
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7FB053]" />
-                <span className="text-[11.5px] font-medium text-[#141715]">
-                  Eat at Home
-                </span>
+                🍓
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -5, 0] }}
+                transition={{
+                  opacity: { duration: 0.4, delay: 0.24 },
+                  scale: { duration: 0.4, delay: 0.24 },
+                  y: { duration: 3.8, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute bottom-[10%] left-[12%] z-20 w-[54px] h-[54px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[28px] rotate-[8deg]"
+              >
+                🥛
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1, y: [0, 5, 0] }}
+                transition={{
+                  opacity: { duration: 0.4, delay: 0.3 },
+                  scale: { duration: 0.4, delay: 0.3 },
+                  y: { duration: 4.4, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute bottom-[14%] right-[12%] z-20 w-[52px] h-[52px] rounded-full bg-white shadow-[0_12px_28px_rgba(20,23,21,0.08)] border border-black/[0.03] flex items-center justify-center text-[27px] -rotate-[8deg]"
+              >
+                🥑
               </motion.div>
             </div>
 
             {/* Lower-Center Editorial Headline + Distinctive FreshDate Auth Stack */}
             <div className="relative z-10 flex flex-col">
               <div className="text-center mb-6">
-                <h1 className="font-display-title text-[29px] font-bold text-[#141715] tracking-[-0.028em] leading-[1.16]">
+                <h1 className="font-display-title text-[32px] font-bold not-italic text-[#141715] tracking-[-0.028em] leading-[1.14]">
                   Freshness,
                   <br />
                   made{" "}
@@ -1657,7 +1696,7 @@ export default function FreshDateApp() {
             {/* Centered Iconic Brand Lockup + Tighter 3-Feature Overview */}
             <div className="relative z-10 my-auto pb-4 flex flex-col items-center">
               <div className="text-center">
-                <h1 className="font-display-title text-[42px] font-semibold text-[#1D201E] tracking-[-0.025em] leading-[1.06]">
+                <h1 className="font-display-title text-[44px] font-bold not-italic text-[#1D201E] tracking-[-0.03em] leading-[1.06]">
                   <span className="block">
                     W
                     <span className="relative inline-block">
@@ -1830,7 +1869,40 @@ export default function FreshDateApp() {
                   {weekSubScreen === "overview" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <h1 className={T_TAB_TITLE}>My Week</h1>
+                        <div className="inline-flex items-center gap-2">
+                          <h1 className={T_TAB_TITLE}>My Week</h1>
+                          <svg
+                            viewBox="0 0 28 28"
+                            fill="none"
+                            aria-hidden="true"
+                            className="w-[24px] h-[24px] shrink-0"
+                          >
+                            <rect
+                              x="4"
+                              y="7"
+                              width="20"
+                              height="17"
+                              rx="5"
+                              stroke="#1D201E"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <path
+                              d="M9.5 4.5 V8 M18.5 4.5 V8 M4.5 12 H23.5"
+                              stroke="#1D201E"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M10.5 17.5 C12.5 19.5, 14 20, 18.5 15.5"
+                              stroke="#6B9E43"
+                              strokeWidth="2.1"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </div>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
@@ -2262,7 +2334,40 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h1 className={T_TAB_TITLE}>My Fridge</h1>
+                    <div className="inline-flex items-center gap-2">
+                      <h1 className={T_TAB_TITLE}>My Fridge</h1>
+                      <svg
+                        viewBox="0 0 28 28"
+                        fill="none"
+                        aria-hidden="true"
+                        className="w-[24px] h-[24px] shrink-0"
+                      >
+                        <path
+                          d="M14 7.5 C14 4.5, 16.5 2.5, 20.5 2.5 C19.5 5.5, 17.5 7, 14 7.5"
+                          stroke="#6B9E43"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <rect
+                          x="7"
+                          y="8"
+                          width="14"
+                          height="17"
+                          rx="4"
+                          stroke="#1D201E"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M7.5 14 H20.5 M10.5 11 V12.2 M10.5 16.8 V19.8"
+                          stroke="#1D201E"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2372,7 +2477,36 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h1 className={T_TAB_TITLE}>What to Buy</h1>
+                    <div className="inline-flex items-center gap-2">
+                      <h1 className={T_TAB_TITLE}>What to Buy</h1>
+                      <svg
+                        viewBox="0 0 28 28"
+                        fill="none"
+                        aria-hidden="true"
+                        className="w-[24px] h-[24px] shrink-0"
+                      >
+                        <path
+                          d="M16 10.5 C16.5 7, 19.5 4.5, 23.5 4.5 C22.5 8, 20 10, 16 10.5"
+                          stroke="#6B9E43"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M6.5 11 H21.5 L20.2 21.5 C19.9 23.3, 18.4 24.5, 16.6 24.5 H11.4 C9.6 24.5, 8.1 23.3, 7.8 21.5 L6.5 11 Z"
+                          stroke="#1D201E"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M10.5 11 V8.8 C10.5 6.8, 12 5.5, 14 5.5 C15.4 5.5, 16.5 6.2, 17 7.3"
+                          stroke="#1D201E"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2475,7 +2609,42 @@ export default function FreshDateApp() {
                   {meSubScreen === "menu" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <h1 className={T_TAB_TITLE}>Me</h1>
+                        <div className="inline-flex items-center gap-2">
+                          <h1 className={T_TAB_TITLE}>Me</h1>
+                          <svg
+                            viewBox="0 0 28 28"
+                            fill="none"
+                            aria-hidden="true"
+                            className="w-[24px] h-[24px] shrink-0"
+                          >
+                            <path
+                              d="M14 7.5 C14.5 4.5, 17.5 2.5, 21.5 2.8 C20.5 5.8, 18 7.2, 14 7.5"
+                              stroke="#6B9E43"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <circle
+                              cx="14"
+                              cy="16.5"
+                              r="8"
+                              stroke="#1D201E"
+                              strokeWidth="1.9"
+                            />
+                            <path
+                              d="M11 15.2 V15.4 M17 15.2 V15.4"
+                              stroke="#1D201E"
+                              strokeWidth="2.3"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M11.2 18.6 C12.4 20.1, 15.6 20.1, 16.8 18.6"
+                              stroke="#6B9E43"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </div>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
