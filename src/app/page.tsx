@@ -58,7 +58,6 @@ const TILE_CLS = "bg-white rounded-[16px]";
 // 2. Editorial Typography Hierarchy (Left-aligned titles, VanillaX display heading)
 const T_PAGE_TITLE =
   "font-display-title text-[26px] font-semibold text-[#141715] tracking-[-0.015em] leading-tight";
-const T_PAGE_SUB = "text-[13px] font-normal text-[#7E837D] leading-relaxed";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -257,7 +256,7 @@ export default function FreshDateApp() {
 
   const [expandedMeal, setExpandedMeal] = useState<
     "Breakfast" | "Lunch" | "Dinner" | null
-  >("Breakfast");
+  >(null);
   const [recipeMealFilter, setRecipeMealFilter] = useState<
     "Breakfast" | "Lunch" | "Dinner"
   >("Breakfast");
@@ -1432,15 +1431,12 @@ export default function FreshDateApp() {
                 </button>
               </div>
 
-              <div className="space-y-2 pt-2">
+              <div className="pt-2">
                 <h1 className="font-display-title text-[30px] font-semibold text-[#141715] tracking-[-0.02em] leading-[1.12]">
                   Stay Organized
                   <br />
                   with Ease
                 </h1>
-                <p className={T_PAGE_SUB}>
-                  Effortlessly track and manage your refrigerator inventory.
-                </p>
               </div>
 
               <div className={`${CARD_CLS} space-y-5 p-5`}>
@@ -1629,11 +1625,8 @@ export default function FreshDateApp() {
                 <div className="w-9" />
               </div>
 
-              <div className="space-y-1.5">
+              <div>
                 <h1 className={T_PAGE_TITLE}>Basic Settings</h1>
-                <p className={T_PAGE_SUB}>
-                  Personalize your weekly portions and meal recommendations.
-                </p>
               </div>
 
               <div className="space-y-5">
@@ -1694,13 +1687,8 @@ export default function FreshDateApp() {
                 >
                   {weekSubScreen === "overview" && (
                     <>
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <h1 className={T_PAGE_TITLE}>My Week</h1>
-                          <p className={`${T_PAGE_SUB} mt-0.5`}>
-                            Plan dining out to avoid overbuying
-                          </p>
-                        </div>
+                      <div className="flex items-center justify-between">
+                        <h1 className={T_PAGE_TITLE}>My Week</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
@@ -1880,9 +1868,6 @@ export default function FreshDateApp() {
 
                       <div>
                         <h1 className={T_PAGE_TITLE}>Recipes</h1>
-                        <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Matched to your fridge · Swipe left to remove
-                        </p>
                       </div>
 
                       <div className={FRIDGE_FRAME_CLS}>
@@ -2134,13 +2119,8 @@ export default function FreshDateApp() {
                   transition={{ duration: 0.22, ease: IOS_EASE }}
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h1 className={T_PAGE_TITLE}>My Fridge</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Expiry countdown · {urgentCount} expiring soon
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <h1 className={T_PAGE_TITLE}>My Fridge</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2249,15 +2229,8 @@ export default function FreshDateApp() {
                   transition={{ duration: 0.22, ease: IOS_EASE }}
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h1 className={T_PAGE_TITLE}>What to Buy</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        For {Math.max(0, 21 - weeklyAbsencesCount)} home meals ·{" "}
-                        {fridgeItems.reduce((s, i) => s + i.servings, 0)} in
-                        fridge
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <h1 className={T_PAGE_TITLE}>What to Buy</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2362,13 +2335,8 @@ export default function FreshDateApp() {
                 >
                   {meSubScreen === "menu" && (
                     <>
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <h1 className={T_PAGE_TITLE}>Me</h1>
-                          <p className={`${T_PAGE_SUB} mt-0.5`}>
-                            Preferences &amp; household settings
-                          </p>
-                        </div>
+                      <div className="flex items-center justify-between">
+                        <h1 className={T_PAGE_TITLE}>Me</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
@@ -2463,9 +2431,6 @@ export default function FreshDateApp() {
 
                       <div>
                         <h1 className={T_PAGE_TITLE}>Profile</h1>
-                        <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Your dietary &amp; household overview
-                        </p>
                       </div>
 
                       <div className="space-y-5 flex-1 flex flex-col">
@@ -2548,9 +2513,6 @@ export default function FreshDateApp() {
 
                       <div>
                         <h1 className={T_PAGE_TITLE}>Edit Profile</h1>
-                        <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Update portions, allergens &amp; alerts
-                        </p>
                       </div>
 
                       <div className="space-y-5 flex-1 flex flex-col">
@@ -2847,9 +2809,6 @@ export default function FreshDateApp() {
 
                       <div>
                         <h1 className={T_PAGE_TITLE}>Add to Fridge</h1>
-                        <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Scan a barcode, take a photo, or pick manually
-                        </p>
                       </div>
 
                       <div className="space-y-5 flex-1 flex flex-col">
@@ -3127,9 +3086,6 @@ export default function FreshDateApp() {
 
                       <div>
                         <h1 className={T_PAGE_TITLE}>Manual Entry</h1>
-                        <p className={`${T_PAGE_SUB} mt-0.5`}>
-                          Search or browse groceries to add
-                        </p>
                       </div>
 
                       <div className={`${FRIDGE_FRAME_CLS} justify-between`}>
@@ -3399,9 +3355,6 @@ export default function FreshDateApp() {
                   <div className="flex-1 overflow-y-auto px-5 pt-4 pb-6 space-y-5 no-scrollbar">
                     <div>
                       <h1 className={T_PAGE_TITLE}>Browse Foods</h1>
-                      <p className={`${T_PAGE_SUB} mt-0.5`}>
-                        Pick options to fill your weekly portions
-                      </p>
                     </div>
 
                     {/* Search + Quick Custom Add */}
