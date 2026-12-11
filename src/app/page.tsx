@@ -130,6 +130,9 @@ export default function FreshDateApp() {
   const [lastZoneByName, setLastZoneByName] = useState<
     Record<string, StorageZone>
   >({});
+  const [recentAddedCounts, setRecentAddedCounts] = useState<
+    Record<string, number>
+  >({});
   const [editingFridgeItem, setEditingFridgeItem] =
     useState<FridgeItem | null>(null);
   const [collapsedFridgeZones, setCollapsedFridgeZones] = useState<{
@@ -746,12 +749,10 @@ export default function FreshDateApp() {
       return [newItem, ...prev];
     });
 
-    setSelectedCatalogItem(null);
-    setUploadedPhotoUrl(null);
-    setImportScreen("closed");
-    if (activeTab !== "list") {
-      setActiveTab("fridge");
-    }
+    setRecentAddedCounts((prev) => ({
+      ...prev,
+      [item.id]: (prev[item.id] || 0) + 1,
+    }));
     notify(`Added 1x ${item.name}`);
   };
 
@@ -3153,13 +3154,32 @@ export default function FreshDateApp() {
                     <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] pb-[max(28px,env(safe-area-inset-bottom))] space-y-4 no-scrollbar flex flex-col">
                       <div className="flex items-center justify-between">
                         <button
-                          onClick={() => setImportScreen("closed")}
+                          onClick={() => {
+                            setRecentAddedCounts({});
+                            setImportScreen("closed");
+                          }}
                           className={BTN_ICON_CIRCLE}
                           aria-label="Back"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
-                        <div className="w-9" />
+                        {Object.keys(recentAddedCounts).length > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setRecentAddedCounts({});
+                              setImportScreen("closed");
+                              if (activeTab !== "list") {
+                                setActiveTab("fridge");
+                              }
+                            }}
+                            className="h-9 px-4 rounded-full bg-[#F3F4F1] hover:bg-[#EAECE7] active:scale-95 text-[13px] font-semibold text-[#141715] transition cursor-pointer"
+                          >
+                            Done
+                          </button>
+                        ) : (
+                          <div className="w-9" />
+                        )}
                       </div>
 
                       <div>
@@ -3211,21 +3231,39 @@ export default function FreshDateApp() {
                             Recent Entries
                           </div>
                           <div className="flex flex-wrap gap-2">
-                            {RECENT_ENTRIES.map((item) => (
-                              <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => quickAddRecentEntry(item)}
-                                className="bg-[#F6F7F5] hover:bg-[#EFF1EC] active:scale-[0.98] rounded-full pl-1.5 pr-3 py-1 inline-flex items-center gap-1.5 transition cursor-pointer"
-                              >
-                                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
-                                  {item.emoji}
-                                </span>
-                                <span className="text-[12px] font-medium text-[#5C615B]">
-                                  {item.name}
-                                </span>
-                              </button>
-                            ))}
+                            {RECENT_ENTRIES.map((item) => {
+                              const addedCount = recentAddedCounts[item.id] || 0;
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onClick={() => quickAddRecentEntry(item)}
+                                  className={`active:scale-[0.96] rounded-full pl-1.5 pr-3 py-1 inline-flex items-center gap-1.5 transition cursor-pointer ${
+                                    addedCount > 0
+                                      ? "bg-[#EEF5E8] hover:bg-[#E5F0DC]"
+                                      : "bg-[#F6F7F5] hover:bg-[#EFF1EC]"
+                                  }`}
+                                >
+                                  <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[13px] shrink-0">
+                                    {item.emoji}
+                                  </span>
+                                  <span
+                                    className={`text-[12px] font-medium ${
+                                      addedCount > 0
+                                        ? "text-[#141715]"
+                                        : "text-[#5C615B]"
+                                    }`}
+                                  >
+                                    {item.name}
+                                  </span>
+                                  {addedCount > 0 && (
+                                    <span className="text-[11px] font-semibold text-[#5E8D3B] ml-0.5">
+                                      +{addedCount}
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
