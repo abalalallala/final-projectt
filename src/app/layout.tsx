@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Righteous } from "next/font/google";
 import "./globals.css";
 
 const vanillaDisplay = localFont({
@@ -7,6 +8,13 @@ const vanillaDisplay = localFont({
   weight: "600",
   style: "normal",
   variable: "--font-vanilla",
+  display: "swap",
+});
+
+const bayerDisplay = Righteous({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bayer",
   display: "swap",
 });
 
@@ -36,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={vanillaDisplay.variable}>
+    <html lang="en" className={`${vanillaDisplay.variable} ${bayerDisplay.variable}`}>
       <body className="antialiased selection:bg-[#94C060]/30">{children}</body>
     </html>
   );

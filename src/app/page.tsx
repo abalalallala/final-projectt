@@ -55,9 +55,11 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Left-aligned titles, VanillaX display heading)
+// 2. Editorial Typography Hierarchy (Left-aligned titles, VanillaX & Bauhaus geometric display headings)
 const T_PAGE_TITLE =
   "font-display-title text-[26px] font-semibold text-[#141715] tracking-[-0.015em] leading-tight";
+const T_TAB_TITLE =
+  "font-bayer-title lowercase text-[28px] font-normal text-[#141715] tracking-[0.005em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
@@ -995,14 +997,72 @@ export default function FreshDateApp() {
 
           {!readOnly && (
             <div className="pt-2.5">
-              <input
-                type="range"
-                min={50}
-                max={90}
-                value={weightKg}
-                onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="w-full vernier-slider"
-              />
+              {(() => {
+                const pct = ((weightKg - 50) / 40) * 100;
+                return (
+                  <div className="relative h-8 flex items-center">
+                    {/* Clean Slider Track */}
+                    <div className="w-full h-1 rounded-full bg-[#E5E7E2] overflow-hidden">
+                      <div
+                        style={{ width: `${pct}%` }}
+                        className="h-full bg-[#C7D7B7] rounded-full"
+                      />
+                    </div>
+
+                    {/* Minimalist Tiny Fridge Thumb */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        left: `calc(${pct}% - ${(pct / 100) * 24}px)`,
+                      }}
+                      className="pointer-events-none absolute top-1/2 -translate-y-1/2 w-[24px] h-[28px] rounded-[7px] bg-[#181B19] border-[2.5px] border-white shadow-[0_2px_8px_rgba(0,0,0,0.2)] flex items-center justify-center"
+                    >
+                      <svg
+                        viewBox="0 0 18 22"
+                        fill="none"
+                        className="w-[15px] h-[19px]"
+                      >
+                        <line
+                          x1="2"
+                          y1="8.5"
+                          x2="16"
+                          y2="8.5"
+                          stroke="#FFFFFF"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                        />
+                        <rect
+                          x="4.2"
+                          y="3.4"
+                          width="1.6"
+                          height="3.2"
+                          rx="0.8"
+                          fill="#FFFFFF"
+                        />
+                        <rect
+                          x="4.2"
+                          y="11"
+                          width="1.6"
+                          height="5.4"
+                          rx="0.8"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    </div>
+
+                    {/* Full-Hit-Area Native Range Input */}
+                    <input
+                      type="range"
+                      min={50}
+                      max={90}
+                      value={weightKg}
+                      onChange={(e) => setWeightKg(Number(e.target.value))}
+                      aria-label="Current Weight"
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                    />
+                  </div>
+                );
+              })()}
             </div>
           )}
         </div>
@@ -1492,10 +1552,10 @@ export default function FreshDateApp() {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(44px,env(safe-area-inset-top))] md:pt-8 pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
+            className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] md:pt-4 pb-[max(32px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent relative overflow-hidden"
           >
             {/* Centered Iconic Brand Lockup + Tighter 3-Feature Overview */}
-            <div className="relative z-10 mt-6 mb-auto flex flex-col items-center">
+            <div className="relative z-10 my-auto pb-4 flex flex-col items-center">
               <div className="text-center">
                 <h1 className="font-display-title text-[42px] font-semibold text-[#1D201E] tracking-[-0.025em] leading-[1.06]">
                   <span className="block">
@@ -1670,7 +1730,7 @@ export default function FreshDateApp() {
                   {weekSubScreen === "overview" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <h1 className={T_PAGE_TITLE}>My Week</h1>
+                        <h1 className={T_TAB_TITLE}>My Week</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}
@@ -2102,7 +2162,7 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h1 className={T_PAGE_TITLE}>My Fridge</h1>
+                    <h1 className={T_TAB_TITLE}>My Fridge</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2212,7 +2272,7 @@ export default function FreshDateApp() {
                   className="flex-1 flex flex-col px-5 pt-1 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h1 className={T_PAGE_TITLE}>What to Buy</h1>
+                    <h1 className={T_TAB_TITLE}>What to Buy</h1>
                     <button
                       onClick={() => setImportScreen("hub")}
                       className={BTN_ICON_CIRCLE}
@@ -2315,7 +2375,7 @@ export default function FreshDateApp() {
                   {meSubScreen === "menu" && (
                     <>
                       <div className="flex items-center justify-between">
-                        <h1 className={T_PAGE_TITLE}>Me</h1>
+                        <h1 className={T_TAB_TITLE}>Me</h1>
                         <button
                           onClick={() => setImportScreen("hub")}
                           className={BTN_ICON_CIRCLE}

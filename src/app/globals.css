@@ -32,6 +32,11 @@ textarea {
   font-synthesis-weight: none;
 }
 
+.font-bayer-title {
+  font-family: var(--font-bayer), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+  font-synthesis-weight: none;
+}
+
 html,
 body {
   margin: 0;
