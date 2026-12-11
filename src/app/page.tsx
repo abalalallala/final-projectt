@@ -3549,36 +3549,6 @@ export default function FreshDateApp() {
                             )}
                           </div>
 
-                          <div className={`${CARD_CLS} py-3 space-y-2.5`}>
-                            <span className={T_ITEM_NAME}>Category</span>
-                            <div className="bg-white p-1 rounded-full grid grid-cols-4 gap-0.5">
-                              {(
-                                [
-                                  { value: "Staples", label: "Staples" },
-                                  { value: "Produce", label: "Produce" },
-                                  { value: "Protein", label: "Protein" },
-                                  {
-                                    value: "Drinks & Condiments",
-                                    label: "Drinks",
-                                  },
-                                ] as const
-                              ).map((cat) => (
-                                <button
-                                  key={cat.value}
-                                  type="button"
-                                  onClick={() => setDraftCategory(cat.value)}
-                                  className={
-                                    draftCategory === cat.value
-                                      ? "py-1 rounded-full bg-[#181B19] text-white text-[11.5px] font-semibold cursor-pointer transition"
-                                      : "py-1 rounded-full text-[11.5px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
-                                  }
-                                >
-                                  {cat.label}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-
                           <div
                             className={`${CARD_CLS} py-3 flex items-center justify-between`}
                           >
