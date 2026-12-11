@@ -59,7 +59,7 @@ const TILE_CLS = "bg-white rounded-[16px]";
 const T_PAGE_TITLE =
   "font-display-title text-[26px] font-semibold text-[#141715] tracking-[-0.015em] leading-tight";
 const T_TAB_TITLE =
-  "font-bayer-title lowercase text-[28px] font-normal text-[#141715] tracking-[0.005em] leading-tight";
+  "font-cooper-title text-[30px] font-bold text-[#141715] tracking-[-0.01em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";

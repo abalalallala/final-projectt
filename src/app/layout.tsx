@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Righteous } from "next/font/google";
+import { Oleo_Script_Swash_Caps } from "next/font/google";
 import "./globals.css";
 
 const vanillaDisplay = localFont({
@@ -11,10 +11,10 @@ const vanillaDisplay = localFont({
   display: "swap",
 });
 
-const bayerDisplay = Righteous({
+const cooperDisplay = Oleo_Script_Swash_Caps({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bayer",
+  weight: "700",
+  variable: "--font-cooper",
   display: "swap",
 });
 
@@ -44,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${vanillaDisplay.variable} ${bayerDisplay.variable}`}>
+    <html lang="en" className={`${vanillaDisplay.variable} ${cooperDisplay.variable}`}>
       <body className="antialiased selection:bg-[#94C060]/30">{children}</body>
     </html>
   );
