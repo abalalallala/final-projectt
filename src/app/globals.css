@@ -14,17 +14,6 @@
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
-html,
-body,
-input,
-select,
-option,
-button,
-textarea {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
 }
 
 html,
@@ -34,8 +23,21 @@ body {
   min-height: 100dvh;
   background-color: #FFFFFF;
   color: #141715;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+}
+
+/* Signature Digital Mosaic Display Font (Smart Fridge Telemetry Personality) */
+.font-digital {
+  font-family: var(--font-doto), var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variation-settings: "ROND" 0;
+}
+
+/* Precision Monospace Secondary / Data Readout Font */
+.font-mono-tech {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .app-gradient-bg {

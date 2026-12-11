@@ -48,21 +48,22 @@ type MeSubScreen = "menu" | "profile_view" | "profile_edit";
 const IOS_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 // ============================================================================
-// MINIMALIST EDITORIAL DESIGN SYSTEM (Pure White Canvas, Borderless Tonal Hierarchy)
+// MINIMALIST DATA-DRIVEN DESIGN SYSTEM (Digital Mosaic Titles + Mono Telemetry)
 // ============================================================================
 const FRIDGE_FRAME_CLS = "space-y-3.5 flex-1 flex flex-col";
-const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
-const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
+const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3 -mx-2";
+const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative -mx-2";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Left-aligned titles, crisp weight contrast)
+// 2. Editorial Typography Hierarchy (Digital Mosaic Display + Precision Monospace)
 const T_PAGE_TITLE =
-  "text-[24px] font-bold text-[#141715] tracking-[-0.02em] leading-tight";
-const T_PAGE_SUB = "text-[13px] font-normal text-[#7E837D] leading-relaxed";
+  "font-digital text-[30px] font-extrabold text-[#141715] tracking-[-0.02em] leading-[1.08]";
+const T_PAGE_SUB =
+  "font-mono-tech text-[11.5px] font-normal text-[#7E837D] tracking-[-0.01em] leading-relaxed";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
-const T_META = "text-[12px] font-normal text-[#8D928B]";
+const T_META = "font-mono-tech text-[11.5px] font-normal text-[#8D928B]";
 
 // 3. Minimalist Unified Button System (Unpressed buttons are never black; pressed/selected states turn charcoal)
 const BTN_PRIMARY =
@@ -979,7 +980,7 @@ export default function FreshDateApp() {
             })}
           </div>
 
-          <div className="flex justify-between text-[10px] text-[#8D928B] font-medium pt-1.5 px-1">
+          <div className="flex justify-between font-mono-tech text-[10px] text-[#8D928B] font-medium pt-1.5 px-1">
             {[55, 60, 65, 70, 75].map((num) => (
               <span
                 key={num}
@@ -1140,14 +1141,16 @@ export default function FreshDateApp() {
             >
               {calendarRange === "week" && (
                 <span
-                  className={`text-[10px] font-medium ${
+                  className={`font-mono-tech text-[10px] font-medium ${
                     isSelected ? "text-white/70" : "text-[#8D928B]"
                   }`}
                 >
                   {d.dayName}
                 </span>
               )}
-              <span className="text-[13px] font-semibold mt-0.5">{d.date}</span>
+              <span className="font-mono-tech text-[13px] font-semibold mt-0.5">
+                {d.date}
+              </span>
               <div className="mt-1.5 flex items-center gap-[3px]">
                 {slots.map((s, idx) => (
                   <span
@@ -1174,7 +1177,7 @@ export default function FreshDateApp() {
   // Minimalist Dietary Preferences Section (Clear Outside Header + Medium Row Labels)
   const renderDietaryDropdownsWithOther = () => (
     <div className="space-y-2">
-      <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+      <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
         Dietary Preferences
       </div>
       <div className={`${CARD_CLS} space-y-3.5`}>
@@ -1286,7 +1289,7 @@ export default function FreshDateApp() {
       <button type="button" onClick={onDecrement} className={BTN_STEPPER}>
         -
       </button>
-      <span className="min-w-[18px] text-center text-[12px] font-semibold text-[#141715]">
+      <span className="min-w-[18px] text-center font-mono-tech text-[12px] font-semibold text-[#141715]">
         {value}
       </span>
       <button type="button" onClick={onIncrement} className={BTN_STEPPER}>
@@ -1312,7 +1315,7 @@ export default function FreshDateApp() {
             <div className={`${T_ITEM_NAME} leading-snug truncate`}>
               {item.name}
             </div>
-            <div className="text-[11px] text-[#8D928B] mt-0.5 truncate">
+            <div className="font-mono-tech text-[11px] text-[#8D928B] mt-0.5 truncate">
               {item.category} · {item.dateAdded}
             </div>
           </div>
@@ -1328,7 +1331,7 @@ export default function FreshDateApp() {
           {/* Fixed-width urgent slot keeps every stepper aligned on the exact same vertical axis */}
           <span
             aria-hidden={!vis.isUrgent}
-            className={`text-[14px] font-bold w-3 text-center shrink-0 ${
+            className={`font-mono-tech text-[14px] font-bold w-3 text-center shrink-0 ${
               vis.isCritical
                 ? "text-[#D6453A]"
                 : vis.isUrgent
@@ -1340,7 +1343,7 @@ export default function FreshDateApp() {
           </span>
 
           <div
-            className={`w-10 h-10 rounded-full bg-white text-[12px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
+            className={`w-10 h-10 rounded-full bg-white font-mono-tech text-[11.5px] font-semibold flex items-center justify-center shrink-0 ${vis.textColor}`}
           >
             {vis.label}
           </div>
@@ -1419,7 +1422,7 @@ export default function FreshDateApp() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#5C615B]">
+                  <span className="font-digital text-[15px] font-extrabold tracking-[0.06em] uppercase text-[#141715]">
                     FRESHDATE
                   </span>
                 </div>
@@ -1433,7 +1436,7 @@ export default function FreshDateApp() {
               </div>
 
               <div className="space-y-2 pt-2">
-                <h1 className="text-[28px] font-bold text-[#141715] tracking-[-0.025em] leading-[1.15]">
+                <h1 className="font-digital text-[32px] font-extrabold text-[#141715] tracking-[-0.02em] leading-[1.1]">
                   Stay Organized
                   <br />
                   with Ease
@@ -1519,7 +1522,7 @@ export default function FreshDateApp() {
             {/* Centered Iconic Brand Lockup + Clear 3-Feature Overview */}
             <div className="relative z-10 my-auto flex flex-col items-center py-6">
               <div className="text-center">
-                <h1 className="text-[42px] font-bold text-[#1D201E] tracking-[-0.035em] leading-[1.06]">
+                <h1 className="font-digital text-[44px] font-extrabold text-[#1D201E] tracking-[-0.025em] leading-[1.06]">
                   <span className="block">
                     W
                     <span className="relative inline-block">
@@ -1551,7 +1554,7 @@ export default function FreshDateApp() {
                   <span className="block">FreshDate</span>
                 </h1>
 
-                <p className="mt-3.5 text-[15px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
+                <p className="mt-3.5 font-mono-tech text-[13px] font-medium text-[#2A2E2B] tracking-[-0.01em]">
                   Buy only{" "}
                   <span className="text-[#6B9E43] font-semibold">
                     what you&apos;ll eat
@@ -1640,7 +1643,7 @@ export default function FreshDateApp() {
                 {renderVernierWeightCard(false)}
 
                 <div className="space-y-2">
-                  <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                  <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                     Household
                   </div>
                   <div className={`${CARD_CLS} flex items-center justify-between`}>
@@ -1719,7 +1722,7 @@ export default function FreshDateApp() {
                           <span className="text-[13px] font-medium text-[#5C615B]">
                             Total absences this {calendarRange}
                           </span>
-                          <span className="text-[13px] font-semibold text-[#141715] bg-white px-3 py-1 rounded-full">
+                          <span className="font-mono-tech text-[12px] font-semibold text-[#141715] bg-white px-3 py-1 rounded-full">
                             {totalAbsencesCount}{" "}
                             {totalAbsencesCount === 1 ? "meal" : "meals"}
                           </span>
@@ -1940,7 +1943,7 @@ export default function FreshDateApp() {
                             )}
                           </div>
 
-                          <div className="space-y-2">
+                          <div className="space-y-2 -mx-2">
                             <AnimatePresence initial={false}>
                               {recipesForCurrentMeal.map((r) => (
                                 <motion.div
@@ -2163,7 +2166,7 @@ export default function FreshDateApp() {
                     >
                       <div className="flex items-center gap-2">
                         <span className={T_CARD_TITLE}>Refrigerated</span>
-                        <span className="text-[12px] font-medium text-[#8D928B]">
+                        <span className="font-mono-tech text-[11.5px] font-medium text-[#8D928B]">
                           {refrigeratedItems.length}
                         </span>
                       </div>
@@ -2181,7 +2184,7 @@ export default function FreshDateApp() {
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.24, ease: IOS_EASE }}
-                          className="overflow-hidden"
+                          className="overflow-hidden -mx-2"
                         >
                           <div className="space-y-2.5">
                             {refrigeratedItems.map((item) =>
@@ -2206,7 +2209,7 @@ export default function FreshDateApp() {
                     >
                       <div className="flex items-center gap-2">
                         <span className={T_CARD_TITLE}>Frozen</span>
-                        <span className="text-[12px] font-medium text-[#8D928B]">
+                        <span className="font-mono-tech text-[11.5px] font-medium text-[#8D928B]">
                           {frozenItems.length}
                         </span>
                       </div>
@@ -2224,7 +2227,7 @@ export default function FreshDateApp() {
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.24, ease: IOS_EASE }}
-                          className="overflow-hidden"
+                          className="overflow-hidden -mx-2"
                         >
                           <div className="space-y-2.5">
                             {frozenItems.map((item) =>
@@ -2291,12 +2294,12 @@ export default function FreshDateApp() {
                       return (
                         <div
                           key={catKey}
-                          className="bg-[#F6F7F5] rounded-[22px] p-4 space-y-3"
+                          className="bg-[#F6F7F5] rounded-[22px] p-4 space-y-3 -mx-2"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <div className={T_CARD_TITLE}>{catKey}</div>
-                              <div className="text-[12px] text-[#8D928B] mt-0.5">
+                              <div className="font-mono-tech text-[11px] text-[#8D928B] mt-0.5">
                                 {quotaInfo.totalInFridge} in fridge ·{" "}
                                 {isStocked
                                   ? "All set this week"
@@ -2306,15 +2309,15 @@ export default function FreshDateApp() {
 
                             <div className="text-right shrink-0">
                               {isStocked ? (
-                                <span className="text-[13px] font-semibold text-[#5E8D3B]">
+                                <span className="font-mono-tech text-[12px] font-semibold text-[#5E8D3B]">
                                   Stocked ✓
                                 </span>
                               ) : (
                                 <>
-                                  <div className="text-[17px] font-bold text-[#141715] tracking-tight leading-tight">
+                                  <div className="font-mono-tech text-[16px] font-semibold text-[#141715] tracking-tight leading-tight">
                                     {quotaInfo.quotaText}
                                   </div>
-                                  <div className="text-[10.5px] font-medium text-[#8D928B] mt-0.5">
+                                  <div className="font-mono-tech text-[10px] font-medium text-[#8D928B] mt-0.5">
                                     missing
                                   </div>
                                 </>
@@ -2380,7 +2383,7 @@ export default function FreshDateApp() {
                       <div className={FRIDGE_FRAME_CLS}>
                         <div
                           onClick={() => setMeSubScreen("profile_view")}
-                          className="bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[22px] p-4 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
+                          className="bg-[#F6F7F5] hover:bg-[#EFF1EC] rounded-[22px] p-4 -mx-2 flex items-center justify-between cursor-pointer active:scale-[0.99] transition"
                         >
                           <div className="flex items-center gap-3.5">
                             <div className="w-13 h-13 rounded-full bg-white flex items-center justify-center text-2xl shrink-0">
@@ -2390,10 +2393,10 @@ export default function FreshDateApp() {
                               <h2 className="text-[16px] font-semibold text-[#141715]">
                                 Freshie
                               </h2>
-                              <p className="text-[12px] text-[#7E837D]">
+                              <p className="font-mono-tech text-[11px] text-[#7E837D]">
                                 {weightKg} kg · {dinersCount} Diner(s) · {effectiveFlavorPref}
                               </p>
-                              <p className="text-[11px] font-medium text-[#5E8D3B]">
+                              <p className="font-mono-tech text-[10.5px] font-medium text-[#5E8D3B]">
                                 Expiry Risk: Low · Share: 25%
                               </p>
                             </div>
@@ -2401,7 +2404,7 @@ export default function FreshDateApp() {
                           <ChevronRight className="w-4 h-4 text-[#A3A8A1]" />
                         </div>
 
-                        <div className="bg-[#F6F7F5] rounded-[22px] divide-y divide-[#E9EBE6] overflow-hidden">
+                        <div className="bg-[#F6F7F5] rounded-[22px] -mx-2 divide-y divide-[#E9EBE6] overflow-hidden">
                           {[
                             {
                               label: "Profile",
@@ -2578,7 +2581,7 @@ export default function FreshDateApp() {
                         {renderDietaryDropdownsWithOther()}
 
                         <div className="space-y-2">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                          <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                             Notifications
                           </div>
                           <div className={`${CARD_CLS} space-y-3.5`}>
@@ -2855,10 +2858,10 @@ export default function FreshDateApp() {
                       <div className="space-y-5 flex-1 flex flex-col">
                         {/* Unified Grouped Entry Methods Card */}
                         <div className="space-y-2">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                          <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                             Add Method
                           </div>
-                          <div className="bg-[#F6F7F5] rounded-[22px] divide-y divide-[#E9EBE6] overflow-hidden">
+                          <div className="bg-[#F6F7F5] rounded-[22px] -mx-2 divide-y divide-[#E9EBE6] overflow-hidden">
                             <button
                               type="button"
                               onClick={() => {
@@ -2908,7 +2911,7 @@ export default function FreshDateApp() {
 
                         {/* Calm Subordinate Recent Entries Food Pills (Unified with My Week) */}
                         <div className="space-y-2.5">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
+                          <div className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
                             Recent Entries
                           </div>
                           <div className="flex flex-wrap gap-2">
