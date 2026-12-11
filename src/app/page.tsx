@@ -85,6 +85,7 @@ export default function FreshDateApp() {
   // =========================================================================
   const [appStage, setAppStage] = useState<AppStage>("login");
   const [userEmail, setUserEmail] = useState("freshie@freshdate.app");
+  const [showEmailLoginSheet, setShowEmailLoginSheet] = useState(false);
 
   const [weightKg, setWeightKg] = useState(65);
   const [dinersCount, setDinersCount] = useState(1);
@@ -1387,102 +1388,183 @@ export default function FreshDateApp() {
           {/* Scrollable App Viewport */}
           <div className="relative w-full max-w-[480px] min-h-[100dvh] md:min-h-0 md:h-full md:overflow-y-auto md:pt-[42px] md:pb-[16px] mx-auto flex flex-col font-sans no-scrollbar">
         {/* ===================================================================
-            SCREEN 1: LOGIN PAGE (Minimalist Clean Editorial Hierarchy)
+            SCREEN 1: EDITORIAL MINIMALIST LANDING / LOGIN PAGE
            =================================================================== */}
         {appStage === "login" && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25, ease: IOS_EASE }}
-            className="flex-1 px-6 pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-transparent"
+            className="flex-1 px-6 pt-[max(20px,env(safe-area-inset-top))] md:pt-5 pb-[max(24px,env(safe-area-inset-bottom))] flex flex-col justify-between bg-white relative overflow-hidden"
           >
-            <div className="space-y-6">
-              <div className="flex items-center">
-                <div className="inline-flex items-center gap-1.5">
-                  <svg
-                    viewBox="0 0 32 20"
-                    fill="none"
-                    aria-hidden="true"
-                    className="w-5 h-3.5"
-                  >
-                    <path
-                      d="M15.5 17.5 C15.5 11.5, 19 5.5, 27.5 4.5 C25.5 10.5, 21.5 13.5, 15.5 13.5"
-                      stroke="#6B9E43"
-                      strokeWidth="2.3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M15.5 16 C14.5 11.5, 10.5 7.5, 4.5 8.5 C6.5 13, 10.5 15, 15.5 15"
-                      stroke="#1D201E"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="text-[12px] font-bold tracking-[0.14em] uppercase text-[#5C615B]">
-                    FRESHDATE
-                  </span>
-                </div>
-              </div>
+            {/* Subtle Floating Tilted Architectural Ghost Tiles */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[17%] -right-[38px] w-[144px] h-[144px] rounded-[28px] bg-[#F7F8F6] rotate-[16deg]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[41%] -left-[46px] w-[132px] h-[132px] rounded-[26px] bg-[#F7F8F6] -rotate-[14deg]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[26%] -right-[26px] w-[136px] h-[136px] rounded-[28px] bg-[#F7F8F6] rotate-[15deg]"
+            />
 
-              <div className="pt-2">
-                <h1 className="font-display-title text-[30px] font-semibold text-[#141715] tracking-[-0.02em] leading-[1.12]">
-                  Stay Organized
+            {/* Top-Left Quiet Brand Wordmark */}
+            <div className="relative z-10 flex items-center">
+              <span className="font-display-title text-[22px] font-semibold text-[#181B19] tracking-[-0.02em] leading-none">
+                FreshDate
+              </span>
+            </div>
+
+            {/* Lower-Center Editorial Headline + Clean 3-Button Auth Stack */}
+            <div className="relative z-10 mt-auto flex flex-col">
+              <div className="text-center mb-7">
+                <h1 className="font-display-title text-[30px] font-semibold text-[#181B19] tracking-[-0.02em] leading-[1.18]">
+                  Your own
                   <br />
-                  with Ease
+                  Smart Fridge
                 </h1>
               </div>
 
-              <div className={`${CARD_CLS} space-y-5 p-5`}>
-                <div>
-                  <label className="text-[12px] font-medium text-[#7E837D]">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    value={userEmail}
-                    onChange={(e) => setUserEmail(e.target.value)}
-                    className="w-full mt-1.5 px-4 py-3 rounded-[14px] bg-white text-[14px] text-[#141715] outline-none"
-                  />
-                </div>
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setAppStage("intro")}
+                  className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
+                >
+                  <svg
+                    viewBox="0 0 17 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="w-[14px] h-[17px] -mt-0.5"
+                  >
+                    <path d="M13.54 10.62c-.02-2.16 1.77-3.21 1.85-3.26-1.01-1.48-2.58-1.68-3.13-1.7-1.32-.14-2.6.79-3.27.79-.68 0-1.72-.77-2.83-.75-1.45.02-2.8.85-3.54 2.15-1.52 2.64-.39 6.53 1.08 8.67.72 1.04 1.58 2.21 2.71 2.17 1.09-.04 1.5-.7 2.82-.7 1.31 0 1.69.7 2.83.68 1.17-.02 1.91-1.06 2.62-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.31-.89-2.33-3.5zM11.39 4.24c.6-.73 1-1.74.89-2.74-.86.04-1.91.57-2.52 1.3-.55.64-1.03 1.67-.9 2.65.96.07 1.94-.49 2.53-1.21z" />
+                  </svg>
+                  <span>Continue with Apple</span>
+                </button>
 
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label className="text-[12px] font-medium text-[#7E837D]">
-                      Password
-                    </label>
+                <button
+                  type="button"
+                  onClick={() => setAppStage("intro")}
+                  className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2.5 transition cursor-pointer"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="w-[16px] h-[16px]"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                    />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowEmailLoginSheet(true)}
+                  className="w-full h-[50px] rounded-full bg-[#F4F5F3] hover:bg-[#EAECE7] active:scale-[0.985] text-[#181B19] text-[14.5px] font-medium inline-flex items-center justify-center transition cursor-pointer"
+                >
+                  Continue with Email
+                </button>
+              </div>
+
+              <p className="pt-4 text-center text-[11px] text-[#9BA099]">
+                By using FreshDate you agree to our{" "}
+                <span className="text-[#5C615B] font-medium">Terms</span> and{" "}
+                <span className="text-[#5C615B] font-medium">
+                  Privacy Policy
+                </span>
+              </p>
+            </div>
+
+            {/* Clean Slide-Up Sheet for Email Login */}
+            <AnimatePresence>
+              {showEmailLoginSheet && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: IOS_EASE }}
+                  onClick={() => setShowEmailLoginSheet(false)}
+                  className="fixed inset-0 max-w-[480px] mx-auto z-50 bg-black/30 backdrop-blur-xs flex items-end"
+                >
+                  <motion.div
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "100%" }}
+                    transition={{ duration: 0.26, ease: IOS_EASE }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-full bg-white rounded-t-[28px] p-6 pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 shadow-2xl"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h2 className="font-display-title text-[22px] font-semibold text-[#141715]">
+                        Sign in with Email
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => setShowEmailLoginSheet(false)}
+                        className={BTN_ICON_CIRCLE}
+                        aria-label="Close"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className={`${CARD_CLS} space-y-4 p-4`}>
+                      <div>
+                        <label className="text-[12px] font-medium text-[#7E837D]">
+                          Email
+                        </label>
+                        <input
+                          type="email"
+                          value={userEmail}
+                          onChange={(e) => setUserEmail(e.target.value)}
+                          className="w-full mt-1.5 px-4 py-3 rounded-[14px] bg-white text-[14px] text-[#141715] outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[12px] font-medium text-[#7E837D]">
+                          Password
+                        </label>
+                        <input
+                          type="password"
+                          defaultValue="••••••••••••"
+                          className="w-full mt-1.5 px-4 py-3 rounded-[14px] bg-white text-[14px] text-[#141715] outline-none"
+                        />
+                      </div>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => notify("Password reset link sent")}
-                      className="text-[12px] font-medium text-[#8D928B] hover:text-[#141715] cursor-pointer"
+                      onClick={() => {
+                        setShowEmailLoginSheet(false);
+                        setAppStage("intro");
+                      }}
+                      className="w-full h-[50px] rounded-full bg-[#1C1D1C] hover:bg-[#2A2C2A] active:scale-[0.985] text-white text-[14.5px] font-medium transition cursor-pointer"
                     >
-                      Forgot?
+                      Continue
                     </button>
-                  </div>
-                  <input
-                    type="password"
-                    defaultValue="••••••••••••"
-                    className="w-full mt-1.5 px-4 py-3 rounded-[14px] bg-white text-[14px] text-[#141715] outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-6">
-              <button
-                onClick={() => setAppStage("intro")}
-                className={`w-full ${BTN_PRIMARY}`}
-              >
-                Continue with email
-              </button>
-              <button
-                onClick={() => setAppStage("intro")}
-                className={`w-full ${BTN_SECONDARY}`}
-              >
-                Create a new account
-              </button>
-            </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         )}
 
