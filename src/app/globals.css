@@ -28,10 +28,9 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Signature Digital Mosaic Display Font (Smart Fridge Telemetry Personality) */
+/* Signature Solid Pixel-Block Display Font (Inspired by Tronica Mono / Bitmap Editorial) */
 .font-digital {
-  font-family: var(--font-doto), var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-variation-settings: "ROND" 0;
+  font-family: var(--font-pixelify), var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 /* Precision Monospace Secondary / Data Readout Font */

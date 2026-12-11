@@ -55,9 +55,9 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3 -mx-2";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative -mx-2";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Digital Mosaic Display + Precision Monospace)
+// 2. Editorial Typography Hierarchy (Solid Pixel-Bitmap Display + Precision Monospace)
 const T_PAGE_TITLE =
-  "font-digital text-[30px] font-extrabold text-[#141715] tracking-[-0.02em] leading-[1.08]";
+  "font-digital text-[30px] font-semibold text-[#141715] tracking-[-0.01em] leading-[1.06]";
 const T_PAGE_SUB =
   "font-mono-tech text-[11.5px] font-normal text-[#7E837D] tracking-[-0.01em] leading-relaxed";
 const T_CARD_TITLE =
@@ -1422,7 +1422,7 @@ export default function FreshDateApp() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="font-digital text-[15px] font-extrabold tracking-[0.06em] uppercase text-[#141715]">
+                  <span className="font-digital text-[15px] font-semibold tracking-[0.06em] uppercase text-[#141715]">
                     FRESHDATE
                   </span>
                 </div>
@@ -1436,7 +1436,7 @@ export default function FreshDateApp() {
               </div>
 
               <div className="space-y-2 pt-2">
-                <h1 className="font-digital text-[32px] font-extrabold text-[#141715] tracking-[-0.02em] leading-[1.1]">
+                <h1 className="font-digital text-[32px] font-semibold text-[#141715] tracking-[-0.01em] leading-[1.08]">
                   Stay Organized
                   <br />
                   with Ease
@@ -1522,7 +1522,7 @@ export default function FreshDateApp() {
             {/* Centered Iconic Brand Lockup + Clear 3-Feature Overview */}
             <div className="relative z-10 my-auto flex flex-col items-center py-6">
               <div className="text-center">
-                <h1 className="font-digital text-[44px] font-extrabold text-[#1D201E] tracking-[-0.025em] leading-[1.06]">
+                <h1 className="font-digital text-[44px] font-semibold text-[#1D201E] tracking-[-0.015em] leading-[1.04]">
                   <span className="block">
                     W
                     <span className="relative inline-block">

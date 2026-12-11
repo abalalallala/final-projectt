@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Doto, JetBrains_Mono } from "next/font/google";
+import { Pixelify_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const doto = Doto({
+const pixelifySans = Pixelify_Sans({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-doto",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-pixelify",
   display: "swap",
 });
 
@@ -42,7 +42,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${doto.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${pixelifySans.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="antialiased selection:bg-[#94C060]/30">{children}</body>
     </html>
   );
