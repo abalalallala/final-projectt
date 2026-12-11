@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: "FRESHDATE — Fridge-Centered Smart Shopping & Meal Intervention",
   description:
     "Track refrigerator freshness, sync social dining plans, and intervene before overbuying to eliminate food waste at its source.",
+  icons: {
+    icon: [{ url: "/icon?v=4", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/apple-icon?v=4", sizes: "180x180", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

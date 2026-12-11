@@ -16,68 +16,32 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 112,
+          borderRadius: 116,
           overflow: "hidden",
-          background:
-            "linear-gradient(145deg, #272D29 0%, #171B18 58%, #101311 100%)",
-          position: "relative",
+          background: "linear-gradient(135deg, #272C29 0%, #131614 100%)",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -100,
-            left: -100,
-            width: 440,
-            height: 440,
-            borderRadius: 999,
-            background:
-              "radial-gradient(circle, rgba(134,196,86,0.2) 0%, rgba(134,196,86,0) 70%)",
-          }}
-        />
-
-        {/* Ultra-Simple FreshDate Mark: Twin Calendar Rings + Crisp White 2-Door Fridge + Fresh Green Handles */}
+        {/* Exact match to Landing Page top-left FreshDate logo */}
         <svg
-          width="420"
-          height="420"
-          viewBox="0 0 512 512"
+          width="330"
+          height="330"
+          viewBox="0 0 28 28"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <rect x="184" y="54" width="32" height="68" rx="16" fill="#85C455" />
-          <rect x="296" y="54" width="32" height="68" rx="16" fill="#85C455" />
-          <rect
-            x="130"
-            y="96"
-            width="252"
-            height="340"
-            rx="68"
-            fill="#FFFFFF"
-          />
+          <rect x="9.5" y="2.2" width="2.4" height="4.8" rx="1.2" fill="#86C456" />
+          <rect x="16.1" y="2.2" width="2.4" height="4.8" rx="1.2" fill="#86C456" />
+          <rect x="6" y="5" width="16" height="20" rx="4.5" fill="#FFFFFF" />
           <line
-            x1="130"
-            y1="216"
-            x2="382"
-            y2="216"
+            x1="6"
+            y1="11.8"
+            x2="22"
+            y2="11.8"
             stroke="#181B19"
-            strokeWidth="18"
+            strokeWidth="1.6"
           />
-          <rect
-            x="178"
-            y="142"
-            width="20"
-            height="42"
-            rx="10"
-            fill="#7BC04B"
-          />
-          <rect
-            x="178"
-            y="256"
-            width="20"
-            height="86"
-            rx="10"
-            fill="#7BC04B"
-          />
+          <rect x="9.2" y="7.4" width="1.8" height="2.6" rx="0.9" fill="#7BC04B" />
+          <rect x="9.2" y="14.4" width="1.8" height="5.2" rx="0.9" fill="#7BC04B" />
         </svg>
       </div>
     ),
