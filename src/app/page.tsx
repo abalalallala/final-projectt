@@ -43,7 +43,7 @@ type AppStage = "login" | "intro" | "onboarding" | "main";
 type ActiveTab = "week" | "fridge" | "list" | "me";
 type ImportScreen = "closed" | "hub" | "scan" | "manual";
 type WeekSubScreen = "overview" | "recipes" | "details";
-type MeSubScreen = "menu" | "profile_view" | "profile_edit";
+type MeSubScreen = "menu" | "profile_view";
 
 const IOS_EASE: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
@@ -1404,21 +1404,21 @@ export default function FreshDateApp() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 flex items-center gap-2.5"
             >
-              <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#89C752] to-[#4A8B31] flex items-center justify-center shadow-[0_2px_8px_rgba(74,139,49,0.22)] shrink-0">
+              <div className="w-7 h-7 rounded-[9px] bg-gradient-to-br from-[#272C29] to-[#131614] flex items-center justify-center shadow-[0_2px_10px_rgba(20,23,21,0.22)] shrink-0">
                 <svg
                   viewBox="0 0 28 28"
                   fill="none"
                   aria-hidden="true"
                   className="w-[18px] h-[18px]"
                 >
-                  {/* Calendar binding rings */}
+                  {/* Fresh sage calendar binding rings */}
                   <rect
                     x="9.5"
                     y="2.2"
                     width="2.2"
                     height="4.4"
                     rx="1.1"
-                    fill="#EBF7DC"
+                    fill="#86C456"
                   />
                   <rect
                     x="16.3"
@@ -1426,9 +1426,9 @@ export default function FreshDateApp() {
                     width="2.2"
                     height="4.4"
                     rx="1.1"
-                    fill="#EBF7DC"
+                    fill="#86C456"
                   />
-                  {/* Sculptural Fridge + Calendar Body */}
+                  {/* Crisp White Fridge + Calendar Body */}
                   <rect
                     x="5.5"
                     y="4.8"
@@ -1442,16 +1442,16 @@ export default function FreshDateApp() {
                     y1="11.2"
                     x2="22.5"
                     y2="11.2"
-                    stroke="#5DA33B"
-                    strokeWidth="1.4"
+                    stroke="#181B19"
+                    strokeWidth="1.35"
                   />
-                  {/* Minimal 3x2 calendar grid dots inside lower chamber */}
-                  <circle cx="10.2" cy="15.4" r="1.4" fill="#5DA33B" />
-                  <circle cx="14" cy="15.4" r="1.4" fill="#5DA33B" />
-                  <circle cx="17.8" cy="15.4" r="1.4" fill="#95C967" />
-                  <circle cx="10.2" cy="19.8" r="1.4" fill="#95C967" />
-                  <circle cx="14" cy="19.8" r="1.4" fill="#DCE5D4" />
-                  <circle cx="17.8" cy="19.8" r="1.4" fill="#DCE5D4" />
+                  {/* Minimal 3x2 freshness calendar dots */}
+                  <circle cx="10.2" cy="15.4" r="1.4" fill="#6AA83F" />
+                  <circle cx="14" cy="15.4" r="1.4" fill="#6AA83F" />
+                  <circle cx="17.8" cy="15.4" r="1.4" fill="#9ACE6F" />
+                  <circle cx="10.2" cy="19.8" r="1.4" fill="#9ACE6F" />
+                  <circle cx="14" cy="19.8" r="1.4" fill="#DCE0D9" />
+                  <circle cx="17.8" cy="19.8" r="1.4" fill="#DCE0D9" />
                 </svg>
               </div>
               <span className="font-display-title text-[20px] font-semibold not-italic text-[#141715] tracking-[-0.02em] leading-none">
@@ -2838,7 +2838,7 @@ export default function FreshDateApp() {
                             },
                             {
                               label: "Settings",
-                              action: () => setMeSubScreen("profile_edit"),
+                              action: () => setMeSubScreen("profile_view"),
                             },
                           ].map((row, idx) => (
                             <button
@@ -2859,88 +2859,9 @@ export default function FreshDateApp() {
                     <>
                       <div className="flex items-center justify-between">
                         <button
-                          onClick={() => setMeSubScreen("menu")}
-                          className={BTN_ICON_CIRCLE}
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                        </button>
-                        <div className="w-9" />
-                      </div>
-
-                      <div>
-                        <h1 className={T_PAGE_TITLE}>Profile</h1>
-                      </div>
-
-                      <div className="space-y-5 flex-1 flex flex-col">
-                        {renderVernierWeightCard(true)}
-
-                        <div className="space-y-2">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
-                            Household
-                          </div>
-                          <div
-                            className={`${CARD_CLS} flex items-center justify-between`}
-                          >
-                            <span className="text-[14px] font-medium text-[#141715]">
-                              Number of Diners
-                            </span>
-                            <span className="text-[14px] font-semibold text-[#141715]">
-                              {dinersCount}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="space-y-2">
-                          <div className="px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8D928B]">
-                            Dietary Preferences
-                          </div>
-                          <div className={`${CARD_CLS} space-y-3.5`}>
-                            <div className="flex justify-between items-center">
-                              <span className="text-[14px] font-medium text-[#141715]">
-                                Foods to Avoid
-                              </span>
-                              <span className={T_META}>
-                                {effectiveAvoidFoods}
-                              </span>
-                            </div>
-                            <div className="h-[1px] bg-[#E8EAE5]" />
-                            <div className="flex justify-between items-center">
-                              <span className="text-[14px] font-medium text-[#141715]">
-                                Allergens
-                              </span>
-                              <span className={T_META}>{effectiveAllergens}</span>
-                            </div>
-                            <div className="h-[1px] bg-[#E8EAE5]" />
-                            <div className="flex justify-between items-center">
-                              <span className="text-[14px] font-medium text-[#141715]">
-                                Flavor Preferences
-                              </span>
-                              <span className={T_META}>
-                                {effectiveFlavorPref}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="mt-auto pt-4">
-                          <button
-                            onClick={() => setMeSubScreen("profile_edit")}
-                            className={`w-full ${BTN_PRIMARY}`}
-                          >
-                            Edit Profile
-                          </button>
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  {meSubScreen === "profile_edit" && (
-                    <>
-                      <div className="flex items-center justify-between">
-                        <button
                           onClick={() => {
                             setOpenDropdownKey(null);
-                            setMeSubScreen("profile_view");
+                            setMeSubScreen("menu");
                           }}
                           className={BTN_ICON_CIRCLE}
                         >
@@ -2950,7 +2871,7 @@ export default function FreshDateApp() {
                       </div>
 
                       <div>
-                        <h1 className={T_PAGE_TITLE}>Edit Profile</h1>
+                        <h1 className={T_PAGE_TITLE}>Profile</h1>
                       </div>
 
                       <div className="space-y-5 flex-1 flex flex-col">
@@ -3050,7 +2971,7 @@ export default function FreshDateApp() {
                           <button
                             onClick={() => {
                               setOpenDropdownKey(null);
-                              setMeSubScreen("profile_view");
+                              setMeSubScreen("menu");
                               notify("Profile saved");
                             }}
                             className={`w-full ${BTN_PRIMARY}`}
