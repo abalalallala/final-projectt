@@ -2694,14 +2694,8 @@ export default function FreshDateApp() {
 
                   {/* Pure Category Portion Gaps (Auto-updates as groceries are imported) */}
                   <div className="flex-1 flex flex-col space-y-3">
-                    {(
-                      [
-                        "Staples",
-                        "Produce",
-                        "Protein",
-                        "Drinks & Condiments",
-                      ] as const
-                    ).map((catKey) => {
+                    {(["Staples", "Produce", "Protein"] as const).map(
+                      (catKey) => {
                       const quotaInfo = getCategoryDynamicQuota(catKey);
                       const isStocked = quotaInfo.netToBuy === 0;
                       const fillPct = isStocked
@@ -3488,17 +3482,13 @@ export default function FreshDateApp() {
                             )}
                           </div>
 
-                          <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-5 gap-0.5">
+                          <div className="bg-[#F6F7F5] p-1 rounded-full grid grid-cols-4 gap-1">
                             {(
                               [
                                 { value: "All", label: "All" },
                                 { value: "Staples", label: "Staples" },
                                 { value: "Produce", label: "Produce" },
                                 { value: "Protein", label: "Protein" },
-                                {
-                                  value: "Drinks & Condiments",
-                                  label: "Drinks",
-                                },
                               ] as const
                             ).map((cat) => (
                               <button
@@ -3506,8 +3496,8 @@ export default function FreshDateApp() {
                                 onClick={() => setManualCategory(cat.value)}
                                 className={
                                   manualCategory === cat.value
-                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[11.5px] font-semibold cursor-pointer transition"
-                                    : "py-1.5 rounded-full text-[11.5px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
+                                    ? "py-1.5 rounded-full bg-[#181B19] text-white text-[12px] font-semibold cursor-pointer transition"
+                                    : "py-1.5 rounded-full text-[12px] font-medium text-[#7E837D] hover:text-[#141715] cursor-pointer transition"
                                 }
                               >
                                 {cat.label}
