@@ -31,6 +31,7 @@ import {
   CATEGORY_WEEKLY_TARGETS,
   SUGGESTED_BASE_CATALOG,
   EXTRA_SUGGESTED_OPTIONS,
+  formatDateFromToday,
   SuggestedBaseItem,
   FridgeItem,
   CatalogItem,
@@ -257,7 +258,7 @@ export default function FreshDateApp() {
   const [weekSchedule, setWeekSchedule] = useState<DaySchedule[]>(
     INITIAL_WEEK_SCHEDULE
   );
-  const [selectedDate, setSelectedDate] = useState("01");
+  const [selectedDate, setSelectedDate] = useState("11");
 
   const [expandedMeal, setExpandedMeal] = useState<
     "Breakfast" | "Lunch" | "Dinner" | null
@@ -343,7 +344,7 @@ export default function FreshDateApp() {
   const visibleCalendarDays = useMemo(
     () =>
       calendarRange === "week"
-        ? weekSchedule.slice(0, 7)
+        ? weekSchedule.slice(5, 12) // Current week containing Fri Dec 11, 2026 (Sun 06 – Sat 12)
         : weekSchedule.slice(0, 31),
     [weekSchedule, calendarRange]
   );
@@ -360,7 +361,7 @@ export default function FreshDateApp() {
 
   const weeklyAbsencesCount = useMemo(() => {
     let count = 0;
-    weekSchedule.slice(0, 7).forEach((day) => {
+    weekSchedule.slice(5, 12).forEach((day) => {
       (["Breakfast", "Lunch", "Dinner"] as const).forEach((m) => {
         if (day.meals[m].status === "dining_out") count++;
       });
@@ -610,15 +611,6 @@ export default function FreshDateApp() {
     );
   };
 
-  const computeExpirationDate = (days: number) => {
-    const base = new Date(Date.UTC(2025, 11, 5)); // 2025-12-05 baseline
-    base.setUTCDate(base.getUTCDate() + days);
-    const yy = String(base.getUTCFullYear()).slice(-2);
-    const mm = String(base.getUTCMonth() + 1).padStart(2, "0");
-    const dd = String(base.getUTCDate()).padStart(2, "0");
-    return `${yy}-${mm}-${dd}`;
-  };
-
   const toggleFridgeItemZone = (id: string) => {
     setFridgeItems((prev) =>
       prev.map((item) => {
@@ -628,7 +620,7 @@ export default function FreshDateApp() {
         const nextDays = toFreezer
           ? item.frozenShelfLifeDays
           : item.shelfLifeDays;
-        const nextExpiration = computeExpirationDate(nextDays);
+        const nextExpiration = formatDateFromToday(nextDays);
         notify(
           `Moved ${item.name} to ${
             toFreezer ? "Frozen" : "Refrigerated"
@@ -697,8 +689,10 @@ export default function FreshDateApp() {
         recommendedZone: defaultZoneFilter,
         defaultShelfLifeRefrigerated: 7,
         defaultShelfLifeFrozen: 60,
-        dateAdded: "25-12-01",
-        expirationDate: "25-12-08",
+        dateAdded: formatDateFromToday(0),
+        expirationDate: formatDateFromToday(
+          defaultZoneFilter === "frozen" ? 60 : 7
+        ),
         storageGuide: "Keep sealed at recommended temperature.",
       },
       defaultZoneFilter
@@ -734,7 +728,7 @@ export default function FreshDateApp() {
         shelfLifeDays: selectedCatalogItem.defaultShelfLifeRefrigerated,
         frozenShelfLifeDays: selectedCatalogItem.defaultShelfLifeFrozen,
         dateAdded: selectedCatalogItem.dateAdded,
-        expirationDate: computeExpirationDate(draftShelfLife),
+        expirationDate: formatDateFromToday(draftShelfLife),
         storageTip: selectedCatalogItem.storageGuide,
       };
       return [newItem, ...prev];
@@ -972,8 +966,8 @@ export default function FreshDateApp() {
             daysLeft: it.shelfLifeDays,
             shelfLifeDays: it.shelfLifeDays,
             frozenShelfLifeDays: 90,
-            dateAdded: "25-12-01",
-            expirationDate: "25-12-08",
+            dateAdded: formatDateFromToday(0),
+            expirationDate: formatDateFromToday(it.shelfLifeDays),
             storageTip: "Keep sealed at recommended temperature.",
           });
         }
@@ -1146,7 +1140,7 @@ export default function FreshDateApp() {
     <div className={`${CARD_CLS} space-y-3.5`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className={T_CARD_TITLE}>December, 2025</span>
+          <span className={T_CARD_TITLE}>December, 2026</span>
         </div>
 
         {/* Clean Segmented Toggle */}
@@ -1184,6 +1178,12 @@ export default function FreshDateApp() {
       )}
 
       <div className="grid grid-cols-7 gap-1">
+        {calendarRange === "month" && (
+          <>
+            <div aria-hidden="true" />
+            <div aria-hidden="true" />
+          </>
+        )}
         {visibleCalendarDays.map((d) => {
           const isSelected = selectedDate === d.date;
           const slots = [
@@ -3600,7 +3600,7 @@ export default function FreshDateApp() {
                                 Expiration Date
                               </span>
                               <span className={T_META}>
-                                {computeExpirationDate(draftShelfLife)}
+                                {formatDateFromToday(draftShelfLife)}
                               </span>
                             </div>
                           </div>

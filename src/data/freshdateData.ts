@@ -79,7 +79,21 @@ export interface SuggestedBaseItem {
   unit: string;
 }
 
-// Realistic 7 total servings in My Fridge for 1 diner
+// Current date anchor: December 11, 2026 (Friday)
+export const APP_TODAY = { year: 2026, month: 12, day: 11 } as const;
+
+export function formatDateFromToday(offsetDays: number): string {
+  const d = new Date(
+    Date.UTC(APP_TODAY.year, APP_TODAY.month - 1, APP_TODAY.day)
+  );
+  d.setUTCDate(d.getUTCDate() + offsetDays);
+  const yy = String(d.getUTCFullYear()).slice(-2);
+  const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(d.getUTCDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
+}
+
+// Realistic 7 total servings in My Fridge for 1 diner (anchored to 2026-12-11)
 export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
   {
     id: "milk",
@@ -91,8 +105,8 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     daysLeft: 1,
     shelfLifeDays: 7,
     frozenShelfLifeDays: 30,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-06",
+    dateAdded: formatDateFromToday(-6),
+    expirationDate: formatDateFromToday(1), // 26-12-12
     storageTip: "Keep on the middle shelf at 3°C away from the fridge door.",
   },
   {
@@ -105,8 +119,8 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     daysLeft: 2,
     shelfLifeDays: 4,
     frozenShelfLifeDays: 60,
-    dateAdded: "25-12-04",
-    expirationDate: "25-12-07",
+    dateAdded: formatDateFromToday(-2),
+    expirationDate: formatDateFromToday(2), // 26-12-13
     storageTip: "Seal in an airtight bag; transfer to freezer if keeping past 48h.",
   },
   {
@@ -119,8 +133,8 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     daysLeft: 4,
     shelfLifeDays: 10,
     frozenShelfLifeDays: 90,
-    dateAdded: "25-12-03",
-    expirationDate: "25-12-09",
+    dateAdded: formatDateFromToday(-6),
+    expirationDate: formatDateFromToday(4), // 26-12-15
     storageTip: "Store in a breathable paper bag in the low-humidity drawer.",
   },
   {
@@ -133,8 +147,8 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     daysLeft: 150,
     shelfLifeDays: 3,
     frozenShelfLifeDays: 180,
-    dateAdded: "25-11-20",
-    expirationDate: "26-05-04",
+    dateAdded: formatDateFromToday(-30),
+    expirationDate: formatDateFromToday(150), // 27-05-10
     storageTip: "Thaw in the refrigerator 12 hours before cooking.",
   },
   {
@@ -147,13 +161,13 @@ export const INITIAL_FRIDGE_ITEMS: FridgeItem[] = [
     daysLeft: 180,
     shelfLifeDays: 1,
     frozenShelfLifeDays: 180,
-    dateAdded: "25-10-15",
-    expirationDate: "26-06-02",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(180), // 27-06-09
     storageTip: "Store at the back of the freezer where temperature stays steady.",
   },
 ];
 
-// Matches Screen #3 (Recent Entries)
+// Matches Screen #3 (Recent Entries — anchored to 2026-12-11)
 export const RECENT_ENTRIES: CatalogItem[] = [
   {
     id: "rec-milk",
@@ -163,8 +177,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 7,
     defaultShelfLifeFrozen: 30,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-07",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(7),
     storageGuide: "Store on the middle interior shelf at 3°C.",
   },
   {
@@ -175,8 +189,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 5,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-25",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(60),
     storageGuide: "Freeze unwashed in a sealed container.",
   },
   {
@@ -187,8 +201,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 21,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-21",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(21),
     storageGuide: "Keep pointed-end down inside the carton.",
   },
   {
@@ -199,8 +213,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 120,
-    dateAdded: "25-11-30",
-    expirationDate: "26-03-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(120),
     storageGuide: "Keep sealed in the freezer at -18°C.",
   },
   {
@@ -211,8 +225,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 3,
     defaultShelfLifeFrozen: 150,
-    dateAdded: "25-11-30",
-    expirationDate: "26-04-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(150),
     storageGuide: "Refrigerate if cooking within 3 days, otherwise freeze.",
   },
   {
@@ -223,8 +237,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 1,
     defaultShelfLifeFrozen: 180,
-    dateAdded: "25-11-30",
-    expirationDate: "26-05-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(180),
     storageGuide: "Keep in the deepest part of the freezer.",
   },
   {
@@ -235,8 +249,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 1,
     defaultShelfLifeFrozen: 14,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-01",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(1),
     storageGuide: "Consume within 24 hours while chilled at 3°C.",
   },
   {
@@ -247,8 +261,8 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 30,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(30),
     storageGuide: "Portion and freeze warm rice; microwave 2 min before eating.",
   },
   {
@@ -259,13 +273,13 @@ export const RECENT_ENTRIES: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 120,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-02",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(2),
     storageGuide: "Store on the lowest refrigerator shelf or freeze in portions.",
   },
 ];
 
-// Matches Screen #6 (Manual Entry 3x3 Grid)
+// Matches Screen #6 (Manual Entry — anchored to 2026-12-11)
 export const CATALOG_ITEMS: CatalogItem[] = [
   {
     id: "cat-bread",
@@ -275,8 +289,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 4,
     defaultShelfLifeFrozen: 45,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-05",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(45),
     storageGuide: "Freeze sliced bread to prevent drying out, and toast straight from frozen.",
   },
   {
@@ -287,8 +301,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 5,
     defaultShelfLifeFrozen: 90,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-05",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(5),
     storageGuide: "Keep husks intact in the crisper drawer to retain sweetness.",
   },
   {
@@ -299,8 +313,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 10,
     defaultShelfLifeFrozen: 90,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-10",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(10),
     storageGuide: "Store in a cool, dark paper bag away from onions.",
   },
   {
@@ -311,8 +325,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 21,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-21",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(21),
     storageGuide: "Store pointed-end down inside the original carton.",
   },
   {
@@ -323,8 +337,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 3,
     defaultShelfLifeFrozen: 150,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-03",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(3),
     storageGuide: "Cook within 3 days if refrigerated, or freeze tightly wrapped.",
   },
   {
@@ -335,8 +349,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 120,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-02",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(2),
     storageGuide: "Store raw poultry on the lowest fridge shelf in a sealed box.",
   },
   {
@@ -347,8 +361,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 5,
     defaultShelfLifeFrozen: 90,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-05",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(5),
     storageGuide: "Wrap loosely in a damp paper towel in the crisper drawer.",
   },
   {
@@ -359,8 +373,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 4,
     defaultShelfLifeFrozen: 45,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-04",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(4),
     storageGuide: "Keep unwashed in a brown paper bag to absorb moisture.",
   },
   {
@@ -371,8 +385,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 14,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-14",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(14),
     storageGuide: "Keep whole until needed; wrap cut edges with cling film.",
   },
   {
@@ -383,8 +397,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 5,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-05",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(5),
     storageGuide: "Store unwashed in a breathable container lined with paper towel.",
   },
   {
@@ -395,8 +409,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 7,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-07",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(7),
     storageGuide: "Keep stem-side down in the crisper once fully ripe.",
   },
   {
@@ -407,8 +421,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 30,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(30),
     storageGuide: "Portion and freeze warm rice; reheat 2 min before serving.",
   },
   {
@@ -419,8 +433,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "frozen",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 120,
-    dateAdded: "25-11-30",
-    expirationDate: "26-03-30",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(120),
     storageGuide: "Keep sealed in the freezer at -18°C.",
   },
   {
@@ -431,8 +445,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 2,
     defaultShelfLifeFrozen: 90,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-02",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(2),
     storageGuide: "Store on the coldest shelf or freeze tightly wrapped.",
   },
   {
@@ -443,8 +457,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 5,
     defaultShelfLifeFrozen: 90,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-05",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(5),
     storageGuide: "Submerge opened tofu in fresh water and change daily.",
   },
   {
@@ -455,8 +469,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 7,
     defaultShelfLifeFrozen: 30,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-07",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(7),
     storageGuide: "Keep on the middle interior shelf at 3°C away from the door.",
   },
   {
@@ -467,8 +481,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 14,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-14",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(14),
     storageGuide: "Keep tightly sealed at 3–4°C and use a clean spoon.",
   },
   {
@@ -479,8 +493,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     recommendedZone: "refrigerated",
     defaultShelfLifeRefrigerated: 7,
     defaultShelfLifeFrozen: 60,
-    dateAdded: "25-11-30",
-    expirationDate: "25-12-07",
+    dateAdded: formatDateFromToday(0),
+    expirationDate: formatDateFromToday(7),
     storageGuide: "Keep chilled and finish within 5–7 days after opening.",
   },
 ];
@@ -718,16 +732,17 @@ export const RECIPES: Recipe[] = [
   },
 ];
 
-// Full 31-day December 2025 schedule (Week 1 has 2 absences by default: Tue 03 Dinner & Fri 06 Dinner)
+// Full 31-day December 2026 schedule (Dec 1, 2026 = Tue; Current week Sun 06–Sat 12 has 2 absences: Tue 08 & Sat 12)
 export const INITIAL_WEEK_SCHEDULE: DaySchedule[] = Array.from(
   { length: 31 },
   (_, idx) => {
     const dayNum = idx + 1;
     const date = String(dayNum).padStart(2, "0");
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const dayName = dayNames[idx % 7];
+    const dec1Weekday = 2; // December 1, 2026 is Tuesday
+    const dayName = dayNames[(dec1Weekday + idx) % 7];
     const isGatheringDinner =
-      date === "03" || date === "06" || date === "12" || date === "19" || date === "25";
+      date === "03" || date === "08" || date === "12" || date === "19" || date === "25";
 
     return {
       date,
