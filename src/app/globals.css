@@ -27,19 +27,9 @@ textarea {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
 }
 
-/* Editorial Mixed Title System (Regular Serif + Italic Serif + Crisp Pixel Accents) */
-.font-editorial-serif {
-  font-family: var(--font-editorial-serif), Georgia, "Times New Roman", serif !important;
-  font-weight: 400 !important;
-}
-
-.font-editorial-pixel {
-  font-family: var(--font-editorial-pixel), monospace !important;
-  font-weight: 500 !important;
-  font-size: 0.8em;
-  letter-spacing: -0.02em;
-  display: inline-block;
-  transform: translateY(-0.02em);
+.font-display-title {
+  font-family: var(--font-vanilla), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif !important;
+  font-synthesis-weight: none;
 }
 
 html,
