@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Oleo_Script_Swash_Caps } from "next/font/google";
 import "./globals.css";
 
-const vanillaDisplay = localFont({
-  src: "./fonts/VanillaXTRIAL-SemiBold.otf",
+const buenosDisplay = localFont({
+  src: "./fonts/BuenosAiresTESTFONT-SemiBoldItalic.otf",
   weight: "600",
-  style: "normal",
-  variable: "--font-vanilla",
-  display: "swap",
-});
-
-const cooperDisplay = Oleo_Script_Swash_Caps({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-cooper",
+  style: "italic",
+  variable: "--font-buenos",
   display: "swap",
 });
 
@@ -44,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${vanillaDisplay.variable} ${cooperDisplay.variable}`}>
+    <html lang="en" className={buenosDisplay.variable}>
       <body className="antialiased selection:bg-[#94C060]/30">{children}</body>
     </html>
   );

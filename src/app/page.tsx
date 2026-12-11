@@ -55,11 +55,11 @@ const CONTEXT_BAR_CLS = "bg-[#F6F7F5] rounded-[18px] px-4 py-3";
 const CARD_CLS = "bg-[#F6F7F5] rounded-[22px] p-4 relative";
 const TILE_CLS = "bg-white rounded-[16px]";
 
-// 2. Editorial Typography Hierarchy (Left-aligned titles, VanillaX & Bauhaus geometric display headings)
+// 2. Editorial Typography Hierarchy (Buenos Aires SemiBold Italic on top-level titles)
 const T_PAGE_TITLE =
-  "font-display-title text-[26px] font-semibold text-[#141715] tracking-[-0.015em] leading-tight";
+  "font-display-title text-[26px] font-semibold italic text-[#141715] tracking-[-0.02em] leading-tight";
 const T_TAB_TITLE =
-  "font-cooper-title text-[30px] font-bold text-[#141715] tracking-[-0.01em] leading-tight";
+  "font-display-title text-[28px] font-semibold italic text-[#141715] tracking-[-0.02em] leading-tight";
 const T_CARD_TITLE =
   "text-[15px] font-semibold text-[#141715] tracking-[-0.01em]";
 const T_ITEM_NAME = "text-[14px] font-semibold text-[#141715]";
