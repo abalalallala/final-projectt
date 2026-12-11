@@ -49,6 +49,24 @@ body {
   background-repeat: no-repeat;
 }
 
+/* Light minimalist studio showcase backdrop (Desktop >= 768px only) */
+@media (min-width: 768px) {
+  .desktop-studio-stage {
+    background-color: #F1F3EE;
+    background-image:
+      radial-gradient(
+        circle at 22% 18%,
+        rgba(162, 204, 128, 0.16) 0%,
+        rgba(241, 243, 238, 0) 48%
+      ),
+      radial-gradient(
+        circle at 80% 85%,
+        rgba(205, 214, 198, 0.25) 0%,
+        rgba(241, 243, 238, 0) 52%
+      );
+  }
+}
+
 /* Hide scrollbars inside iOS scroll containers for native feel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

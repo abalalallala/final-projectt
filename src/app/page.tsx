@@ -1350,11 +1350,41 @@ export default function FreshDateApp() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full app-gradient-bg select-none font-sans">
+    <div className="min-h-[100dvh] w-full app-gradient-bg desktop-studio-stage select-none font-sans md:h-[100dvh] md:overflow-hidden md:flex md:items-center md:justify-center md:p-5">
       {/* =====================================================================
-          FULL-BLEED MOBILE WEB APP CONTAINER (NO OUTER FRAME, FULL SCREEN FILL)
+          RESPONSIVE IPHONE MOCKUP FRAME (DESKTOP >= 768px ONLY; FULL-BLEED ON MOBILE)
          ===================================================================== */}
-      <div className="relative w-full max-w-[480px] min-h-[100dvh] mx-auto flex flex-col font-sans">
+      <div className="relative w-full md:w-[412px] md:h-[min(864px,calc(100dvh-40px))] md:rounded-[56px] md:p-[11px] md:bg-[#191B1A] md:shadow-[0_30px_80px_-20px_rgba(20,23,21,0.22),0_0_0_1px_rgba(255,255,255,0.12)_inset,0_0_0_3px_#D7DAD4] md:shrink-0">
+        {/* Subtle Hardware Side Buttons (Desktop only) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute -left-[4px] top-[118px] w-[3px] h-[28px] rounded-l-sm bg-[#C7CAC4]"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute -left-[4px] top-[168px] w-[3px] h-[52px] rounded-l-sm bg-[#C7CAC4]"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute -left-[4px] top-[232px] w-[3px] h-[52px] rounded-l-sm bg-[#C7CAC4]"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute -right-[4px] top-[186px] w-[3px] h-[74px] rounded-r-sm bg-[#C7CAC4]"
+        />
+
+        {/* Phone Screen Glass — md:transform-gpu locks all fixed docks/sheets inside the bezel on desktop */}
+        <div className="relative w-full min-h-[100dvh] md:min-h-0 md:h-full md:rounded-[45px] md:overflow-hidden md:transform-gpu app-gradient-bg flex flex-col">
+          {/* Dynamic Island (Desktop mockup only; hidden on real phones) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:flex pointer-events-none absolute top-[11px] left-1/2 -translate-x-1/2 z-[60] w-[112px] h-[30px] rounded-full bg-[#0B0C0C] items-center justify-end pr-2.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-[#171B24] ring-1 ring-[#272D3B]" />
+          </div>
+
+          {/* Scrollable App Viewport */}
+          <div className="relative w-full max-w-[480px] min-h-[100dvh] md:min-h-0 md:h-full md:overflow-y-auto md:pt-[42px] md:pb-[16px] mx-auto flex flex-col font-sans no-scrollbar">
         {/* ===================================================================
             SCREEN 1: LOGIN PAGE (Minimalist Clean Editorial Hierarchy)
            =================================================================== */}
@@ -2803,7 +2833,7 @@ export default function FreshDateApp() {
                   className="fixed inset-0 max-w-[480px] mx-auto z-40 bg-white flex flex-col"
                 >
                   {importScreen === "hub" && (
-                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 no-scrollbar flex flex-col">
+                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] pb-[max(28px,env(safe-area-inset-bottom))] space-y-5 no-scrollbar flex flex-col">
                       <div className="flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("closed")}
@@ -2943,7 +2973,7 @@ export default function FreshDateApp() {
                       )}
 
                       {/* Top Camera Controls */}
-                      <div className="relative z-20 pt-[max(16px,env(safe-area-inset-top))] px-5 flex items-center justify-between">
+                      <div className="relative z-20 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] px-5 flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("hub")}
                           className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md text-white flex items-center justify-center active:scale-90 transition cursor-pointer"
@@ -3084,7 +3114,7 @@ export default function FreshDateApp() {
                   )}
 
                   {importScreen === "manual" && (
-                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col no-scrollbar space-y-4">
+                    <div className="flex-1 overflow-y-auto px-5 pt-[max(16px,env(safe-area-inset-top))] md:pt-[52px] pb-[max(28px,env(safe-area-inset-bottom))] flex flex-col no-scrollbar space-y-4">
                       <div className="flex items-center justify-between">
                         <button
                           onClick={() => setImportScreen("hub")}
@@ -3516,7 +3546,7 @@ export default function FreshDateApp() {
             {/* ===============================================================
                 ULTRA-CLEAN MINIMALIST FLOATING BOTTOM NAVIGATION DOCK
                =============================================================== */}
-            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-2 pointer-events-none">
+            <div className="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto px-5 pb-[max(14px,env(safe-area-inset-bottom))] md:pb-[20px] pt-2 pointer-events-none">
               <nav className="pointer-events-auto bg-white/92 backdrop-blur-xl rounded-full p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-black/[0.04] grid grid-cols-4 gap-1">
                 {[
                   { id: "week", label: "Week", icon: Calendar },
@@ -3590,6 +3620,14 @@ export default function FreshDateApp() {
             </div>
           </>
         )}
+          </div>
+
+          {/* Home Indicator Bar (Desktop mockup only; hidden on real phones) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute bottom-[7px] left-1/2 -translate-x-1/2 z-[60] w-[124px] h-[4.5px] rounded-full bg-[#141715]/20"
+          />
+        </div>
       </div>
     </div>
   );
